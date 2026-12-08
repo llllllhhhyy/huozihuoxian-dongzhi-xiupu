@@ -131,7 +131,7 @@ button{font:inherit;color:inherit}
 .slot-empty{display:inline-grid;place-items:center;width:var(--s,40px);height:var(--s,40px);border:3px dashed var(--wood-d);color:var(--wood-d);font-size:calc(var(--s,40px)*.5);background:rgba(255,255,255,.35)}
 
 /* ---------- 关卡通用 ---------- */
-.stage{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px 74px;gap:14px;position:relative}
+.stage{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:6px 12px 74px;gap:14px;position:relative}
 .tip{font-family:var(--f-body);font-size:clamp(14px,1.9vw,17px);text-align:center;max-width:720px;background:rgba(29,16,6,.75);color:#fff;padding:6px 14px;border:3px solid var(--line);line-height:1.5}
 .shake{animation:shake .32s}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -178,50 +178,79 @@ button{font:inherit;color:inherit}
 .mini i{width:16px;height:16px;background:var(--pc);border:2px solid var(--line)}
 .mini b{width:16px;height:16px}
 
-/* 4 刻字 */
-.ng{display:grid;touch-action:none;background:var(--wood-dd);border:5px solid var(--wood-dd);box-shadow:0 8px 0 rgba(0,0,0,.35)}
-.ng-corner{background:var(--paper)}
-.clue{display:flex;gap:4px;font-size:calc(var(--cs)*.42);color:var(--ink);background:var(--paper);padding:3px 5px;transition:opacity .2s}
-.clue.col{flex-direction:column;align-items:center;justify-content:flex-end;border-left:1px solid var(--paper-d)}
-.clue.row{align-items:center;justify-content:flex-end;border-top:1px solid var(--paper-d)}
-.clue.ok{opacity:.4}
-.ngc{background:#e3ad78;border:1px solid rgba(74,37,12,.4);position:relative;cursor:pointer}
-.ngc.f{background:var(--wood-dd);box-shadow:inset 3px 3px 0 #7c4624}
-.ngc.x::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;color:#9a5a2c;font-size:calc(var(--cs)*.6);line-height:1}
-.ng.solved .ngc{background:#b87a46;border-color:transparent}
-.ng.solved .ngc::after{display:none}
-.ng.solved .ngc.f{background:var(--wood);box-shadow:inset -3px -3px 0 var(--wood-d),inset 3px 3px 0 var(--wood-l)}
-.ng-print{display:grid;gap:1px;background:var(--sheet);border:3px solid var(--line);padding:6px}
-.ng-print i{width:12px;height:12px;background:transparent}
-.ng-print i.f{background:var(--print)}
-.ng-res{display:flex;gap:14px;align-items:center}
+/* 4 刻字（贴样 → 发刀 → 剔空 → 试印） */
+.k4-steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.k4-step{font-size:clamp(14px,1.8vw,17px);padding:1px 10px;background:var(--paper);color:#9a8a6a;border:3px solid var(--line);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.k4-step.on{background:var(--red);color:#fff}
+.k4-step.ok{background:#dff0c8;color:#2e6b2a}
+.k4-work{display:flex;gap:16px 22px;align-items:center;justify-content:center;flex-wrap:wrap}
+.k4-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.k4-res:empty{display:none}
+.k4-lbl{font-size:17px}
+.k4-sheet{display:grid;grid-template-columns:repeat(9,var(--ps,9px));grid-auto-rows:var(--ps,9px);padding:calc(var(--ps,9px)*.8);background:var(--sheet);border:3px solid var(--line);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.k4-sheet i{display:block}
+.k4-sheet i.f{background:var(--print)}
+.k4-sheet i.f.nk{background:#aaa397}
+.k4-sheet.back{background:#eee2c0}
+.k4-sheet.back i.f{background:#978b76}
+.k4-sheet.tap{cursor:pointer;transition:transform .12s}
+.k4-sheet.tap:hover{transform:translateY(-3px)}
+.k4-block{position:relative;display:grid;grid-template-columns:repeat(var(--n,11),var(--cs,36px));grid-auto-rows:var(--cs,36px);padding:calc(var(--cs,36px)*.25);background:var(--wood);border:4px solid var(--wood-dd);box-shadow:inset -5px -5px 0 var(--wood-d),inset 5px 5px 0 var(--wood-l),0 8px 0 rgba(0,0,0,.35);touch-action:none;cursor:pointer}
+.k4-block.tooling{cursor:crosshair}
+@media (pointer:fine){.k4-block.tooling{cursor:none}}
+.k4c{position:relative}
+.k4c.ink{background:rgba(29,16,6,.8)}
+.k4-block.guide .k4c.e:not(.cut){background-image:repeating-linear-gradient(45deg,rgba(74,37,12,.45) 0 2px,transparent 2px 6px)}
+.k4c.cut{background:#c88a52}
+.k4c.clr{background:#7a4520}
+.k4-block.relief .k4c.ink{background:#3a2414}
+.k4-block.inked .k4c.ink{background:#120a05}
+.k4c.nick::after{content:"";position:absolute;right:0;top:0;width:55%;height:55%;background:#c88a52;clip-path:polygon(0 0,100% 0,100% 100%)}
+.k4c.hit{animation:k4hit .45s}
+@keyframes k4hit{0%,50%{background:#ff5b3b}}
+.k4c.hl{animation:k4hl .4s 6 alternate}
+@keyframes k4hl{to{background-color:#ffd23f}}
+.k4-brush{position:absolute;width:calc(var(--cs)*3);height:calc(var(--cs)*3);border:3px dashed #fff;background:rgba(255,255,255,.15);pointer-events:none;display:none;z-index:2}
+.k4-tool{position:fixed;left:0;top:0;width:32px;margin:-2px 0 0 -2px;pointer-events:none;z-index:50;display:none;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.4))}
+.k4-tool svg{display:block;width:100%;height:auto}
+.k4-chip svg{display:block;width:22px;height:22px}
+.k4-act{min-height:54px}
+.k4-press{position:absolute;inset:-6px;background:var(--sheet);border:3px solid var(--line);pointer-events:none;z-index:3}
 
-/* 5 排字 */
-.pz-wrap{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center}
-.wheel{--W:min(74vmin,390px);width:var(--W);height:var(--W);position:relative;margin-top:16px}
-.wheel-base{position:absolute;inset:0;border-radius:50%;border:6px solid var(--line);box-shadow:0 8px 0 rgba(0,0,0,.35),inset 0 0 0 6px rgba(255,255,255,.35)}
-.wheel-hub{position:absolute;inset:31%;border-radius:50%;background:var(--wood);border:5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(var(--W)*.065);color:var(--wood-dd);box-shadow:inset -6px -6px 0 var(--wood-d),inset 6px 6px 0 var(--wood-l);line-height:1.25}
-.wch{position:absolute;left:50%;top:50%;--s:calc(var(--W)*.125);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border:0;background:none;padding:0;cursor:pointer;width:var(--s);height:var(--s)}
-.wch .type{font-size:calc(var(--s)*.6)}
-.wch.gone{visibility:hidden}
-.wlabel{position:absolute;left:50%;top:50%;width:70px;height:20px;margin:-10px 0 0 -35px;text-align:center;font-size:13px;color:var(--ink);font-family:var(--f-body);font-weight:700;pointer-events:none}
-.wheel-ptr{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--red);color:#fff;border:3px solid var(--line);padding:0 8px;font-size:15px;z-index:3;white-space:nowrap}
-.wheel-ptr::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-8px;border:8px solid transparent;border-top:8px solid var(--line)}
-.target{display:flex;flex-direction:row-reverse;gap:14px}
-.tcol{display:flex;flex-direction:column;gap:6px}
-.tch{display:flex;align-items:center;gap:6px}
-.tch .t{width:44px;height:44px;display:grid;place-items:center;background:var(--sheet);border:3px solid var(--line);font-family:var(--f-type);font-weight:900;font-size:28px;color:#c9bfa6}
-.tch.got .t{color:var(--print);background:#fff6d6}
-.tch small{font-family:var(--f-body);font-size:13px;color:var(--ink);width:44px}
-.frame{display:grid;grid-template-columns:repeat(2,var(--fs));grid-template-rows:repeat(4,var(--fs));gap:5px;border:9px solid #4a250c;background:#2b1406;padding:6px;box-shadow:inset 0 0 0 3px #8a4f22,0 8px 0 rgba(0,0,0,.35)}
-.fslot{border:2px dashed #8a5a35;background:#3b1d0a;cursor:pointer;padding:0;display:grid;place-items:center;--s:calc(var(--fs) - 6px)}
-.fslot.bad{border:3px solid #ff5b3b;background:#5a1a0a}
-.ptray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:330px;min-height:56px}
-.ptray button{border:0;background:none;padding:0;cursor:pointer;--s:52px}
-.ptray button.sel .type{outline:4px solid var(--gold);outline-offset:2px;transform:translateY(-4px)}
-.mir{transform:scaleX(-1)}
+/* 5 排字（拣字 → 敲平 → 试印） */
+.k5-wrap{display:flex;gap:18px 28px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.k5-box{display:flex;flex-direction:column;align-items:center;gap:6px}
+.k5-lbl{font-size:17px}
+.k5-side{display:flex;gap:16px;align-items:flex-start}
+.k5-case{display:grid;grid-template-columns:repeat(6,var(--kc,56px));gap:4px;padding:6px;background:#5a2e12;border:6px solid var(--line);box-shadow:inset 0 0 0 3px #8a4f22,0 8px 0 rgba(0,0,0,.35)}
+.k5-cell{width:var(--kc,56px);height:calc(var(--kc,56px)*1.25);background:#3b1d0a;border:0;padding:5px 0 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset 0 4px 0 rgba(0,0,0,.45);overflow:hidden}
+.k5-cell .type{--s:calc(var(--kc,56px)*.68)}
+.k5-cell:hover .type{transform:translateY(-3px)}
+.k5-lab{display:block;width:100%;background:var(--sheet);border-top:2px solid var(--line);font-family:var(--f-type);font-weight:900;font-size:calc(var(--kc,56px)*.28);line-height:1.25;color:var(--print);text-align:center}
+.k5-cell.empty{cursor:default}
+.k5-cell.empty .type{visibility:hidden}
+.k5-cell.empty .k5-lab{opacity:.4}
+.k5-cell.hl{outline:4px solid var(--gold);outline-offset:-2px;animation:k5glow .45s 6 alternate}
+@keyframes k5glow{to{background:#a5702a}}
+.k5-ms{display:flex;flex-direction:row-reverse;gap:4px;background:var(--sheet);border:3px solid var(--line);padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.k5-ms .col{display:flex;flex-direction:column;gap:2px}
+.k5-ms span{width:var(--mc,36px);height:var(--mc,36px);display:grid;place-items:center;font-family:var(--f-type);font-weight:900;font-size:calc(var(--mc,36px)*.72);color:var(--print)}
+.k5-ms span.cur{outline:3px solid var(--red);outline-offset:-1px;background:#ffe3d6}
+.k5-ms span.done{color:#c4b89c}
+.k5-frame{display:grid;grid-template-columns:repeat(2,var(--fs,48px));grid-auto-rows:var(--fs,48px);gap:4px;border:8px solid #4a250c;background:#2b1406;padding:5px;box-shadow:inset 0 0 0 3px #8a4f22,0 8px 0 rgba(0,0,0,.35)}
+.k5-slot{border:2px dashed #8a5a35;background:#3b1d0a;display:grid;place-items:center;padding:0;cursor:default;--s:calc(var(--fs,48px) - 8px)}
+.k5-slot.full{border-style:solid;border-color:#2b1406}
+.k5-slot .type{transition:transform .12s}
+.k5-slot.up{cursor:pointer}
+.k5-slot.up .type{transform:translate(-3px,-8px);box-shadow:inset -4px -4px 0 var(--wood-d),inset 4px 4px 0 var(--wood-l),5px 10px 0 rgba(0,0,0,.45)}
+.k5-act{min-height:54px}
+.mir{display:inline-block;transform:scaleX(-1)}
 .psheet{display:flex;flex-direction:row-reverse;gap:6px;background:var(--sheet);border:3px solid var(--line);padding:10px 14px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
-.psheet div{display:flex;flex-direction:column;font-family:var(--f-type);font-weight:900;font-size:32px;color:var(--print);line-height:1.15}
+.psheet div{display:flex;flex-direction:column;font-family:var(--f-type);font-weight:900;font-size:30px;color:var(--print);line-height:1.15}
+.mallet{position:fixed;left:0;top:0;width:54px;pointer-events:none;transform-origin:96% 50%;z-index:2;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.4))}
+.mallet svg{display:block;width:100%;height:auto}
+.pulse{animation:pulsek .5s 3}
+@keyframes pulsek{50%{transform:translateY(-4px);filter:brightness(1.2) drop-shadow(0 0 6px #ffd23f)}}
 
 /* 6 刷印 */
 .rh{width:min(860px,100%);display:flex;flex-direction:column;gap:12px}
@@ -366,6 +395,32 @@ body.pre .title-wrap>*,body.pre .fb{opacity:0}
 .dlg-box{animation:dlgin .34s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dlgin{from{transform:translate(-50%,70px);opacity:0}}
 
+/* ---------- 提示 / 示范 ---------- */
+#lv-help svg{width:1em;height:1.15em;display:inline-block}
+.hint-card{width:min(560px,94vw)}
+.demo{position:relative;height:246px;margin:4px 0 12px;border:4px solid var(--line);background:linear-gradient(var(--sky-top),var(--sky-bot));overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22)}
+.demo button,.demo .k4-block,.demo .plank{pointer-events:none}
+.dm-scene{position:absolute;left:0;right:0;top:0;bottom:46px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px}
+.dm-cap{position:absolute;left:8px;right:8px;bottom:8px;min-height:32px;display:grid;place-items:center;background:rgba(29,16,6,.85);color:#fff;border:3px solid var(--line);font-family:var(--f-body);font-size:14px;line-height:1.35;padding:2px 10px;text-align:center}
+.dm-hand{position:absolute;left:0;top:0;width:34px;margin:-2px 0 0 -15px;pointer-events:none;z-index:6;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35));will-change:transform}
+.dm-hand svg{display:block;width:100%;height:auto}
+.dm-ring{position:absolute;width:34px;height:34px;border:3px solid #fff;border-radius:50%;pointer-events:none;z-index:5;box-shadow:0 0 0 2px var(--line)}
+.dm-tray{position:absolute;left:0;bottom:12px;width:72px;height:14px;background:#5a2e12;border:3px solid var(--line);box-shadow:inset 0 3px 0 #8a4f22}
+.dm-fall{position:absolute;left:0;top:0}
+.dm-tile{position:absolute;left:0;top:0;width:34px;height:22px;background:#5b5f6b;border:3px solid var(--line);color:#fff;font-family:var(--f-type);font-weight:900;font-size:13px;display:grid;place-items:center}
+.dm-pop{position:absolute;bottom:38px;font-size:20px}
+.type.gold{background:#f2c84b;box-shadow:inset -4px -4px 0 #c9971d,inset 4px 4px 0 #ffe79a,4px 4px 0 rgba(0,0,0,.3)}
+.howto{margin:0;padding:0;list-style:none;text-align:left;font-family:var(--f-body);font-size:15px;line-height:1.65}
+.howto li{position:relative;padding-left:20px;margin:3px 0}
+.howto li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;background:var(--red);border:2px solid var(--line)}
+.bind .nd.hint circle.v{fill:var(--gold);animation:pulse .5s 5}
+@media (max-width:640px){
+  #scr-level .topbar{gap:6px 8px;padding:8px 10px}
+  #scr-level .lv-status{order:5;flex-basis:100%;justify-content:center;gap:4px}
+  #scr-level .lv-status .chip{font-size:13px;padding:1px 7px}
+  #lv-title{flex:1;min-width:0}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -415,7 +470,7 @@ body.pre .title-wrap>*,body.pre .fb{opacity:0}
       <button class="btn sm alt" id="lv-back">◀ 地图</button>
       <div class="ttl outline" id="lv-title"></div>
       <div class="grow lv-status" id="lv-status"></div>
-      <button class="btn sm alt" id="lv-help" aria-label="玩法说明">？</button>
+      <button class="btn sm" id="lv-help" aria-label="提示与示范">提示</button>
     </div>
     <div class="stage" id="stage"></div>
   </section>
@@ -498,7 +553,7 @@ const AV={
 const Store={key:'huozi-huizhou-v2',d:{stars:{},seenIntro:false,finale:false,music:true,sfx:true},
   load(){try{const s=localStorage.getItem(this.key);if(s)Object.assign(this.d,JSON.parse(s));}catch(e){}},
   save(){try{localStorage.setItem(this.key,JSON.stringify(this.d));}catch(e){}}};
-Store.load();
+Store.load();Store.d.demoSeen=Store.d.demoSeen||{};
 
 /* ================= 声音：8-bit 五声音阶 ================= */
 const Snd=(()=>{
@@ -589,7 +644,7 @@ const Snd=(()=>{
   function setMusic(on){Store.d.music=on;Store.save();if(ctx)mus.gain.setTargetAtTime(on?.45:0,ctx.currentTime,.05);}
   function setSfx(on){Store.d.sfx=on;Store.save();}
   document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume();});
-  return{init,play,now,S,setMusic,setSfx};
+  return{init,play,now,S,setMusic,setSfx,pause:()=>{if(ctx&&ctx.state==='running')ctx.suspend();},resume:()=>{if(ctx&&ctx.state!=='running'&&!document.hidden)ctx.resume();}};
 })();
 
 /* ================= 像素场景 ================= */
@@ -642,8 +697,8 @@ function say(lines){return new Promise(res=>{
 });}
 
 /* ================= 弹窗 ================= */
-function modal(el){const M=$('#modal');M.innerHTML='';M.append(el);M.classList.add('on');const b=M.querySelector('.btn:last-of-type');if(b)setTimeout(()=>b.focus({preventScroll:true}),50);}
-function closeModal(){const M=$('#modal');M.classList.remove('on');M.innerHTML='';}
+function modal(el){if(demoStop){demoStop();demoStop=null;}const M=$('#modal');M.innerHTML='';M.append(el);M.classList.add('on');const b=M.querySelector('.btn:last-of-type');if(b)setTimeout(()=>b.focus({preventScroll:true}),50);}
+function closeModal(){if(demoStop){demoStop();demoStop=null;}const M=$('#modal');M.classList.remove('on');M.innerHTML='';}
 
 /* ================= 屏幕切换 ================= */
 function enter(name){
@@ -688,19 +743,26 @@ function renderMap(){
 /* ================= 关卡运行 ================= */
 const LV={};let active=null,curLevel=null;
 function makeApi(c){
+  c.paused=false;c.pausedMs=0;c.pauseAt=0;c.onP=[];c.onR=[];c.hint=null;c.hintLabel='';
   const api={
     status:html=>{$('#lv-status').innerHTML=html;},
-    time:()=>(performance.now()-c.t0)/1000,
+    time:()=>(performance.now()-c.t0-c.pausedMs-(c.paused?performance.now()-c.pauseAt:0))/1000,
     on:(t,ev,fn,o)=>{t.addEventListener(ev,fn,o);c.cleanups.push(()=>t.removeEventListener(ev,fn,o));},
-    every:(ms,fn)=>{const id=setInterval(()=>{if(!c.over)fn();},ms);c.cleanups.push(()=>clearInterval(id));},
+    every:(ms,fn)=>{const id=setInterval(()=>{if(!c.over&&!c.paused)fn();},ms);c.cleanups.push(()=>clearInterval(id));},
     after:(ms,fn)=>{const id=setTimeout(()=>{if(!c.over)fn();},ms);c.cleanups.push(()=>clearTimeout(id));},
-    raf:fn=>{let id;const loop=ts=>{if(c.over)return;fn(ts);id=requestAnimationFrame(loop);};id=requestAnimationFrame(loop);c.cleanups.push(()=>cancelAnimationFrame(id));},
+    raf:fn=>{let id;const loop=ts=>{if(c.over)return;if(!c.paused)fn(ts);id=requestAnimationFrame(loop);};id=requestAnimationFrame(loop);c.cleanups.push(()=>cancelAnimationFrame(id));},
+    onPause:fn=>{c.onP.push(fn);},
+    onResume:fn=>{c.onR.push(fn);},
+    setHint:(fn,label)=>{c.hint=fn;c.hintLabel=label||'';},
     done:(stars,detail)=>{if(c.over)return;cleanupActive();onLevelDone(c.id,stars,detail);},
     fail:msg=>{if(c.over)return;cleanupActive();onLevelFail(c.id,msg);},
-    get over(){return c.over;}
+    get over(){return c.over;},
+    get paused(){return c.paused;}
   };
   return api;
 }
+function pauseActive(){const c=active;if(!c||c.over||c.paused)return;c.paused=true;c.pauseAt=performance.now();c.onP.forEach(f=>{try{f();}catch(e){}});}
+function resumeActive(){const c=active;if(!c||c.over||!c.paused)return;const d=performance.now()-c.pauseAt;c.pausedMs+=d;c.paused=false;c.onR.forEach(f=>{try{f(d);}catch(e){}});}
 function cleanupActive(){if(!active)return;active.over=true;active.cleanups.forEach(f=>{try{f();}catch(e){}});active=null;}
 async function startLevel(id,origin){
   if(going)return;const L=LV[id];curLevel=id;cleanupActive();Snd.play('play');
@@ -709,6 +771,7 @@ async function startLevel(id,origin){
   await go('level',origin?'iris':'tiles',origin);
   await say(L.intro);
   if(!$('#scr-level').classList.contains('on'))return;
+  if(!Store.d.demoSeen[id]&&L.demo){await openHelp(id,true);Store.d.demoSeen[id]=true;Store.save();if(!$('#scr-level').classList.contains('on'))return;}
   launch(id);
 }
 function launch(id){
@@ -751,6 +814,64 @@ async function finale(){
   for(let i=0;i<7;i++){await sleep(520);slots[i].append(h('span',{class:'type stamp'},REW[i]));Snd.S.stamp();burstAt(slots[i],null,8);}
   await sleep(500);msg.textContent='一字一木，一印一徽。手艺，就这样传下去了。';Snd.S.win();
 }
+
+const HAND=pix(['.....oo.......','....o##o......','....o##o......','....o##o......','....o##ooo....','....o##o##oo..','.oo.o##o##o#o.','o##oo##o##o##o','o############o','.o###########o','..o##########o','..o#########o.','...o########o.','...o#######o..','....o######o..','....oooooooo..'],{o:'#1d1006','#':'#ffffff'});
+const BULB=pix(['..oooo..','.o####o.','o##w###o','o#w####o','o######o','.o####o.','..o##o..','..oooo..','..oggo..','...oo...'],{o:'#1d1006','#':'#ffd23f',w:'#fff7c2',g:'#cfcfcf'});
+const KNIFE=['oo..........','o#o.........','.o#o........','..o#o.......','...o#o......','....o#oo....','.....oHHo...','......oHHo..','.......oHHo.','........oHHo','.........oHo','..........o.'];
+const CHISEL=['oooo........','o##o........','o###o.......','.o###o......','..o###o.....','...o##Ho....','....oHHHo...','.....oHHHo..','......oHHHo.','.......oHHHo','........oHHo','.........oo.'];
+const MALLET=pix(['oooooo........','oHHHHo........','oHHHHoooooooo.','oHHHHowwwwwwwo','oHHHHowwwwwwwo','oHHHHoooooooo.','oHHHHo........','oooooo........'],{o:'#1d1006',H:'#8a4f22',w:'#e0a86a'});
+/* 活字飞到目标格 */
+function flyType(from,to,ch,mir=true){return new Promise(res=>{
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();const s=Math.max(10,Math.min(b.width,b.height)-8);
+  const el=h('span',{class:'type',style:`position:fixed;left:0;top:0;margin:0;--s:${a.width}px;transform-origin:0 0;z-index:3`},h('span',{class:mir?'mir':''},ch));$('#fx').append(el);
+  const x1=b.left+(b.width-s)/2,y1=b.top+(b.height-s)/2,k=s/a.width;
+  el.animate([{transform:`translate(${a.left}px,${a.top}px) scale(1)`},{transform:`translate(${(a.left+x1)/2}px,${Math.min(a.top,y1)-50}px) scale(${(1+k)/2*1.15})`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(${k})`}],{duration:430,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{el.remove();res();};});}
+/* 木槌敲一下 */
+function hammer(el){const r=el.getBoundingClientRect(),w=54,hh=w*8/14;const m=h('div',{class:'mallet',html:MALLET});
+  m.style.left=(r.left+r.width/2-w*3/14)+'px';m.style.top=(r.top+r.height*.2-hh/2)+'px';$('#fx').append(m);
+  m.animate([{transform:'rotate(55deg)'},{transform:'rotate(-6deg)',offset:.6},{transform:'rotate(0deg)',offset:.75},{transform:'rotate(0deg)',opacity:0}],{duration:560,easing:'ease-in'}).onfinish=()=>m.remove();}
+
+/* ================= 示范动画引擎 ================= */
+let demoStop=null;
+function runDemo(box,script){
+  let alive=true;const timers=new Set(),STOP={};
+  const scene=h('div',{class:'dm-scene'}),cap=h('div',{class:'dm-cap'}),hand=h('div',{class:'dm-hand',html:HAND});
+  box.append(scene,hand,cap);
+  let hx=0,hy=0;const place=()=>{hand.style.transform=`translate(${hx}px,${hy}px)`;};
+  const D={scene,box,
+    wait:ms=>new Promise((res,rej)=>{if(!alive)return rej(STOP);const id=setTimeout(()=>{timers.delete(id);alive?res():rej(STOP);},ms);timers.add(id);}),
+    at(el,fx=.5,fy=.5){const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();const k=box.offsetWidth/(b.width||1);
+      return[(r.left-b.left+r.width*fx)*k-4,(r.top-b.top+r.height*fy)*k-4];},
+    async to(t,ms=520,fx,fy){const[x,y]=Array.isArray(t)?t:D.at(t,fx,fy);
+      hand.animate([{transform:`translate(${hx}px,${hy}px)`},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'cubic-bezier(.4,0,.2,1)'});hx=x;hy=y;place();await D.wait(ms);},
+    async tap(){hand.animate([{transform:`translate(${hx}px,${hy}px) scale(1)`},{transform:`translate(${hx}px,${hy}px) scale(.8)`},{transform:`translate(${hx}px,${hy}px) scale(1)`}],{duration:240});
+      const r=h('i',{class:'dm-ring'});r.style.left=hx+'px';r.style.top=hy+'px';box.append(r);
+      r.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(1.4)',opacity:0}],{duration:440,fill:'forwards'}).onfinish=()=>r.remove();await D.wait(260);},
+    cap(t){cap.textContent=t;cap.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220});},
+    clear(){scene.removeAttribute('style');scene.innerHTML='';}
+  };
+  (async()=>{
+    try{await D.wait(380);hx=box.offsetWidth-40;hy=box.offsetHeight-70;place();
+      while(alive){D.clear();await script(D);await D.wait(1500);}}
+    catch(e){if(e!==STOP)console.error(e);}
+  })();
+  return()=>{alive=false;timers.forEach(clearTimeout);timers.clear();};
+}
+
+/* ================= 提示面板（暂停 + 示范 + 帮一步） ================= */
+function openHelp(id,first){return new Promise(res=>{
+  const L=LV[id];if(!L){res();return;}
+  const c=(!first&&active&&!active.over&&active.id===id)?active:null;
+  if(c)pauseActive();
+  const box=h('div',{class:'demo','aria-hidden':'true'});
+  const close=()=>{closeModal();if(c)resumeActive();res();};
+  const btns=[];
+  if(c&&c.hint)btns.push(h('button',{class:'btn alt sm',onclick:()=>{Snd.S.click();close();c.hint();}},c.hintLabel||'帮我一下'));
+  btns.push(h('button',{class:'btn sm',onclick:()=>{Snd.S.click();close();}},first?'开始挑战':'继续'));
+  modal(h('div',{class:'mcard panel hint-card'},h('h2',{},(first?'看示范 · ':'提示 · ')+L.name),box,
+    h('ul',{class:'howto'},...(L.steps||[]).map(s=>h('li',{},s))),h('div',{class:'mbtns'},...btns)));
+  if(L.demo)demoStop=runDemo(box,L.demo);else box.remove();
+});}
 
 /* ================= 印谱 ================= */
 function renderBook(){
@@ -796,7 +917,7 @@ help:'点击木板放下一块 2×2 的字坯：点在格子的哪一侧，字�
 fact:'雕版和木活字常用梨木、枣木，木质细密、不易变形。古人把书稿交付刻印叫作“付之梨枣”。',
 start(stage,api){
   const B=[{c:6,r:4,k:'2,0 3,0 2,3 3,3'},{c:6,r:5,k:'4,0 5,0 0,2 3,2 0,3 5,3 0,4 1,4 2,4 5,4'},{c:7,r:5,k:'4,0 5,0 6,0 6,1 2,2 3,2 6,2 4,3 0,4 1,4 4,4'}];
-  let bi=0,st,cs=48,nid=0,busy=false;
+  let bi=0,st,cs=48,nid=0,busy=false,hints=0;
   const plank=h('div',{class:'plank'}),ghost=h('div',{class:'ghost'});
   stage.append(h('div',{class:'tip'},'把好木料全部锯成 2×2 的字坯，避开木结和虫眼，一格都不浪费'),plank,
     h('div',{class:'row'},h('button',{class:'btn sm alt',onclick:()=>{if(!busy){load();Snd.S.click();}}},'重新下锯')));
@@ -825,8 +946,13 @@ start(stage,api){
     cellsOf(c0,r0).forEach(i=>st.occ[i]=id);st.blocks.set(id,{c0,r0,el});st.filled+=4;ghost.style.display='none';
     Snd.S.saw();burstAt(el,['#f0c08a','#d39258','#fff3d6'],12);status();
     if(st.filled===st.need){busy=true;Snd.S.good();toast(`第 ${bi+1} 块木料锯好了！`);
-      api.after(900,()=>{bi++;busy=false;if(bi<B.length)load();else{const t=api.time();api.done(t<=50?3:t<=100?2:1,`用时 ${fmt(t)}`);}});}}
+      api.after(900,()=>{bi++;busy=false;if(bi<B.length)load();else{const t=api.time()+hints*15;api.done(t<=50?3:t<=100?2:1,`用时 ${fmt(api.time())}${hints?` · 提示 ${hints} 次`:''}`);}});}}
   function remove(id){const b=st.blocks.get(id);b.el.remove();cellsOf(b.c0,b.r0).forEach(i=>st.occ[i]=-1);st.blocks.delete(id);st.filled-=4;Snd.S.click();status();}
+  function fullSol(){const{c,r}=st.B;const occ=new Array(c*r).fill(false);st.knots.forEach(i=>occ[i]=true);const out=[];
+    for(;;){const f=occ.indexOf(false);if(f<0)return out;const x=f%c,y=(f/c)|0;if(x+1>=c||y+1>=r)return null;const cl=[f,f+1,f+c,f+c+1];if(cl.some(i=>occ[i]))return null;cl.forEach(i=>occ[i]=true);out.push([x,y]);}}
+  api.setHint(()=>{if(busy||!st)return;const sol=fullSol();if(!sol)return;hints++;
+    for(const[id,b]of st.blocks){if(!sol.some(([x,y])=>x===b.c0&&y===b.r0)){remove(id);toast('这块字坯锯偏了，先帮你撤回');return;}}
+    const nx=sol.find(([x,y])=>![...st.blocks.values()].some(b=>b.c0===x&&b.r0===y));if(nx){toast('帮你锯了一块，照这个思路接着来');place(nx[0],nx[1]);}},'帮我锯一块');
   function status(){if(!st)return;api.status(chip('木料',`${Math.min(bi+1,3)}/3`)+chip('字坯',`${st.filled/4}/${st.need/4}`)+chip('用时',fmt(api.time())));}
   api.on(window,'resize',fit);api.every(500,status);load();
 }};
@@ -844,22 +970,25 @@ start(stage,api){
     {t:'己',o:[['己','m'],['已','m'],['巳','m'],['己','n']]},{t:'未',o:[['未','m'],['末','m'],['未','n'],['末','n']]},
     {t:'戌',o:[['戌','m'],['戍','m'],['戊','m'],['戌','n']]},{t:'太',o:[['太','m'],['犬','m'],['大','m'],['太','n']]},
     {t:'祖',o:[['祖','m'],['祖','r180'],['租','m'],['祖','n']]}];
-  const LIMIT=12,MAXL=4;let qi=0,lives=MAXL,errs=0,lock=true,qStart=0;
+  const LIMIT=12,MAXL=4;let qi=0,lives=MAXL,errs=0,lock=true,qStart=0,hints=0,curItems=[];
   const prompt=h('div',{class:'mir-prompt panel'}),bar=h('div',{class:'timebar'},h('i')),opts=h('div',{class:'mir-opts'});
   const paper=h('div',{class:'print-paper'},h('span',{},''));
   stage.append(h('div',{class:'tip'},'字模上的字是反的——选出印到纸上正好是目标字的那一枚'),prompt,bar,opts,h('div',{class:'press'},h('span',{class:'outline',style:'font-size:20px'},'印出来：'),paper));
   function showQ(){const q=Q[qi];prompt.innerHTML='';prompt.append(h('span',{},`第 ${qi+1}/${Q.length} 题 · 要印出`),h('span',{class:'paper-char'},q.t));
-    opts.innerHTML='';shuffle(q.o.map((o,i)=>({ch:o[0],tf:o[1],ok:i===0}))).forEach(it=>{
-      const b=h('button',{class:'opt','aria-label':'字模'},h('span',{class:'type'},h('span',{style:`transform:${T[it.tf]}`},it.ch)));b.onclick=()=>answer(it,b);opts.append(b);});
+    opts.innerHTML='';curItems=[];shuffle(q.o.map((o,i)=>({ch:o[0],tf:o[1],ok:i===0}))).forEach(it=>{
+      const b=h('button',{class:'opt','aria-label':'字模'},h('span',{class:'type'},h('span',{style:`transform:${T[it.tf]}`},it.ch)));b.onclick=()=>answer(it,b);curItems.push({it,b});opts.append(b);});
     paper.firstChild.textContent='';qStart=performance.now();lock=false;status();}
   function wrongMsg(it,t){if(it.ch!==t)return `印出来是「${it.ch}」，可不是「${t}」！`;return{n:'印出来成了反字！',v:'印出来左右反了，还倒立着！',r90:'字躺倒了，像在睡午觉……',r180:'印出来是个倒字！'}[it.tf]||'不对哦';}
   function lose(msg){errs++;lives--;Snd.S.bad();toast(msg);status();lock=true;
     api.after(1000,()=>{if(lives<=0)api.fail('墨水用光啦！反字、倒字、形近字，再琢磨琢磨。');else{lock=false;qStart=performance.now();}});}
   function answer(it,b){if(lock||b.classList.contains('wrong'))return;lock=true;
     const sp=paper.firstChild;sp.textContent=it.ch;sp.style.transform=`scaleX(-1) ${T[it.tf]}`;paper.classList.remove('stamped');void paper.offsetWidth;paper.classList.add('stamped');Snd.S.stamp();
-    if(it.ok){Snd.S.good();burstAt(paper);floatAt(paper,'正！');api.after(900,()=>{qi++;if(qi>=Q.length)api.done(errs===0?3:errs===1?2:1,`失误 ${errs} 次`);else showQ();});}
+    if(it.ok){Snd.S.good();burstAt(paper);floatAt(paper,'正！');api.after(900,()=>{qi++;const e=errs+Math.ceil(hints/2);if(qi>=Q.length)api.done(e===0?3:e===1?2:1,`失误 ${errs} 次${hints?` · 提示 ${hints} 次`:''}`);else showQ();});}
     else{b.classList.add('wrong');shake(paper);lose(wrongMsg(it,Q[qi].t));}}
   function status(){api.status(chip('墨水','●'.repeat(Math.max(0,lives))+'○'.repeat(MAXL-Math.max(0,lives)))+chip('题目',`${Math.min(qi+1,Q.length)}/${Q.length}`));}
+  api.onResume(d=>{qStart+=d;});
+  api.setHint(()=>{if(lock)return;const w=curItems.filter(o=>!o.it.ok&&!o.b.classList.contains('wrong'));if(!w.length)return;
+    const o=w[(Math.random()*w.length)|0];o.b.classList.add('wrong');hints++;Snd.S.click();toast('这一枚印出来不对，帮你划掉了');},'去掉一个错的');
   api.every(80,()=>{if(lock)return;const f=Math.max(0,1-(performance.now()-qStart)/1000/LIMIT);bar.firstChild.style.transform=`scaleX(${f})`;if(f<=0)lose('时间到，墨都干了！');});
   showQ();
 }};
@@ -882,7 +1011,7 @@ start(stage,api){
   const norm=cells=>{const mx=Math.min(...cells.map(c=>c[0])),my=Math.min(...cells.map(c=>c[1]));return cells.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);};
   const P=DEF.map(d=>({...d,cur:norm(d.cells),at:null}));
   P.forEach(p=>{const k=(Math.random()*4)|0;for(let i=0;i<k;i++)p.cur=norm(p.cur.map(([x,y])=>[-y,x]));});
-  let sel=0,hover=null;
+  let sel=0,hover=null,hints=0;
   const cellsAt=(p,c,r)=>{const pv=p.cur[0];return p.cur.map(([x,y])=>[x-pv[0]+c,y-pv[1]+r]);};
   const occ=()=>{const o=new Array(C*R).fill(-1);P.forEach((p,pi)=>{if(p.at)cellsAt(p,p.at.c,p.at.r).forEach(([x,y])=>o[y*C+x]=pi);});return o;};
   const fits=(p,c,r,o)=>cellsAt(p,c,r).every(([x,y])=>x>=0&&y>=0&&x<C&&y<R&&o[y*C+x]<0);
@@ -912,120 +1041,197 @@ start(stage,api){
     if(pi>=0){P[pi].at=null;sel=pi;Snd.S.click();render();return;}
     if(sel==null){toast('先在右边选一件工具');return;}
     const p=P[sel];if(!fits(p,c.c,c.r,o)){Snd.S.bad();shake(box);return;}
-    p.at={c:c.c,r:c.r};Snd.S.drop();toast(p.info);const nx=P.findIndex(q=>!q.at);sel=nx<0?null:nx;hover=null;render();
-    if(occ().every(v=>v>=0)){Snd.S.good();burstAt(box);const t=api.time();api.after(700,()=>api.done(t<=45?3:t<=100?2:1,`用时 ${fmt(t)}`));}});
+    p.at={c:c.c,r:c.r};Snd.S.drop();toast(p.info);const nx=P.findIndex(q=>!q.at);sel=nx<0?null:nx;hover=null;render();checkDone();});
+  let finished=false;
+  function checkDone(){if(finished||!occ().every(v=>v>=0))return;finished=true;Snd.S.good();burstAt(box);const t=api.time()+hints*20;
+    api.after(700,()=>api.done(t<=45?3:t<=100?2:1,`用时 ${fmt(api.time())}${hints?` · 提示 ${hints} 次`:''}`));}
+  const ORI=P.map(p=>{const seen=new Set(),out=[];let s=p.cells;for(let f=0;f<2;f++){for(let r=0;r<4;r++){const n=norm(s),k=JSON.stringify(n);if(!seen.has(k)){seen.add(k);out.push(n);}s=s.map(([x,y])=>[-y,x]);}s=s.map(([x,y])=>[-x,y]);}return out;});
+  function solve(){const o=occ(),res={},rest=P.map((_,i)=>i).filter(i=>!P[i].at);
+    const bt=()=>{const f=o.indexOf(-1);if(f<0)return true;const fx=f%C,fy=(f/C)|0;
+      for(const i of rest){if(res[i])continue;for(const sh of ORI[i]){const pv=sh[0];const cl=sh.map(([x,y])=>[x-pv[0]+fx,y-pv[1]+fy]);
+        if(cl.every(([x,y])=>x>=0&&y>=0&&x<C&&y<R&&o[y*C+x]<0)){cl.forEach(([x,y])=>o[y*C+x]=i);res[i]={sh,c:fx,r:fy};if(bt())return true;cl.forEach(([x,y])=>o[y*C+x]=-1);delete res[i];}}}
+      return false;};
+    return bt()?res:null;}
+  api.setHint(()=>{if(finished)return;hints++;const r=solve();
+    if(!r){const placed=P.map((_,i)=>i).filter(i=>P[i].at);let fixed=false;
+      for(const i of placed){const keep=P[i].at;P[i].at=null;if(solve()){fixed=true;sel=i;Snd.S.click();toast(`「${P[i].name}」放的位置装不满，先帮你拿出来了`);break;}P[i].at=keep;}
+      if(!fixed){placed.forEach(i=>P[i].at=null);sel=placed.length?placed[0]:sel;Snd.S.click();toast('现在的摆法装不满，帮你全部拿出来重摆');}
+      hover=null;render();return;}
+    const keys=Object.keys(r).map(Number);const i=(sel!=null&&r[sel])?sel:keys[0];const s=r[i];
+    P[i].cur=s.sh;P[i].at={c:s.c,r:s.r};Snd.S.drop();toast(`帮你放好了「${P[i].name}」`);
+    const nx=P.findIndex(q=>!q.at);sel=nx<0?null:nx;hover=null;render();checkDone();},'帮我放一件');
   api.on(document,'keydown',e=>{if(e.key==='r'||e.key==='R')turn('r');if(e.key==='f'||e.key==='F')turn('f');});
   function status(){api.status(chip('已收好',`${P.filter(p=>p.at).length}/${P.length}`)+chip('用时',fmt(api.time())));}
   api.on(window,'resize',fit);api.every(500,status);fit();render();
 }};
 
-/* ================= 第四关 刻字（数织） ================= */
+/* ================= 第四关 刻字（贴样 → 发刀 → 剔空 → 试印） ================= */
 LV[4]={key:'carve',name:'刻字',icon:'刻',reward:'就',
-intro:[['m','刻字讲究“剔白留笔”：空白的木头剔掉，笔画留下来。'],['m','每行每列旁边的数字，告诉你那一行连着几格是笔画。'],['p','这不就是……数织？'],['m','什么织不织的，这叫手艺！刻出来的字可是反的哦。']],
-outro:[['m','刻好了！这一枚「就」字，是你亲手刻出来的。']],
-help:'数字表示这一行（或列）里连续笔画的长度，多个数字之间至少隔一格空白。“留笔画”模式下点击或拖动刻出笔画，“剔空白”模式（或右键）标记确定是空白的格子。所有行列都对上就完成，一共三个字。',
-fact:'活字刻的是“阳文”：剔去空白，让笔画凸起来。蘸墨以后，只有凸起的笔画能印到纸上。',
+intro:[['m','字样写好了，接下来刻字。'],['m','先把字样翻过来，反贴在木坯上。墨迹透过薄纸，木头上就是个反字。'],['m','再用刻刀沿着笔画的边下刀，这叫“发刀”；然后拿铲刀把空白剔掉，笔画就凸出来了。'],['p','反着贴、反着刻，印出来才是正的！'],['m','对喽。下刀要稳，别把笔画刻坏了。']],
+outro:[['m','刻好了！这一枚「就」字，是你亲手刻出来的。'],['m','贴样、发刀、剔空、试印，一步都省不得。']],
+steps:['贴样：先点「字样」把它翻过来，再点「木坯」，字样就反贴上去了','发刀：拖动刻刀划过带斜纹的格子，沿着墨线把笔画的边刻出来，别刻到黑色笔画','剔空：换铲刀拖过空白处，把多余的木头铲掉，笔画就凸出来了','试印：点「上墨试印」，印出来是正字就成了。一共刻三个字'],
+fact:'刻字前，要把写在薄纸上的字样反贴在木坯上，字迹透过纸背就成了反字。刻工先用刻刀沿笔画边缘下刀，叫“发刀”，再用铲刀剔去空白，留下凸起的“阳文”笔画。王祯在《造活字印书法》里写道：字样写好，“糊于板上，命工刊刻”。',
 start(stage,api){
-  const PZ=[{name:'上',rows:['..#..','.##..','..#..','..#..','#####']},
-    {name:'正',rows:['#######','...#...','...#...','.###.#.','...#.#.','...#.#.','#######']},
-    {name:'可',rows:['########','.#......','.#..###.','.#..#.#.','.#..###.','.#......','.#......','.###....']}];
-  let pi=0,mode=1,g=null,paint=null,busy=false,hints=0;
-  const clues=line=>{const o=[];let n=0;for(const v of line){if(v)n++;else if(n){o.push(n);n=0;}}if(n)o.push(n);return o.length?o:[0];};
-  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-  const host=h('div'),mF=h('button',{class:'btn sm'},'留笔画'),mX=h('button',{class:'btn sm alt'},'剔空白 ×');
-  mF.onclick=()=>setMode(1);mX.onclick=()=>setMode(2);
-  stage.append(h('div',{class:'tip'},'按数字刻字：数字是每行、每列连续笔画的长度。笔画留下，空白剔掉。'),host,
-    h('div',{class:'row'},mF,mX,h('button',{class:'btn sm alt',onclick:hint},'提示'),h('button',{class:'btn sm alt',onclick:()=>{if(!busy){load();Snd.S.click();}}},'清空')));
-  function setMode(m){mode=m;mF.className='btn sm'+(m===1?'':' alt');mX.className='btn sm'+(m===2?'':' alt');Snd.S.click();}
-  function load(){const p=PZ[pi];const T=p.rows.map(r=>[...r].map(ch=>ch==='#'?1:0));const Rn=T.length,Cn=T[0].length;
-    g={T,R:Rn,C:Cn,rc:T.map(clues),cc:[...Array(Cn)].map((_,x)=>clues(T.map(r=>r[x]))),s:T.map(r=>r.map(()=>0))};build();status();}
-  function build(){const{R,C,rc,cc}=g;const mr=Math.max(...rc.map(a=>a.length)),mc=Math.max(...cc.map(a=>a.length));
-    const W=stage.clientWidth-30,H=stage.clientHeight-170;const cs=Math.floor(Math.max(26,Math.min(54,W/(C+mr*.75+.6),H/(R+mc*.8+.6))));
-    const el=h('div',{class:'ng'});el.style.setProperty('--cs',cs+'px');el.style.gridTemplateColumns=`auto repeat(${C},${cs}px)`;el.style.gridTemplateRows=`auto repeat(${R},${cs}px)`;
-    el.append(h('div',{class:'ng-corner'}));cc.forEach((a,x)=>el.append(h('div',{class:'clue col','data-cx':x},...a.map(n=>h('span',{},n)))));
-    for(let y=0;y<R;y++){el.append(h('div',{class:'clue row','data-ry':y},...rc[y].map(n=>h('span',{},n))));
-      for(let x=0;x<C;x++){const c=h('div',{class:'ngc'});c.dataset.x=x;c.dataset.y=y;el.append(c);}}
-    host.innerHTML='';host.append(el);g.el=el;
-    el.addEventListener('pointerdown',e=>{const c=e.target.closest('.ngc');if(!c||busy)return;e.preventDefault();const x=+c.dataset.x,y=+c.dataset.y;const m=e.button===2?2:mode;paint={v:g.s[y][x]===m?0:m};set(x,y,paint.v);});
-    el.addEventListener('pointermove',e=>{if(!paint||busy)return;const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest&&t.closest('.ngc');if(c&&el.contains(c))set(+c.dataset.x,+c.dataset.y,paint.v);});
-    el.addEventListener('contextmenu',e=>e.preventDefault());}
-  api.on(window,'pointerup',()=>{paint=null;});
-  function set(x,y,v){if(g.s[y][x]===v||busy)return;g.s[y][x]=v;const c=g.el.querySelector(`.ngc[data-x="${x}"][data-y="${y}"]`);
-    c.className='ngc'+(v===1?' f':v===2?' x':'');if(v===1)Snd.S.chip();else Snd.S.click();
-    const rowOk=same(clues(g.s[y].map(q=>q===1)),g.rc[y]),colOk=same(clues(g.s.map(r=>r[x]===1)),g.cc[x]);
-    g.el.querySelector(`[data-ry="${y}"]`).classList.toggle('ok',rowOk);g.el.querySelector(`[data-cx="${x}"]`).classList.toggle('ok',colOk);
-    check();}
-  function check(){const{R,C,s,rc,cc}=g;for(let y=0;y<R;y++)if(!same(clues(s[y].map(q=>q===1)),rc[y]))return;for(let x=0;x<C;x++)if(!same(clues(s.map(r=>r[x]===1)),cc[x]))return;solved();}
-  function hint(){if(busy)return;const{R,C,s,T}=g;for(let y=0;y<R;y++)for(let x=0;x<C;x++){if(T[y][x]===1&&s[y][x]!==1){hints++;set(x,y,1);toast('提示：这一格是笔画');return;}if(T[y][x]===0&&s[y][x]===1){hints++;set(x,y,2);toast('提示：这一格应该剔掉');return;}}}
-  function solved(){busy=true;paint=null;g.el.classList.add('solved');Snd.S.good();burstAt(g.el,['#f0c08a','#d39258','#ffd23f'],18);
-    const pr=h('div',{class:'ng-print',style:`grid-template-columns:repeat(${g.C},12px)`});
-    for(let y=0;y<g.R;y++)for(let x=g.C-1;x>=0;x--)pr.append(h('i',{class:g.s[y][x]===1?'f':''}));
-    host.append(h('div',{class:'ng-res',style:'margin-top:14px;justify-content:center'},h('span',{class:'outline',style:'font-size:20px'},'印出来：'),pr,h('span',{class:'outline',style:'font-size:20px'},`是个「${PZ[pi].name}」！`)));
-    Snd.S.stamp();
-    api.after(1900,()=>{pi++;busy=false;if(pi<PZ.length)load();else{const t=api.time()+hints*25;api.done(t<=150?3:t<=300?2:1,`用时 ${fmt(api.time())}${hints?` · 提示 ${hints} 次`:''}`);}});}
-  function status(){api.status(chip('字',`${Math.min(pi+1,3)}/3`)+chip('用时',fmt(api.time()))+(hints?chip('提示',hints):''));}
-  api.every(500,status);load();
+  const CH=[{name:'上',rows:['....#....','....#....','....#....','....####.','....#....','....#....','....#....','....#....','#########']},
+    {name:'正',rows:['#########','....#....','....#....','.#..####.','.#..#....','.#..#....','.#..#....','.#..#....','#########']},
+    {name:'印',rows:['...#.....','..#..####','.#...#..#','.###.#..#','.#...#..#','.#...#..#','.###.#.##','.....#...','.....#...']}];
+  const N=11,STEPS=['贴样','发刀','剔空','试印'];
+  const TIPS=['先点「字样」把它翻过来，再点「木坯」，把字样反贴上去','拖动刻刀划过斜纹格：沿着墨线把笔画的边刻出来，别刻到黑色笔画','换铲刀：拖过空白处，把多余的木头铲掉，让笔画凸出来','笔画都凸出来了，点「上墨试印」看看'];
+  const KN=pix(KNIFE,{o:'#1d1006','#':'#dfe6ee',H:'#a9652f'}),CI=pix(CHISEL,{o:'#1d1006','#':'#dfe6ee',H:'#a9652f'});
+  let ci=0,step=0,mist=0,hints=0,g=null,busy=false,drag=null,flipped=false,warnT=0,chipT=0,fxT=0;
+  let block=null,cellEls=[],paper=null,paperLbl=null,resCol=null,brush=null;
+  const tip=h('div',{class:'tip'}),stepsEl=h('div',{class:'k4-steps'},...STEPS.map((s,i)=>h('span',{class:'k4-step'},`${i+1} ${s}`)));
+  const work=h('div',{class:'k4-work'}),act=h('div',{class:'row k4-act'}),tool=h('div',{class:'k4-tool'});
+  stage.append(tip,stepsEl,work,act,tool);
+  const waitA=ms=>new Promise(r=>api.after(ms,r));
+  const pulse=el=>{if(!el)return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');};
+  const padRows=rows=>{const T=[...Array(N)].map(()=>Array(N).fill(0));rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')T[y+1][x+1]=1;}));return T;};
+  const sheetCells=(el,M,nk)=>{el.innerHTML='';for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++)el.append(h('i',{class:M[y][x]?('f'+(nk&&nk(x,y)?' nk':'')):''}));};
+
+  function load(){const T=padRows(CH[ci].rows),W=T.map(r=>r.slice().reverse());const cells=[];
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const s=W[y][x]===1;let e=false;
+      if(!s)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(W[y+dy]&&W[y+dy][x+dx]===1)e=true;
+      cells.push({i:y*N+x,x,y,s,e,st:0,ink:false,nick:false});}
+    g={T,W,cells};flipped=false;busy=false;drag=null;build();setStep(0);}
+  function build(){work.innerHTML='';
+    paper=h('div',{class:'k4-sheet tap',role:'button',tabindex:'0','aria-label':'字样，点一下翻面'});sheetCells(paper,g.T);
+    paper.onclick=()=>{if(busy||step!==0)return;if(!flipped)flip();else{toast('字样已经翻好了，点木坯贴上去');pulse(block);}};
+    paperLbl=h('div',{class:'outline k4-lbl'},`字样「${CH[ci].name}」`);resCol=h('div',{class:'k4-col k4-res'});
+    block=h('div',{class:'k4-block','aria-label':'木坯'});cellEls=g.cells.map(c=>{const d=h('div',{class:'k4c'+(c.e?' e':'')});d.dataset.i=c.i;block.append(d);return d;});
+    brush=h('div',{class:'k4-brush'});block.append(brush);
+    work.append(h('div',{class:'k4-col'},paperLbl,paper,resCol),h('div',{class:'k4-col'},h('div',{class:'outline k4-lbl'},'木坯'),block));
+    block.addEventListener('pointerdown',e=>{if(busy)return;if(step===0){blockTap();return;}if(step!==1&&step!==2)return;e.preventDefault();drag={hit:new Set()};apply(e);});
+    block.addEventListener('contextmenu',e=>e.preventDefault());}
+  function fit(){if(!block)return;const W=stage.clientWidth,H=stage.clientHeight,narrow=W<640;
+    const ps=step===0?(narrow?8:11):(narrow?5:8);paper.style.setProperty('--ps',ps+'px');resCol.style.setProperty('--ps',ps+'px');
+    const pw=ps*10.6+30;const cs=Math.floor(Math.max(20,Math.min(46,(W-40-pw)/(N+.6),(H-275)/(N+.6))));
+    block.style.setProperty('--cs',cs+'px');block.style.setProperty('--n',N);}
+  function setStep(s){step=s;tip.textContent=TIPS[s];
+    [...stepsEl.children].forEach((e,i)=>e.className='k4-step'+(i<s?' ok':i===s?' on':''));
+    block.classList.toggle('guide',s===1);block.classList.toggle('relief',s>=2);block.classList.toggle('tooling',s===1||s===2);
+    paper.classList.toggle('tap',s===0);act.innerHTML='';
+    if(s===1||s===2)act.append(h('span',{class:'chip k4-chip',html:(s===1?KN:CI)+(s===1?'刻刀：沿墨线发刀':'铲刀：剔除空白（一次铲九格）')}));
+    if(s===3)act.append(h('button',{class:'btn',onclick:print},'上墨试印'));
+    tool.innerHTML=s===1?KN:s===2?CI:'';tool.style.display='none';brush.style.display='none';fit();status();}
+  function blockTap(){if(!flipped){mist++;Snd.S.bad();shake(block);toast('字面朝上贴，刻出来印的会是反字！先点字样把它翻过来');pulse(paper);status();return;}paste();}
+  async function flip(){busy=true;Snd.S.paper();
+    await paper.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:160,easing:'ease-in'}).finished;
+    paper.classList.add('back');sheetCells(paper,g.W);paperLbl.textContent='字样（翻到背面）';
+    await paper.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:160,easing:'ease-out'}).finished;
+    if(api.over)return;flipped=true;busy=false;tip.textContent='翻过来了：透过纸背看，字是反的。现在点木坯，把字样贴上去';pulse(block);}
+  async function paste(){busy=true;Snd.S.paper();
+    const ps=parseFloat(paper.style.getPropertyValue('--ps'))||8,a=paper.getBoundingClientRect();
+    const c1=cellEls[N+1].getBoundingClientRect(),c2=cellEls[(N-2)*N+N-2].getBoundingClientRect();
+    const k=(c2.right-c1.left)/(9*ps),off=3+ps*.8;
+    const cl=paper.cloneNode(true);cl.className='k4-sheet back';cl.removeAttribute('tabindex');cl.style.cssText=`position:fixed;left:0;top:0;margin:0;z-index:3;pointer-events:none;transform-origin:0 0;--ps:${ps}px`;
+    $('#fx').append(cl);paper.style.visibility='hidden';
+    await cl.animate([{transform:`translate(${a.left}px,${a.top}px) scale(1)`},{transform:`translate(${c1.left-off*k}px,${c1.top-off*k}px) scale(${k})`}],{duration:560,easing:'cubic-bezier(.3,.9,.4,1)',fill:'forwards'}).finished;
+    if(api.over){cl.remove();return;}
+    Snd.S.brush();g.cells.forEach(c=>{if(c.s)api.after(120+c.y*40,()=>{c.ink=true;paint(c);});});
+    await cl.animate([{opacity:1},{opacity:0}],{duration:600,delay:260,fill:'forwards'}).finished;cl.remove();
+    if(api.over)return;
+    paper.classList.remove('back');sheetCells(paper,g.T);paperLbl.textContent=`字样「${CH[ci].name}」`;paper.style.visibility='';
+    busy=false;setStep(1);toast('字样贴好了，木头上是反字');}
+  function paint(c){const d=cellEls[c.i];let cls='k4c';if(c.e)cls+=' e';if(c.ink)cls+=' ink';if(c.st===1)cls+=' cut';if(c.st===2)cls+=' clr';if(c.nick)cls+=' nick';d.className=cls;
+    if(c.st){const W=g.W,sh=[],w=c.st===1?3:5,col=c.st===1?'#3b1c08':'#4a250c';
+      if(W[c.y][c.x-1])sh.push(`inset ${w}px 0 0 ${col}`);if(W[c.y][c.x+1])sh.push(`inset -${w}px 0 0 ${col}`);
+      if(W[c.y-1]&&W[c.y-1][c.x])sh.push(`inset 0 ${w}px 0 ${col}`);if(W[c.y+1]&&W[c.y+1][c.x])sh.push(`inset 0 -${w}px 0 ${col}`);d.style.boxShadow=sh.join(',');}
+    else d.style.boxShadow='';}
+  function cellAt(e){const t=document.elementFromPoint(e.clientX,e.clientY);const d=t&&t.closest&&t.closest('.k4c');if(!d||!block||!block.contains(d))return null;
+    const r=d.getBoundingClientRect();return{c:g.cells[+d.dataset.i],d,fx:(e.clientX-r.left)/r.width,fy:(e.clientY-r.top)/r.height};}
+  function chipSnd(){const now=performance.now();if(now-chipT>70){chipT=now;Snd.S.chip();}}
+  function apply(e){if(busy||!drag)return;const hit=cellAt(e);if(!hit)return;const c=hit.c;
+    if(step===1){
+      if(c.s){if(Math.abs(hit.fx-.5)<.32&&Math.abs(hit.fy-.5)<.32&&!drag.hit.has(c.i)){drag.hit.add(c.i);hurt(c,hit.d);}return;}
+      if(c.e&&c.st===0){c.st=1;paint(c);chipSnd();status();if(g.cells.every(q=>!q.e||q.st>=1))stepDone(2,'边都刻好了！换铲刀，把空白剔掉');}}
+    else if(step===2){let n=0;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=c.x+dx,y=c.y+dy;if(x<0||y<0||x>=N||y>=N)continue;const q=g.cells[y*N+x];if(q.s||q.st===2)continue;q.st=2;paint(q);n++;}
+      if(n){chipSnd();const now=performance.now();if(now-fxT>110){fxT=now;burstAt(hit.d,['#f0c08a','#d39258','#fff3d6'],5);}status();
+        if(g.cells.every(q=>q.s||q.st===2))stepDone(3,'空白剔干净了，笔画凸出来啦！');}}}
+  function hurt(c,d){if(!c.nick){c.nick=true;mist++;}paint(c);d.classList.add('hit');Snd.S.bad();
+    const now=performance.now();if(now-warnT>1400){warnT=now;toast('小心！刻到笔画了——只划带斜纹的格子');}status();}
+  function stepDone(s,msg){busy=true;drag=null;Snd.S.good();toast(msg);api.after(650,()=>{busy=false;setStep(s);});}
+  function moveTool(e){if(!block)return;const on=(step===1||step===2)&&!busy&&e.pointerType==='mouse';const hit=on?cellAt(e):null;
+    if(!hit){tool.style.display='none';brush.style.display='none';return;}
+    tool.style.display='block';tool.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+    if(step===2){brush.style.display='block';brush.style.left=`calc(var(--cs) * ${hit.c.x-.75})`;brush.style.top=`calc(var(--cs) * ${hit.c.y-.75})`;}else brush.style.display='none';}
+  api.on(window,'pointermove',e=>{moveTool(e);if(drag)apply(e);});
+  api.on(window,'pointerup',()=>{drag=null;});api.on(window,'pointercancel',()=>{drag=null;});
+  async function print(){if(busy||step!==3)return;busy=true;act.innerHTML='';
+    block.classList.add('inked');Snd.S.ink();await waitA(420);
+    const sh=h('div',{class:'k4-press'});block.append(sh);
+    await sh.animate([{transform:'translateY(-140%)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-in',fill:'forwards'}).finished;
+    Snd.S.stamp();await waitA(260);Snd.S.paper();
+    await sh.animate([{transform:'none',opacity:1},{transform:'translateY(-140%)',opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'}).finished;sh.remove();
+    if(api.over)return;
+    const res=h('div',{class:'k4-sheet'});sheetCells(res,g.T,(x,y)=>g.cells[y*N+(N-1-x)].nick);
+    const nicks=g.cells.filter(c=>c.nick).length;
+    resCol.innerHTML='';resCol.append(h('div',{class:'outline k4-lbl'},'印出来'),res);
+    tip.textContent=nicks?`印出来是「${CH[ci].name}」——有 ${nicks} 处笔画刻坏了，印得发白`:`印出来是正的「${CH[ci].name}」，和字样一模一样！`;
+    [...stepsEl.children].forEach(e=>e.className='k4-step ok');step=4;
+    Snd.S.good();fit();burstAt(res,['#ffd23f','#cf3a20','#ffffff'],16);floatAt(res,nicks?'成了':'正！');status();
+    api.after(2300,()=>{ci++;if(ci<CH.length)load();else{const t=api.time();api.done(mist<=2?3:mist<=6?2:1,`用时 ${fmt(t)} · 失误 ${mist} 次${hints?` · 提示 ${hints} 次`:''}`);}});}
+  api.setHint(()=>{if(busy||!g)return;hints++;status();
+    if(step===0){if(!flipped){pulse(paper);toast('先点这张字样，把它翻过来');}else{pulse(block);toast('再点木坯，把字样贴上去');}return;}
+    if(step===3){pulse(act.querySelector('.btn'));toast('点「上墨试印」');return;}
+    const want=g.cells.filter(c=>step===1?(c.e&&c.st===0):(!c.s&&c.st<2));
+    want.forEach(c=>{const d=cellEls[c.i];d.classList.remove('hl');void d.offsetWidth;d.classList.add('hl');});
+    toast(step===1?`还有 ${want.length} 格没下刀，发光的就是`:`还有 ${want.length} 格空白没铲掉，发光的就是`);},'指给我看');
+  function status(){if(!g)return;const left=step===1?g.cells.filter(c=>c.e&&c.st===0).length:step===2?g.cells.filter(c=>!c.s&&c.st<2).length:null;
+    api.status(chip('字',`${Math.min(ci+1,CH.length)}/${CH.length}`)+chip('工序',STEPS[Math.min(step,3)])+(left!=null?chip('剩余',`${left} 格`):'')+chip('失误',mist));}
+  api.on(window,'resize',fit);load();
 }};
 
-/* ================= 第五关 排字（转轮排字架） ================= */
-LV[5]={key:'wheel',name:'排字',icon:'排',reward:'徽',
-intro:[['m','元代有位王祯，在咱们皖南的旌德县做官时，请工匠刻了三万多个木活字。'],['m','他还造了转轮排字架：人坐着不动，转动轮盘让字自己过来，这叫“以字就人”。'],['m','咱们宗谱开头的族训——“耕读传家，敬祖睦族”，你来排。'],['p','轮盘上的字是按韵排的？那我看拼音找！']],
+/* ================= 第五关 排字（拣字 → 敲平 → 试印） ================= */
+LV[5]={key:'compose',name:'排字',icon:'排',reward:'徽',
+intro:[['m','元代有位王祯，在咱们皖南的旌德县做官时，请工匠刻了三万多个木活字。'],['m','活字都码在字架上，每一格贴着标签。排字，就是照着原稿把字一个个拣出来，排进版框。'],['m','宗谱开头的族训——“耕读传家，敬祖睦族”，你来拣。'],['p','字架上长得像的字好多……我看准了再拿！']],
 outro:[['m','排得漂亮！这个「徽」字给你。'],['m','对了，刚才雨好像要来了……你听见雷声没有？']],
-help:'第一步：点轮盘上需要的字，轮盘会把它转到“取字口”取下来。轮盘按韵母分区，照着族训的拼音去找更快。第二步：把取下的字排进版框。版上的字是反的，整版印到纸上会左右对调——纸上要从右往左竖着读出“耕读传家，敬祖睦族”。',
-fact:'元代王祯任旌德县尹时，请工匠刻木活字三万多个，并设计转轮排字架，按韵分格，“以字就人”，用来试印《旌德县志》。',
+steps:['照着原稿按顺序拣字：红框标着下一个要拣的字','在字架上找到它点一下。看清格子上的标签，形近字（读/续、族/旅……）别拿错','八个字排进版框后，点冒头的活字，用木槌把它们敲平','最后点「试印一张」，纸上从右往左读'],
+fact:'元代王祯任旌德县尹时，请工匠刻木活字三万多个，按韵分格存放，并设计转轮排字架，“以字就人”，用来试印《旌德县志》。排好的版要用木槌敲平，字面一样高，印出来才均匀。',
 start(stage,api){
-  const G=[{g:'u',c:'读族祖睦书福',col:'#f7d488'},{g:'ing eng',c:'耕敬明兴',col:'#a8d8a0'},{g:'an uan',c:'传安山源',col:'#f2a99a'},{g:'a ia ua',c:'家华花',col:'#a9c8f0'},{g:'i',c:'礼义诗',col:'#d7b6ef'}];
-  const slots=[];G.forEach((gr,gi)=>[...gr.c].forEach(ch=>slots.push({ch,gi,gone:false})));const N=slots.length,STEP=360/N;
-  const COLS=[['耕','读','传','家'],['敬','祖','睦','族']];const PY={耕:'gēng',读:'dú',传:'chuán',家:'jiā',敬:'jìng',祖:'zǔ',睦:'mù',族:'zú'};
-  const need=new Set(COLS.flat());const picked=[];let rot=Math.round(Math.random()*N)*STEP,steps=0,mist=0,busy=false,phase=1;
-  const wheel=h('div',{class:'wheel'}),base=h('div',{class:'wheel-base'});
-  let a0=0;const stops=G.map(gr=>{const s=a0*STEP,e=(a0+gr.c.length)*STEP;a0+=gr.c.length;return `${gr.col} ${s}deg ${e}deg`;});
-  base.style.background=`conic-gradient(from ${-STEP/2}deg, ${stops.join(',')})`;wheel.append(base);
-  const labels=[];let si=0;G.forEach(gr=>{const mid=(si+(gr.c.length-1)/2)*STEP;si+=gr.c.length;const l=h('div',{class:'wlabel'},gr.g);labels.push({el:l,a:mid});wheel.append(l);});
-  slots.forEach((s,i)=>{const b=h('button',{class:'wch','aria-label':s.ch},h('span',{class:'type'},s.ch));b.onclick=()=>pick(i);s.el=b;wheel.append(b);});
-  const ptr=h('div',{class:'wheel-ptr'},'取字口');wheel.append(h('div',{class:'wheel-hub'},h('span',{},'以字'),h('span',{},'就人')),ptr);
-  const tcols=COLS.map(col=>h('div',{class:'tcol'},...col.map(ch=>h('div',{class:'tch','data-ch':ch},h('span',{class:'t'},ch),h('small',{},PY[ch])))));
-  const target=h('div',{class:'panel'},h('div',{style:'font-size:18px;margin-bottom:8px;text-align:center'},'族训（从右往左读）'),h('div',{class:'target'},...tcols));
-  const wrap=h('div',{class:'pz-wrap'},wheel,target);
-  stage.append(h('div',{class:'tip'},'点轮盘上的字，轮盘会把它转到“取字口”。看拼音、按韵找字更快！'),wrap);
-  function place(dur){const tr=`transform ${dur}s ease-in-out`;base.style.transition=tr;base.style.transform=`rotate(${rot}deg)`;
-    slots.forEach((s,i)=>{const a=i*STEP+rot;s.el.style.transition=tr;s.el.style.transform=`rotate(${a}deg) translateY(calc(var(--W) * -0.385)) rotate(${-a}deg)`;});
-    labels.forEach(l=>{const a=l.a+rot;l.el.style.transition=tr;l.el.style.transform=`rotate(${a}deg) translateY(calc(var(--W) * -0.245)) rotate(${-a}deg)`;});}
-  function pick(i){if(busy||phase!==1)return;const s=slots[i];if(s.gone)return;
-    const d=(((-i*STEP-rot)%360)+540)%360-180;const n=Math.round(Math.abs(d)/STEP);steps+=n;rot+=d;busy=true;const dur=Math.min(1.1,.15+n*.07);place(dur);
-    for(let k=0;k<n;k++)api.after(k*dur*1000/Math.max(1,n),()=>Snd.S.tick());
-    api.after(dur*1000+30,()=>{busy=false;
-      if(need.has(s.ch)&&!picked.includes(s.ch)){s.gone=true;s.el.classList.add('gone');picked.push(s.ch);Snd.S.pick();burstAt(ptr,null,10);
-        const t=target.querySelector(`[data-ch="${s.ch}"]`);t.classList.add('got');status();if(picked.length===need.size)api.after(600,toPhase2);}
-      else{mist++;Snd.S.bad();toast(`「${s.ch}」这句族训里用不上`);shake(wheel);status();}});}
-  let fstate=[[null,null,null,null],[null,null,null,null]],selCh=null,frame,tray,sheetBox;
-  function toPhase2(){phase=2;Snd.S.good();toast('字取齐了！接下来排进版框');wrap.innerHTML='';
-    stage.querySelector('.tip').textContent='版上的字是反的，整版印到纸上会左右对调。纸上要从右往左读出：耕读传家，敬祖睦族。';
-    const fs=Math.floor(Math.max(46,Math.min(72,(stage.clientHeight-220)/4.4)));
-    frame=h('div',{class:'frame',style:`--fs:${fs}px`});tray=h('div',{class:'ptray'});sheetBox=h('div');
-    wrap.append(h('div',{class:'proof-col'},h('div',{class:'outline',style:'font-size:18px'},'版框（反面）'),frame),
-      h('div',{class:'proof-col'},h('div',{class:'outline',style:'font-size:18px'},'取下的字'),tray,
-        h('button',{class:'btn sm',onclick:printTry},'试印一张'),sheetBox));
-    renderFrame();}
-  function renderFrame(){frame.innerHTML='';for(let r=0;r<4;r++)for(let c=0;c<2;c++){const ch=fstate[c][r];
-      const b=h('button',{class:'fslot','aria-label':ch?`版框里的${ch}`:'空位'},ch?h('span',{class:'type'},h('span',{class:'mir'},ch)):null);
-      b.onclick=()=>slotClick(c,r);frame.append(b);}
-    tray.innerHTML='';const used=new Set(fstate.flat().filter(Boolean));
-    picked.filter(ch=>!used.has(ch)).forEach(ch=>{const b=h('button',{class:ch===selCh?'sel':'','aria-label':ch},h('span',{class:'type'},h('span',{class:'mir'},ch)));b.onclick=()=>{selCh=ch;Snd.S.click();renderFrame();};tray.append(b);});
-    if(!tray.children.length)tray.append(h('span',{class:'outline',style:'font-size:16px'},'都排上了，试印看看！'));}
-  function slotClick(c,r){const cur=fstate[c][r];
-    if(cur){if(selCh){fstate[c][r]=selCh;selCh=null;Snd.S.drop();}else{fstate[c][r]=null;Snd.S.click();}renderFrame();return;}
-    if(!selCh){toast('先从右边选一个字');return;}fstate[c][r]=selCh;selCh=null;Snd.S.drop();renderFrame();}
-  function printTry(){if(fstate.flat().some(v=>!v)){Snd.S.bad();toast('版框还没排满');return;}
-    Snd.S.stamp();const left=fstate[1],right=fstate[0];
-    sheetBox.innerHTML='';sheetBox.append(h('div',{class:'psheet'},h('div',{},...right.map(c=>h('span',{},c))),h('div',{},...left.map(c=>h('span',{},c)))));
-    const ok=COLS.every((col,c)=>col.every((ch,r)=>fstate[c][r]===ch));
-    if(ok){Snd.S.good();burstAt(sheetBox);busy=true;const t=api.time();
-      api.after(1300,()=>api.done(t<=80&&mist<=1?3:t<=160&&mist<=4?2:1,`用时 ${fmt(t)} · 转盘 ${steps} 格 · 失误 ${mist} 次`));}
-    else{mist++;Snd.S.bad();toast('印出来读不通！记住：版上的左边，印到纸上就跑到右边了');status();
-      api.after(50,()=>{const btns=$$('.fslot',frame);COLS.forEach((col,c)=>col.forEach((ch,r)=>{if(fstate[c][r]!==ch)btns[r*2+c].classList.add('bad');}));});}}
-  function status(){api.status(chip(phase===1?'取字':'排版',phase===1?`${picked.length}/8`:'试印')+chip('转盘',`${steps} 格`)+chip('失误',mist)+chip('用时',fmt(api.time())));}
-  place(0);api.every(500,status);status();
+  const MS=['耕读传家','敬祖睦族'],SEQ=[...MS.join('')];
+  const DECOY={耕:'耘',读:'续',传:'转',家:'冢',敬:'警',祖:'租',睦:'眸',族:'旅'};
+  const all=shuffle([...SEQ,...Object.values(DECOY),...'书礼诗山明安福华']);
+  let k=0,mist=0,hints=0,phase='pick',busy=false;
+  const tip=h('div',{class:'tip'},'照着原稿按顺序拣字：红框是下一个要拣的字，到字架上找到它点一下');
+  const kase=h('div',{class:'k5-case'});
+  const cells=all.map(ch=>{const b=h('button',{class:'k5-cell','aria-label':`字架上的「${ch}」`},h('span',{class:'type'},h('span',{class:'mir'},ch)),h('span',{class:'k5-lab'},ch));b.onclick=()=>pick(ch,b);kase.append(b);return{ch,b};});
+  const ms=h('div',{class:'k5-ms'},...MS.map((col,c)=>h('div',{class:'col'},...[...col].map((ch,r)=>h('span',{'data-k':c*4+r},ch)))));
+  const frame=h('div',{class:'k5-frame'});
+  for(let r=0;r<4;r++)for(let c=0;c<2;c++){const s=h('button',{class:'k5-slot','aria-label':'版框'});s.onclick=()=>tapSlot(s);frame.append(s);}
+  const slotOf=i=>frame.children[(i%4)*2+(i<4?0:1)];
+  const act=h('div',{class:'row k5-act'});
+  stage.append(tip,h('div',{class:'k5-wrap'},
+    h('div',{class:'k5-side'},h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'原稿'),ms),h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'版框（反面）'),frame)),
+    h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'字架（格子上贴着标签）'),kase)),act);
+  function fit(){const W=stage.clientWidth,H=stage.clientHeight,narrow=W<780;
+    const kcW=narrow?(W-50)/6.4:(W-300)/6.4,kcH=narrow?(H-270)/5.4:(H-150)/5.4;
+    kase.style.setProperty('--kc',Math.floor(Math.max(40,Math.min(70,kcW,kcH)))+'px');
+    frame.style.setProperty('--fs',(narrow?36:52)+'px');ms.style.setProperty('--mc',(narrow?27:38)+'px');}
+  function markMs(){$$('span',ms).forEach(s=>{const i=+s.dataset.k;s.className=i<k?'done':i===k?'cur':'';});}
+  async function pick(ch,b){if(busy||phase!=='pick'||b.classList.contains('empty'))return;const want=SEQ[k];
+    if(ch!==want){mist++;Snd.S.bad();shake(b);toast(`这是「${ch}」，原稿上要的是「${want}」`);status();return;}
+    busy=true;Snd.S.pick();const slot=slotOf(k),ty=b.querySelector('.type');b.classList.add('empty');
+    await flyType(ty,slot,ch);if(api.over)return;
+    slot.append(h('span',{class:'type'},h('span',{class:'mir'},ch)));slot.classList.add('full');Snd.S.drop();
+    k++;markMs();status();busy=false;if(k===SEQ.length)toLevel();}
+  function toLevel(){phase='level';Snd.S.good();toast('字拣齐了！');
+    shuffle([0,1,2,3,4,5,6,7]).slice(0,3).forEach(i=>slotOf(i).classList.add('up'));
+    tip.textContent='有三枚活字冒头了，高低不平印出来会花——点它们，用木槌敲平';status();}
+  function tapSlot(s){if(phase!=='level'||!s.classList.contains('up'))return;hammer(s);s.classList.remove('up','pulse');Snd.S.stamp();burstAt(s,['#f0c08a','#fff3d6'],6);
+    if(!frame.querySelector('.up')){phase='print';tip.textContent='版面平平整整，可以试印了';act.append(h('button',{class:'btn',onclick:printTry},'试印一张'));}status();}
+  function printTry(){if(phase!=='print')return;phase='done';act.innerHTML='';Snd.S.stamp();
+    const sheet=h('div',{class:'psheet'},...MS.map(col=>h('div',{},...[...col].map(c=>h('span',{},c)))));
+    act.append(h('span',{class:'outline',style:'font-size:18px'},'印出来：'),sheet);
+    tip.textContent='版上是反字，印到纸上就正了：从右往左读，耕读传家，敬祖睦族';
+    Snd.S.good();burstAt(sheet);const t=api.time(),e=mist+hints;status();
+    api.after(1700,()=>api.done(t<=60&&e<=1?3:t<=120&&e<=3?2:1,`用时 ${fmt(t)} · 拿错 ${mist} 次${hints?` · 提示 ${hints} 次`:''}`));}
+  api.setHint(()=>{hints++;status();
+    if(phase==='pick'){const c=cells.find(o=>o.ch===SEQ[k]&&!o.b.classList.contains('empty'));if(c){c.b.classList.remove('hl');void c.b.offsetWidth;c.b.classList.add('hl');api.after(2800,()=>c.b.classList.remove('hl'));toast(`「${SEQ[k]}」在发光的那一格`);}}
+    else if(phase==='level'){$$('.k5-slot.up',frame).forEach(s=>{s.classList.remove('pulse');void s.offsetWidth;s.classList.add('pulse');});toast('点那几枚冒头的活字');}
+    else if(phase==='print'){const b=act.querySelector('.btn');if(b){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');}}},'指给我看');
+  function status(){api.status(chip(phase==='pick'?'拣字':'排版',phase==='pick'?`${k}/8`:phase==='level'?'敲平':'试印')+chip('拿错',mist)+chip('用时',fmt(api.time())));}
+  api.on(window,'resize',fit);api.every(500,status);fit();markMs();status();
 }};
 
 /* ================= 第六关 刷印（节奏） ================= */
@@ -1053,12 +1259,13 @@ start(stage,api){
   const ov=h('div',{class:'ov'},h('button',{class:'btn'},'开始刷印'));lane.append(ov);
   stage.append(h('div',{class:'rh'},h('div',{class:'rh-top'},plate,stack),lane,h('div',{class:'rh-btns'},keys.ink,keys.paper,keys.brush)));
   ov.firstChild.onclick=()=>{ov.remove();songStart=Snd.play('play',true);running=true;};
+  api.onPause(()=>Snd.pause());api.onResume(()=>Snd.resume());
   function setInk(v){ink=Math.max(0,Math.min(1,v));plate.style.setProperty('--inklv',ink);}
   function visual(type){const b=keys[type];b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),90);
     if(type==='ink'){Snd.S.ink();setInk(ink+.34);}else if(type==='paper'){Snd.S.paper();plate.classList.add('paper');}
     else{Snd.S.brush();plate.classList.remove('brushing');void plate.offsetWidth;plate.classList.add('brushing');}}
   function showJudge(t,c){judge.textContent=t;judge.style.color=c;judge.getAnimations().forEach(a=>a.cancel());judge.animate([{transform:'translateY(6px)',opacity:0},{transform:'none',opacity:1,offset:.25},{opacity:1,offset:.7},{opacity:0}],{duration:600});}
-  function press(type){if(!running)return;visual(type);const now=Snd.now()-songStart;let best=null,bd=9;
+  function press(type){if(!running||api.paused)return;visual(type);const now=Snd.now()-songStart;let best=null,bd=9;
     for(const n of notes){if(n.res||n.type!==type)continue;const d=Math.abs(n.t-now);if(d<bd){bd=d;best=n;}if(n.t-now>1)break;}
     if(best&&bd<=WIN){best.res=bd<=PERF?'perfect':'good';best.el.classList.add('hit');if(best.res==='perfect'){perf++;showJudge('完美！','#ffe14d');}else{good++;showJudge('不错','#9fe08a');}
       combo++;maxCombo=Math.max(maxCombo,combo);}
@@ -1100,13 +1307,14 @@ start(stage,api){
   const proof=sheet(false);
   const wrap=h('div',{class:'proof-wrap'},h('div',{class:'proof-col'},h('div',{class:'outline',style:'font-size:18px'},'原稿'),sheet(true)),
     h('div',{class:'proof-col'},h('div',{class:'outline',style:'font-size:18px'},'校样（点出错字）'),proof));
-  const hb=h('button',{class:'btn sm alt',onclick:hint},'提示');stage.append(wrap,h('div',{class:'row'},hb));
+  stage.append(wrap);
   function mark(cell,key){foundSet.add(key);found++;cell.classList.add('found');cell.append(h('em',{},ERR[key].lab));}
   function tap(cell,key){if(foundSet.has(key))return;
     if(ERR[key]){mark(cell,key);Snd.S.good();burstAt(cell,null,8);status();if(found===TOTAL)api.after(900,phase2);}
     else{mist++;Snd.S.bad();shake(cell);toast('这个字没印错哦');status();}}
   function hint(){const k=Object.keys(ERR).find(k=>!foundSet.has(k));if(!k)return;hints++;mark(cellMap[k],k);Snd.S.click();toast(`提示：这里有个${ERR[k].lab}`);status();if(found===TOTAL)api.after(900,phase2);}
-  let phase=1;
+  let phase=1,bindHint=null;
+  api.setHint(()=>{if(phase===1)hint();else if(bindHint)bindHint();},'指给我看');
   function phase2(){phase=2;Snd.S.good();toast('校对完成！开始装订');stage.innerHTML='';
     const tip2=h('div',{class:'tip'},'依次点针眼走线：每段虚线都要走一遍，不能重复，像一笔画');
     const N={P1:[44,40],P2:[44,88],P3:[44,136],P4:[44,184],H1:[100,40],H2:[100,88],H3:[100,136],H4:[100,184]};
@@ -1126,6 +1334,12 @@ start(stage,api){
       nodes.forEach(nd=>{const k=nd.dataset.n;nd.classList.toggle('cur',k===cur);nd.classList.toggle('can',!!cur&&E.some(([a,b],i)=>!used.has(i)&&((a===cur&&b===k)||(b===cur&&a===k))));nd.classList.toggle('odd',fails>=2&&!cur&&deg[k]%2===1);});status();}
     function restart(){cur=null;used.clear();render();}
     reset.onclick=()=>{Snd.S.click();restart();};
+    const pathFrom=(node,u)=>{if(u.size===E.length)return[];for(let i=0;i<E.length;i++){if(u.has(i))continue;const[a,b]=E[i];if(a!==node&&b!==node)continue;
+      const nx=a===node?b:a;u.add(i);const r=pathFrom(nx,u);u.delete(i);if(r)return[nx,...r];}return null;};
+    bindHint=()=>{let target;const oddK=Object.keys(N).find(k=>deg[k]%2===1);
+      if(!cur){target=oddK;toast('从发光的针眼下针：它连着三条线');}
+      else{const p=pathFrom(cur,new Set(used));if(p&&p.length){target=p[0];toast('下一针走发光的那个针眼');}else{restart();target=oddK;toast('这样走不通了，从发光的针眼重新开始');}}
+      hints++;status();nodes.forEach(n=>n.classList.remove('hint'));const el=nodes.find(n=>n.dataset.n===target);if(el){void el.getBoundingClientRect();el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),2400);}};
     nodes.forEach(nd=>nd.addEventListener('click',()=>{const k=nd.dataset.n;
       if(!cur){cur=k;Snd.S.thread();render();return;}
       const ei=E.findIndex(([a,b],i)=>!used.has(i)&&((a===cur&&b===k)||(b===cur&&a===k)));
@@ -1137,7 +1351,7 @@ start(stage,api){
         toast(fails>=2?'线头卡住了！提示：从连着三条线的针眼下针（发光的那两个）':'线头卡住了，还有线没走完……换个针眼下针试试');
         api.after(1100,restart);}}));
     render();}
-  function status(){api.status(phase===1?chip('错字',`${found}/${TOTAL}`)+chip('失误',mist)+(hints?chip('提示',hints):''):chip('装订','穿线中')+chip('重来',fails));}
+  function status(){api.status(phase===1?chip('错字',`${found}/${TOTAL}`)+chip('失误',mist)+(hints?chip('提示',hints):''):chip('装订','穿线中')+chip('重来',fails)+(hints?chip('提示',hints):''));}
   status();
 }};
 
@@ -1158,6 +1372,7 @@ start(stage,api){
   const drops=[...Array(60)].map(()=>({x:Math.random(),y:Math.random(),l:rnd(8,16)}));
   const ov=h('div',{class:'ov'},h('button',{class:'btn'},'开始接字'));box.append(ov);
   ov.firstChild.onclick=()=>{ov.remove();running=true;t0=performance.now();last=t0;};
+  api.onResume(d=>{t0+=d;});
   const setT=e=>{const r=box.getBoundingClientRect();tx=e.clientX-r.left;};
   api.on(box,'pointermove',setT);api.on(box,'pointerdown',setT);
   api.on(document,'keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')kl=1;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')kr=1;});
@@ -1201,6 +1416,167 @@ start(stage,api){
   });
   api.status(chip('得分',0)+chip('生命','♥♥♥')+chip('剩余',fmt(DUR)));
 }};
+
+
+/* ================= 每关的玩法要点 + 示范动画 ================= */
+LV[1].steps=['点木板放下一块 2×2 的字坯：点在格子的哪一侧，字坯就往哪一侧长','有木结、虫眼的格子不能用','点已经放好的字坯可以撤回','把好木料全部铺满就算完成，一共三块木料'];
+LV[1].demo=async D=>{
+  const cs=28,C=6,R=4,K=[2,3,20,21];
+  const plank=h('div',{class:'plank',style:`--cs:${cs}px;--cols:${C}`});
+  for(let i=0;i<C*R;i++)plank.append(h('div',{class:'cell'+(K.includes(i)?(i===3||i===20?' hole':' knot'):'')}));
+  const ghost=h('div',{class:'ghost'});plank.append(ghost);D.scene.append(plank);
+  const cell=(x,y)=>plank.children[y*C+x];
+  const gh=(x,y,bad)=>{ghost.style.display='block';ghost.style.left=x*cs+'px';ghost.style.top=y*cs+'px';ghost.classList.toggle('bad',!!bad);};
+  const put=(x,y)=>{ghost.style.display='none';const b=h('div',{class:'blk type'},h('span',{},'坯'));b.style.left=x*cs+'px';b.style.top=y*cs+'px';plank.append(b);};
+  D.cap('点在木板上，放下一块 2×2 的字坯');await D.wait(600);
+  await D.to(cell(0,0),600,1,1);gh(0,0);await D.wait(300);await D.tap();put(0,0);await D.wait(500);
+  D.cap('有木结、虫眼的地方不能锯');await D.to(cell(2,0),500,1,1);gh(2,0,true);await D.wait(300);await D.tap();shake(plank);await D.wait(900);ghost.style.display='none';
+  D.cap('一格都不浪费，把好木料全部铺满');
+  for(const[x,y]of[[2,1],[4,0],[0,2],[4,2]]){await D.to(cell(x,y),380,1,1);gh(x,y);await D.tap();put(x,y);await D.wait(120);}
+  D.cap('锯好了！一共有三块木料要锯');await D.wait(700);
+};
+
+LV[2].steps=['看清要印的字。四枚字模里，只有一枚印出来正好是它','字模上的字是反的，印到纸上左右一翻才是正字','小心倒字、躺倒的字，还有形近字（己已巳、未末、戌戍戊……）','每题限时 12 秒，墨水用完就失败'];
+LV[2].demo=async D=>{
+  const mk=tf=>h('button',{class:'opt',style:'--s:56px'},h('span',{class:'type'},h('span',{style:`transform:${tf}`},'书')));
+  const a=mk('none'),b=mk('scaleX(-1)'),c=mk('scaleY(-1)');
+  const paper=h('div',{class:'print-paper',style:'width:62px;height:62px;font-size:40px'},h('span',{},''));
+  const lb=t=>h('span',{class:'outline',style:'font-size:16px'},t);
+  D.scene.style.flexDirection='column';D.scene.style.gap='10px';
+  D.scene.append(h('div',{class:'row',style:'gap:12px'},lb('要印出'),h('span',{class:'paper-char',style:'width:52px;height:52px;font-size:34px'},'书'),lb('印出来'),paper),h('div',{class:'row',style:'gap:14px'},a,b,c));
+  const stamp=tf=>{const sp=paper.firstChild;sp.textContent='书';sp.style.transform=`scaleX(-1) ${tf}`;paper.classList.remove('stamped');void paper.offsetWidth;paper.classList.add('stamped');};
+  D.cap('要印出「书」，该选哪一枚字模？');await D.wait(1000);
+  await D.to(a);await D.tap();stamp('none');a.classList.add('wrong');D.cap('字模上是正字，印到纸上反而成了反字 ✗');await D.wait(1600);
+  await D.to(b);await D.tap();stamp('scaleX(-1)');D.cap('字模上是反字，印到纸上才是正字 ✓');burstAt(paper,null,8);await D.wait(1200);
+};
+
+LV[3].steps=['先在右边选一件工具','再点工具箱里的格子放进去：对准工具最上面一行的第一格','放不进去就旋转（R 键或右键）、翻转（F 键）','点已放好的工具可以拿出来；把 5×4 的箱子塞满就过关'];
+LV[3].demo=async D=>{
+  const box=h('div',{class:'box',style:'--cs:34px;grid-template-columns:repeat(3,var(--cs))'});
+  const cells=[...Array(6)].map(()=>h('div',{class:'bc'}));box.append(...cells);
+  const mini=(cl,col)=>{const w=Math.max(...cl.map(c=>c[0]))+1,hh=Math.max(...cl.map(c=>c[1]))+1;const m=h('div',{class:'mini',style:`grid-template-columns:repeat(${w},16px);--pc:${col}`});
+    for(let y=0;y<hh;y++)for(let x=0;x<w;x++)m.append(cl.some(c=>c[0]===x&&c[1]===y)?h('i'):h('b'));return m;};
+  const bA=h('button',{class:'pc-btn'},mini([[0,0],[1,0],[0,1]],'#3a3a44'),'墨碗'),bB=h('button',{class:'pc-btn'},mini([[0,0],[1,0],[1,1]],'#c98a4b'),'砚台');
+  const rot=h('button',{class:'btn sm alt'},'⟳ 旋转');
+  D.scene.append(box,h('div',{class:'dm-col',style:'display:flex;flex-direction:column;align-items:center;gap:10px'},h('div',{class:'tray'},bA,bB),rot));
+  const fill=(idx,col,tag)=>idx.forEach((i,k)=>{cells[i].classList.add('filled');cells[i].style.setProperty('--pc',col);if(!k)cells[i].textContent=tag;});
+  D.cap('先选一件工具');await D.wait(700);await D.to(bA);await D.tap();bA.classList.add('sel');
+  D.cap('再点箱子里的格子，把它放进去');await D.wait(500);await D.to(cells[0]);await D.tap();fill([0,1,3],'#3a3a44','墨');bA.remove();await D.wait(700);
+  D.cap('形状对不上？选中后转一转');await D.to(bB);await D.tap();bB.classList.add('sel');await D.wait(300);await D.to(rot);await D.tap();
+  bB.replaceChild(mini([[1,0],[0,1],[1,1]],'#c98a4b'),bB.firstChild);await D.wait(600);
+  D.cap('对准工具最上面一行的第一格放');await D.to(cells[2]);await D.tap();fill([2,4,5],'#c98a4b','砚');bB.remove();
+  D.cap('一格不空，箱子就装好了！');await D.wait(900);
+};
+
+LV[4].demo=async D=>{
+  const n=7,rows=['..#..','..#..','..##.','..#..','#####'],small=D.box.clientWidth<380;
+  const T=[...Array(n)].map(()=>Array(n).fill(0));rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')T[y+1][x+1]=1;}));
+  const W=T.map(r=>r.slice().reverse()),ps=small?8:11,cs=small?15:19;
+  const sheet=(M,cls)=>{const s=h('div',{class:'k4-sheet '+(cls||''),style:`--ps:${ps}px;grid-template-columns:repeat(5,var(--ps))`});for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++)s.append(h('i',{class:M[y][x]?'f':''}));return s;};
+  const lb=t=>h('div',{class:'outline',style:'font-size:14px'},t);
+  let paper=sheet(T);const pc=h('div',{class:'k4-col'},lb('字样'),paper);
+  const blk=h('div',{class:'k4-block',style:`--cs:${cs}px;--n:${n}`});const cl=[];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const s=W[y][x]===1;let e=false;if(!s)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(W[y+dy]&&W[y+dy][x+dx]===1)e=true;
+    const d=h('div',{class:'k4c'+(e?' e':'')});blk.append(d);cl.push({x,y,s,e,d});}
+  const rc=h('div',{class:'k4-col'});D.scene.style.gap='14px';
+  D.scene.append(pc,h('div',{class:'k4-col'},lb('木坯'),blk),rc);
+  D.cap('① 把写好的字样翻过来，反贴到木坯上');await D.wait(800);
+  await D.to(paper);await D.tap();
+  await paper.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:150}).finished;
+  const back=sheet(W,'back');paper.replaceWith(back);paper=back;
+  await back.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:150}).finished;
+  await D.wait(450);await D.to(blk);await D.tap();
+  back.animate([{opacity:1},{opacity:.25}],{duration:400,fill:'forwards'});cl.forEach(c=>{if(c.s)c.d.classList.add('ink');});await D.wait(800);
+  D.cap('② 刻刀沿着墨线的边下刀（斜纹格），别碰到笔画');blk.classList.add('guide');await D.wait(700);
+  const E=cl.filter(c=>c.e).sort((a,b)=>Math.atan2(a.y-3,a.x-3)-Math.atan2(b.y-3,b.x-3));
+  for(const c of E){await D.to(c.d,65);c.d.classList.add('cut');}
+  blk.classList.remove('guide');await D.wait(300);
+  D.cap('③ 换铲刀，把空白的木头剔掉');blk.classList.add('relief');
+  for(let y=0;y<n;y++){const row=cl.filter(c=>c.y===y);const xs=y%2?row.slice().reverse():row;for(const c of xs){await D.to(c.d,36);if(!c.s){c.d.classList.remove('cut');c.d.classList.add('clr');}}}
+  D.cap('④ 上墨、铺纸试印——笔画凸起，印出来就是正字！');await D.wait(300);blk.classList.add('inked');await D.wait(500);
+  const res=sheet(T);rc.append(lb('印出来'),res);res.animate([{transform:'translateY(-10px)',opacity:0},{transform:'none',opacity:1}],{duration:300});burstAt(res,null,8);
+  await D.wait(1700);
+};
+
+LV[5].demo=async D=>{
+  const cell=ch=>h('div',{class:'k5-cell'},h('span',{class:'type'},h('span',{class:'mir'},ch)),h('span',{class:'k5-lab'},ch));
+  const C={耕:cell('耕'),续:cell('续'),读:cell('读'),旅:cell('旅')};
+  const kase=h('div',{class:'k5-case',style:'--kc:44px;grid-template-columns:repeat(2,var(--kc))'},C.续,C.耕,C.旅,C.读);
+  const m1=h('span',{class:'cur'},'耕'),m2=h('span',{},'读');
+  const ms=h('div',{class:'k5-ms',style:'--mc:30px'},h('div',{class:'col'},m1,m2));
+  const s1=h('div',{class:'k5-slot'}),s2=h('div',{class:'k5-slot'});
+  const fr=h('div',{class:'k5-frame',style:'--fs:40px;grid-template-columns:var(--fs)'},s1,s2);
+  const lb=t=>h('div',{class:'outline',style:'font-size:13px'},t);D.scene.style.gap='16px';
+  D.scene.append(h('div',{class:'k5-box'},lb('原稿'),ms),h('div',{class:'k5-box'},lb('字架'),kase),h('div',{class:'k5-box'},lb('版框'),fr));
+  const put=async(c,s,ch)=>{c.classList.add('empty');await flyType(c.querySelector('.type'),s,ch);s.append(h('span',{class:'type'},h('span',{class:'mir'},ch)));s.classList.add('full');};
+  D.cap('照着原稿拣字：红框是下一个要拣的字');await D.wait(1000);
+  await D.to(C.耕);await D.tap();await put(C.耕,s1,'耕');m1.className='done';m2.className='cur';
+  D.cap('看清格子上的标签，形近字别拿错');await D.wait(800);
+  await D.to(C.续);await D.tap();shake(C.续);D.cap('这是「续」，不是「读」 ✗');await D.wait(1300);
+  await D.to(C.读);await D.tap();await put(C.读,s2,'读');m2.className='done';D.cap('拿对了 ✓');await D.wait(800);
+  D.cap('冒头的活字，点一下用木槌敲平');s1.classList.add('up');await D.wait(800);await D.to(s1);await D.tap();hammer(s1);s1.classList.remove('up');await D.wait(800);
+  D.cap('版面平整，就能试印了！');await D.wait(900);
+};
+
+LV[6].steps=['音符从右往左飞来，飞进黄框的一瞬间按对应的键','墨＝上墨（A / J），纸＝铺纸（S / K），刷＝刷印（D / L）','手机上直接点下面三个大按钮','一共印六张，按得越准，印得越清楚'];
+LV[6].demo=async D=>{
+  const S=D.scene;S.style.flexDirection='column';S.style.alignItems='stretch';S.style.gap='12px';S.style.padding='12px 16px';
+  const lane=h('div',{class:'lane',style:'height:72px'},h('div',{class:'hitline'}));const judge=h('div',{class:'judge outline'});lane.append(judge);
+  const K={ink:h('button',{class:'btn k-ink'},'上墨'),paper:h('button',{class:'btn alt'},'铺纸'),brush:h('button',{class:'btn k-brush'},'刷印')};
+  S.append(lane,h('div',{class:'rh-btns'},K.ink,K.paper,K.brush));
+  D.cap('音符飞进黄框的一瞬间，按对应的键');await D.wait(400);
+  const W=lane.clientWidth,seq=['ink','ink','paper','brush'],L={ink:'墨',paper:'纸',brush:'刷'},TR=1600,GAP=800,T0=performance.now();
+  const notes=seq.map((t,i)=>{const el=h('div',{class:'note '+t},L[t]);lane.append(el);
+    el.animate([{transform:`translateX(${W+40}px)`},{transform:'translateX(72px)'}],{duration:TR,delay:i*GAP,easing:'linear',fill:'both'});return el;});
+  const until=t=>D.wait(Math.max(0,T0+t-performance.now()));
+  for(let i=0;i<seq.length;i++){const at=i*GAP+TR,b=K[seq[i]];await until(at-440);await D.to(b,320);await until(at-20);
+    notes[i].classList.add('hit');b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),120);
+    judge.textContent='完美！';judge.style.color='#ffe14d';judge.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:200});await D.tap();}
+  D.cap('墨＝上墨，纸＝铺纸，刷＝刷印——跟着鼓点来');await D.wait(1300);
+};
+
+LV[7].steps=['校对：对照左边的原稿，在右边校样上点出 5 处印错的字','装订：依次点针眼走线，每段虚线都要走到，而且只能走一次','从连着奇数条线的针眼下针，才能一笔走完'];
+LV[7].demo=async D=>{
+  const mk=orig=>{const s=h('div',{class:'sheet7'+(orig?' orig':''),style:'--c7:30px'});['忠厚','诗书'].forEach((col,ci)=>{const c=h('div',{class:'col7'});
+    [...col].forEach((ch,ri)=>{const sp=h('span',{},ch);if(!orig&&ci===0&&ri===1)sp.style.transform='rotate(180deg)';c.append(h('div',{class:'c7'},sp));});s.append(c);});return s;};
+  const B=mk(false),lb=t=>h('div',{class:'outline',style:'font-size:13px'},t);D.scene.style.gap='24px';
+  D.scene.append(h('div',{class:'proof-col'},lb('原稿'),mk(true)),h('div',{class:'proof-col'},lb('校样'),B));
+  D.cap('① 对照原稿，在校样上点出印错的字');await D.wait(1000);
+  const bad=B.children[0].children[1];await D.to(bad);await D.tap();bad.classList.add('found');bad.append(h('em',{},'倒字'));await D.wait(1400);
+  D.clear();
+  const N={A:[26,20],B:[124,20],C:[124,96],D:[26,96]},E=[['A','B'],['B','C'],['C','D'],['D','A'],['A','C']];
+  let s=`<svg viewBox="0 0 150 116" style="width:200px" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="4" width="138" height="108" fill="#d9bd83" stroke="#1d1006" stroke-width="3"/>`;
+  E.forEach(([a,b])=>{s+=`<line class="edge" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`;});
+  for(const k in N)s+=`<g class="nd${k==='A'||k==='C'?' odd':''}" data-n="${k}"><circle class="v" cx="${N[k][0]}" cy="${N[k][1]}" r="8" fill="#2a1406"/></g>`;
+  const bx=h('div',{class:'bind',html:s+'</svg>'});D.scene.append(bx);
+  const nd=k=>bx.querySelector(`[data-n="${k}"]`),ln=$$('.edge',bx);
+  D.cap('② 从连着奇数条线的针眼下针（发光的那个）');await D.wait(1100);
+  const path=['A','B','C','D','A','C'];let cur=null;
+  for(let i=0;i<path.length;i++){const k=path[i];await D.to(nd(k).querySelector('circle'),i?380:520);await D.tap();
+    if(cur){const ei=E.findIndex(([a,b])=>(a===cur&&b===k)||(a===k&&b===cur));ln[ei].classList.add('used');}
+    $$('.nd',bx).forEach(n=>n.classList.remove('cur','odd'));nd(k).classList.add('cur');cur=k;
+    if(i===0)D.cap('每段线都走一遍、只走一次，像一笔画');}
+  D.cap('线走完，书就订好了！');await D.wait(900);
+};
+
+LV[8].steps=['拖动鼠标、手指，或按方向键 / A D 左右移动字盘','木色活字 +1，金色活字 +3，连续接住分数翻倍','瓦片会砸掉一颗心，三颗心用完或 45 秒到就结束'];
+LV[8].demo=async D=>{
+  const area=h('div',{class:'rain-box',style:'width:min(330px,100%);height:186px'});D.scene.append(area);
+  const tray=h('div',{class:'dm-tray'});area.append(tray);
+  let tx=area.clientWidth*.75;tray.style.transform=`translateX(${tx-36}px)`;
+  const dragTo=async(x,ms)=>{const a=D.at(area,0,0),y=D.at(tray)[1];
+    tray.animate([{transform:`translateX(${tx-36}px)`},{transform:`translateX(${x-36}px)`}],{duration:ms,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});tx=x;await D.to([a[0]+4+x,y],ms);};
+  const pop=(x,t,c)=>{const f=h('div',{class:'outline dm-pop',style:`left:${x}px;color:${c}`},t);area.append(f);
+    f.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-30px)',opacity:0}],{duration:800,fill:'forwards'}).onfinish=()=>f.remove();};
+  const drop=(el,x,y2,ms,ease='ease-in')=>{area.append(el);el.animate([{transform:`translate(${x-16}px,-36px)`},{transform:`translate(${x-16}px,${y2}px)`}],{duration:ms,easing:ease,fill:'forwards'});};
+  const yC=area.clientHeight-62;
+  D.cap('拖动字盘，接住掉下来的活字');await D.wait(500);await D.to(tray,500);
+  let it=h('span',{class:'type dm-fall',style:'--s:30px'},'活');drop(it,70,yC,1400);await dragTo(70,800);await D.wait(620);it.remove();pop(70,'+1','#fff');await D.wait(500);
+  D.cap('金色活字 +3，连着接住分数还会翻倍');
+  it=h('span',{class:'type gold dm-fall',style:'--s:30px'},'徽');drop(it,200,yC,1300);await dragTo(200,700);await D.wait(620);it.remove();pop(200,'+3','#ffe14d');await D.wait(500);
+  D.cap('瓦片会砸掉一颗心——快躲开！');
+  const tile=h('div',{class:'dm-tile'},'瓦');drop(tile,200,area.clientHeight+20,1500,'linear');await D.wait(500);await dragTo(70,450);await D.wait(1000);tile.remove();
+};
 
 
 /* ================= 转场 ================= */
@@ -1439,8 +1815,8 @@ $('#map-back').onclick=()=>{Snd.S.click();go('title','pull');};
 $('#map-book').onclick=()=>{Snd.S.click();go('book','book');};
 $('#book-back').onclick=()=>{Snd.S.click();go(anyProgress()||Store.d.seenIntro?'map':'title','tiles');};
 $('#lv-back').onclick=()=>{if(going)return;Snd.S.click();cleanupActive();closeModal();go('map','tiles');};
-$('#lv-help').onclick=()=>{const Lv=LV[curLevel];if(!Lv)return;Snd.S.click();
-  modal(h('div',{class:'mcard panel'},h('h2',{},`怎么玩 · ${Lv.name}`),h('p',{class:'mtext'},Lv.help),h('div',{class:'mbtns'},h('button',{class:'btn sm',onclick:closeModal},'知道了'))));};
+$('#lv-help').innerHTML=BULB+'提示';
+$('#lv-help').onclick=()=>{if(going||!curLevel||!LV[curLevel])return;Snd.S.click();openHelp(curLevel,false);};
 const MASCOT_LINES=['别戳啦，我是“徽”字，笔画可多了！','我身上是反的，印出来才正哦。','一字一木，一印一徽～','再戳我就把你印到宗谱里！'];
 $('#mascot').onclick=()=>{const m=$('#mascot');m.classList.remove('squish');void m.offsetWidth;m.classList.add('squish');Snd.init();Snd.S.stamp();toast(MASCOT_LINES[(Math.random()*MASCOT_LINES.length)|0]);};
 document.addEventListener('pointermove',e=>{if(!$('#scr-title').classList.contains('on'))return;const m=$('#mascot');const r=m.getBoundingClientRect();
