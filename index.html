@@ -1386,7 +1386,14 @@ body.pre .title-wrap>*,body.pre .fb{opacity:0}
 .opt.wrong .pp,.opt-plate.wrong{opacity:.4}
 .print-paper .pp-ch{display:inline-block;line-height:1}
 .print-paper.wide{width:180px;gap:4px;display:flex;justify-content:center;align-items:center}
-.paper-char.wide{letter-spacing:.1em}
+.lv-mirror .opt{--s:clamp(58px,min(15vmin,14vh),104px)}
+.lv-mirror .print-paper{width:clamp(68px,14vh,104px);height:clamp(68px,14vh,104px);font-size:clamp(44px,9vh,68px)}
+.lv-mirror .print-paper.wide{width:clamp(130px,27vh,190px)}
+.mir-prompt>span{white-space:nowrap}
+@media (max-width:540px){.mir-prompt{font-size:16px;gap:8px;flex-wrap:wrap;justify-content:center}
+  .lv-mirror .paper-char{width:58px;height:58px;font-size:40px}.lv-mirror .paper-char.wide{width:auto;min-width:58px;font-size:34px;padding:0 8px}}
+@media (max-width:900px){.lv-mirror .mir-opts:has(.opt-plate){grid-template-columns:repeat(2,auto)}}
+.paper-char.wide{width:auto;min-width:76px;padding:0 10px;white-space:nowrap;letter-spacing:.08em;font-size:44px;display:flex;align-items:center;justify-content:center}
 .pack-boxcol{display:grid;gap:6px;justify-items:center}
 .pack-round{display:flex;gap:5px;align-items:center;font-family:var(--f-title);font-size:15px;color:#fff3d6;-webkit-text-stroke:0}
 .pack-round i{width:12px;height:12px;border:2px solid var(--line);background:#6a4a2a}.pack-round i.done{background:#5bb553}.pack-round i.now{background:#ffd23f}
@@ -1399,10 +1406,8 @@ body.pre .title-wrap>*,body.pre .fb{opacity:0}
 .k4-sharp>i>i{position:absolute;inset:0 auto 0 0;background:#9fd8ff;transition:width .2s}
 .k4-sharp.dull>i>i{background:#ff7a5c}.k4-sharp.dull{animation:dotb 1s steps(2) infinite}
 .k4-sharp.honing>i>i{background:#ffe27a}
-.k5-wbar{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px}
-.k5-wbar[hidden]{display:none}
-.k5-case.wheel{grid-template-columns:repeat(6,var(--kc,56px));box-shadow:inset 0 0 0 3px #8a4f22,0 0 0 4px #ffd23f,0 8px 0 rgba(0,0,0,.35)}
-.k5-case.wheel .k5-lab{visibility:hidden}
+/* 第二列：标签被墨洇糊，只剩一团墨迹 */
+.k5-case.blind .k5-lab{color:transparent;user-select:none;background:radial-gradient(ellipse 34% 46% at 38% 52%,rgba(29,16,6,.62),rgba(29,16,6,.28) 62%,transparent 64%),radial-gradient(ellipse 22% 34% at 66% 44%,rgba(29,16,6,.45),transparent 70%),var(--sheet)}
 .k5-slot.blur .type,.psheet span.blur{filter:blur(1.2px);opacity:.55}
 .rh-lanes.moyun .rh-track{box-shadow:inset 0 0 0 3px #ffd23f,0 0 14px rgba(255,210,63,.55)}
 .lv-print .stack{grid-template-columns:repeat(4,auto)}
@@ -2101,7 +2106,14 @@ body.pre .title-set{opacity:0}
 .ar-match .ar-lanes.n1,.ar-match .ar-lanes.n2{padding:12px 16px}
 .ar-stagewrap{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
 .ar-stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
-.ar-stagewrap>.ar-ov{position:absolute;inset:-4px 0;z-index:5;display:grid;place-items:center;background:rgba(29,16,6,.55)}
+.ar-stagewrap>.ar-ov{position:absolute;inset:-4px 0;z-index:30;display:grid;place-items:center;background:none}
+/* 倒计时：不再压一块黑幕，字盘先摆好、活字背面朝上（木纹年轮），一枚朱印把 3、2、1 盖在场地正中 */
+.ar-stagewrap>.ar-ov .ar-cnt{display:grid;place-items:center;min-width:1.45em;height:1.45em;padding:0 .22em;line-height:1;color:#fff7e0;background:var(--red);border:4px solid var(--line);
+  box-shadow:inset -5px -5px 0 var(--red-d),inset 5px 5px 0 var(--red-l),7px 8px 0 rgba(29,16,6,.35);rotate:-5deg;text-shadow:0 3px 0 rgba(74,14,6,.55)}
+.ar-stagewrap>.ar-ov .ar-cnt.go{color:var(--line);background:#ffd23f;box-shadow:inset -5px -5px 0 #d99a12,inset 5px 5px 0 #fff3a6,7px 8px 0 rgba(29,16,6,.35);text-shadow:none;rotate:3deg}
+.pk-tray.wait .pk-t,.og-field.wait .og-t{visibility:visible;pointer-events:none;
+  background-image:radial-gradient(circle,transparent 0 14%,rgba(110,58,20,.28) 15% 19%,transparent 20% 33%,rgba(110,58,20,.24) 34% 38%,transparent 39% 52%,rgba(110,58,20,.2) 53% 57%,transparent 58%),repeating-linear-gradient(93deg,rgba(110,58,20,.1) 0 2px,transparent 2px 9px)}
+.pk-tray.wait .pk-t>*,.og-field.wait .og-t>*{visibility:hidden}
 .ar-stagewrap>.ar-ov.peek{background:none;align-items:start}
 .ar-stagewrap>.ar-ov.peek .ar-cnt{margin-top:-6px;font-size:44px}
 .ar-cnt{font-size:clamp(54px,8vw,84px)}
@@ -2263,6 +2275,10 @@ body.pre .title-set{opacity:0}
 .win-card .ws.ws-time{background:linear-gradient(#ecfaf3,#c2ead7);box-shadow:inset 0 -3px 0 #8fd0b2,0 3px 0 rgba(0,0,0,.18)}
 .win-card .ws.ws-time small{color:#2f7a5c}
 .win-card .ws.ws-time b{color:#1b5642}
+/* 过关领金币时，钱袋出现在右上角（教程、设置左边），不再挤在左上角的关卡名、墨水旁边 */
+body:has(.win-card) #scr-level .topbar>#lv-coins{margin-left:auto;order:3}
+body:has(.win-card) #scr-level #lv-help{margin-left:16px;order:4}body:has(.win-card) #scr-level #lv-set{order:5}
+@media (max-width:640px){body:has(.win-card) #scr-level .topbar>#lv-coins{margin-left:0}body:has(.win-card) #scr-level #lv-help{margin-left:0}}
 body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn .4s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes lvCoinIn{from{transform:translateY(-46px);opacity:0}}
 
@@ -2364,6 +2380,119 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
 .arr-top{padding-top:22px}.arr-title{margin-top:12px}
 .pf-in>.pc-av,.pf-in>.hp-av{display:block}
 .fr-stage .pc-av .kid{position:absolute;left:50%;top:-4px;bottom:auto;--kh:204px;margin:0 0 0 calc(var(--kh) * -7 / 24)}
+
+/* ---------- 名帖牌跟着头像框换颜色（以前一律朱红） ---------- */
+.hud-prof.v4,.soc-av.seal{--p1:#a87445;--p2:#6e4524;--pt:#f0c88a;--pr:#3f2410;--pn:#fff6e0;--ps:#2e1808;--pu:#ffe0a0;--pm:#ecd2ae}
+.pt-wood{--p1:#a87445;--p2:#6e4524;--pt:#f0c88a;--pr:#3f2410;--pn:#fff6e0;--ps:#2e1808;--pu:#ffe0a0;--pm:#ecd2ae}
+.pt-bamboo{--p1:#6f9a48;--p2:#3f6a2a;--pt:#d8f0a8;--pr:#24401a;--pn:#f4ffe6;--ps:#1e3612;--pu:#e6ff9a;--pm:#cfe6b4}
+.pt-bronze{--p1:#a8803a;--p2:#6e4e1c;--pt:#ffe0a0;--pr:#3e2a0c;--pn:#fff4dc;--ps:#33220a;--pu:#ffe27a;--pm:#ecd6a6}
+.pt-lacquer{--p1:#c43c23;--p2:#8f2311;--pt:#f0c05a;--pr:#6e1a0e;--pn:#fff3d0;--ps:#4a0e06;--pu:#ffd86a;--pm:#f6caa6}
+.pt-jade{--p1:#4fa08a;--p2:#22604e;--pt:#c6f0dc;--pr:#14392e;--pn:#f0fff8;--ps:#0e2a22;--pu:#c6ffe6;--pm:#bfe6d6}
+.pt-gold{--p1:#e0b03a;--p2:#a8741a;--pt:#fff3a6;--pr:#5e3e08;--pn:#fffbe8;--ps:#5a3a06;--pu:#fff6c4;--pm:#ffe6b0}
+.pt-master{--p1:#2e2846;--p2:#15111f;--pt:#ffd23f;--pr:#000000;--pn:#ffe9a8;--ps:#000000;--pu:#ffd23f;--pm:#c8bce8}
+.pt-plum{--p1:#e07aa0;--p2:#a8406a;--pt:#ffe0ec;--pr:#5a1a34;--pn:#fff4f8;--ps:#4a0e26;--pu:#ffe0ec;--pm:#ffd0e0}
+.pt-cloud{--p1:#5a8ed0;--p2:#2f5a8a;--pt:#e4f3ff;--pr:#16304e;--pn:#f4faff;--ps:#0e2440;--pu:#d6ecff;--pm:#cfe0f2}
+.pt-lantern{--p1:#ea5a2b;--p2:#a8301a;--pt:#ffd23f;--pr:#5a1408;--pn:#fff3d0;--ps:#4a0e06;--pu:#ffe27a;--pm:#ffd0b0}
+.pt-ink{--p1:#5c5c66;--p2:#26262c;--pt:#e8e8ea;--pr:#0e0e12;--pn:#ffffff;--ps:#000000;--pu:#e0e0e6;--pm:#c8c8d0}
+.pt-glaze{--p1:#6aa8e8;--p2:#7a58c8;--pt:#e0f0ff;--pr:#2a1e5a;--pn:#ffffff;--ps:#22184a;--pu:#e8f6ff;--pm:#e0d6ff}
+.hud-prof.v4 .hp-main{background:linear-gradient(var(--p1),var(--p2));box-shadow:inset 0 0 0 2px var(--pt),inset 0 0 0 4px var(--pr),inset 0 9px 0 4px rgba(255,255,255,.12),0 5px 0 rgba(0,0,0,.28);transition:background .3s}
+.hud-prof.v4.pt-glaze .hp-main{background:linear-gradient(115deg,var(--p1),var(--p2))}
+.hud-prof.v4 .hp-name{color:var(--pn);text-shadow:0 2px 0 var(--ps)}
+.hud-prof.v4 .hp-sub{color:var(--pu)}.hud-prof.v4 .hp-sub small{color:var(--pm)}
+.hud-prof.v4 .hp-bar{background:var(--ps)}
+.soc-av.seal{display:grid;place-items:center;border-radius:5px;font:900 16px/1 var(--f-type);color:var(--pn);background:linear-gradient(var(--p1),var(--p2));box-shadow:inset 0 0 0 2px var(--pt)}
+.soc-mycode{font-family:ui-monospace,monospace;font-size:13px}
+.soc-note{margin:8px 0 0;font-size:12px;opacity:.8}
+.soc-row .soc-rm{margin-left:4px}
+
+/* ================= v8：名帖 · 造型屋 · 印谱 · 擂台 · 手机平板 ================= */
+/* 擂台卡片：只留大标题 + 开赛 */
+.ar-win .aw-body{align-items:center}
+.ar-win .aw-name{font-size:clamp(22px,2.4vw,28px)}
+.inv-card{width:min(440px,94vw)}.inv-empty{text-align:center;margin:16px 0}
+/* 印谱正文两端对齐 */
+.card p{text-align:justify;text-justify:inter-character}
+/* 造型屋：去掉文字说明，左侧小厢房拉满整列 */
+.ward-card .ward-left{display:flex;flex-direction:column}
+.ward-card .ward-left .ward-stage{flex:1 1 auto;height:auto;min-height:340px}
+.ward-card .ward-left .ward-stage .kid{--kh:240px}
+/* 学徒名帖：统一标题字体，留白更松，配色更亮 */
+.hp-name,.hud-prof.v4 .hp-name{font-family:var(--f-title);font-weight:400;letter-spacing:.06em}
+.pc-card{background:linear-gradient(#fffaf0,#fff3d6)}
+.pc-hero{gap:22px;padding:20px 20px 18px;background:linear-gradient(160deg,#fff8e2,#ffe9b8)!important;border-color:var(--hud-ink);box-shadow:inset 0 3px 0 #fff,inset 0 -5px 0 #f2c45a,0 4px 0 rgba(0,0,0,.18)}
+.pc-id{gap:12px}
+.pc-k{font:14px var(--f-title);color:#e8472b;letter-spacing:.1em}
+.pc-name-in{font:400 28px/1.25 var(--f-title);letter-spacing:.1em;color:var(--hud-ink);padding:6px 12px;background:#fff;border:3px solid var(--hud-ink);box-shadow:inset 0 3px 0 rgba(0,0,0,.06)}
+.pc-rank{font-size:18px;color:#e8472b}
+.pc-lv{background:linear-gradient(#ff8a6a,#e8472b);padding:2px 9px 3px}
+.pc-bar{height:14px;background:#fff;border-color:var(--hud-ink)}
+.pc-bar>i{background:repeating-linear-gradient(90deg,#ffd23f 0 6px,#ffb81f 6px 8px)}
+.pc-xp small{font-size:13px;color:#8a5a2b}
+.pc-sec{margin-top:16px;gap:10px}
+.pc-sec-t{font-size:16px;color:#e8472b}
+.pc-stat{background:linear-gradient(#fff,#fff3cf);border-color:var(--hud-ink)}
+.pc-stat b{color:#e8472b}
+.pc-stats .pc-stat:nth-child(3) b{color:#2f7fc4}.pc-stats .pc-stat:nth-child(2) b{color:#d8302a}
+.pc-seal{background:linear-gradient(#ff8a6a,#e8472b)}
+
+/* ---------- 平板（竖屏 / 小横屏） ---------- */
+@media (max-width:899px){
+  .map-hud{flex-wrap:wrap;row-gap:8px}
+  .map-hud .grow{display:none}
+  .map-hud .hud-res{flex:1 1 auto;justify-content:flex-end}
+  .map-foot{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .map-foot .collect-bar{margin:4px auto 8px}
+  .dock{justify-self:stretch;justify-content:space-around}
+  .dock-it{flex:1 1 0;width:auto}
+  #map-area{padding-bottom:8px}
+  .shop-tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+  .shop-tab{justify-content:center;margin:0!important}
+  .ward-card .ward-left .ward-stage{min-height:300px}
+}
+/* ---------- 手机 ---------- */
+@media (max-width:640px){
+  /* 首页：两张模式牌并排均分，不再被裁 */
+  .mode-deck{width:min(92vw,420px);gap:12px;flex-wrap:nowrap}
+  .mode-card{min-width:0!important;flex:1 1 0;padding:16px 8px!important;flex-direction:column;align-items:center;gap:8px}
+  .mc-name{font-size:22px!important;letter-spacing:.06em}
+  .mc-go{display:none}
+  /* 地图顶栏：第一排名帖 + 首页 / 设置，第二排金币 / 钻石 */
+  .map-hud{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:8px 8px;padding:8px 10px 4px}
+  .map-hud .hud-prof{grid-column:1;grid-row:1;justify-self:start}
+  .map-hud .hud-res{display:contents}
+  .map-hud #map-home{grid-column:2;grid-row:1}
+  .map-hud #map-set{grid-column:2;grid-row:1;margin-left:52px}
+  .map-hud #map-home{margin-right:52px}
+  .map-hud .coin-chip{grid-row:2;min-width:0!important;width:100%}
+  .map-hud #map-coins{grid-column:1;justify-self:start;width:calc(50% + 40px)}
+  .map-hud #map-gems{grid-column:1 / -1;justify-self:end;width:calc(50% - 26px)}
+  .map-hud .ico-btn{--ib:34px}
+  .dock{--ib:36px;padding:10px 2px 6px}
+  .dock-lbl{font-size:12px;letter-spacing:.04em;text-indent:.04em}
+  .map-foot .collect-bar{transform:scale(.92);transform-origin:50% 100%;margin:0 auto 4px}
+  /* 弹窗：分类标签整齐三列 */
+  .shop-tabs{grid-template-columns:repeat(3,1fr)}
+  .shop-tab{font-size:14px;padding:6px 4px!important;gap:4px}
+  .shop-tab small{font-size:11px}
+  .shop-head h2{font-size:22px;letter-spacing:.12em}
+  .ward-card .ward-body{flex-direction:column}
+  .ward-card .ward-left .ward-stage{min-height:220px}
+  .ward-card .ward-left .ward-stage .kid{--kh:170px}
+  /* 擂台顶栏 */
+  .ar-top .ttl{font-size:18px}
+  .ar-top .ico-btn{--ib:30px}
+  .ar-top .coin-chip{min-width:80px!important}
+  .ar-win .aw-name{font-size:20px}
+  /* 名帖 */
+  .pc-hero{flex-direction:column;align-items:center;text-align:center;padding:16px 14px}
+  .pc-id{width:100%;align-items:stretch}.pc-rank{justify-content:center}
+  .pc-name-in{text-align:center;font-size:24px}
+  .pc-frames{display:grid!important;grid-template-columns:repeat(4,1fr)}
+  .pc-fr{min-width:0}
+  .card p{font-size:14px}
+}
+@media (max-width:640px){.ward-card .shop-tabs{grid-template-columns:repeat(4,1fr)}.ward-card .shop-tab small{display:none}}
+@media (max-width:380px){.shop-tabs{grid-template-columns:repeat(2,1fr)}.map-hud .coin-chip b{font-size:15px}}
 </style>
 </head>
 <body class="pre">
@@ -2424,6 +2553,7 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
         <button class="dock-it" id="map-dress" aria-label="装扮" title="装扮：换上买过的衣服"><span class="ico"></span><span class="dock-lbl">装扮</span></button>
         <button class="dock-it" id="map-book" aria-label="印谱" title="印谱：集到的活字和手艺小记"><span class="ico"></span><span class="dock-lbl">印谱</span></button>
         <button class="dock-it" id="map-order" aria-label="任务" title="任务：每天三个小任务"><span class="ico"></span><span class="dock-lbl">任务</span></button>
+        <button class="dock-it" id="map-friend" aria-label="好友" title="好友：好友码、加好友、好友榜"><span class="ico"></span><span class="dock-lbl">好友</span></button>
       </nav>
       <div class="collect-bar" id="collect-bar" role="group"></div>
       <span class="map-foot-r" aria-hidden="true"></span>
@@ -2453,8 +2583,8 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
       <div class="lv-hud">
         <div class="lv-clock" id="lv-clock" hidden aria-live="off"><span class="lc-ic"></span><b>0:00</b><i class="lc-bar"><i></i></i></div>
         <div class="grow lv-status" id="lv-status"></div>
-        <span class="coin-chip" id="lv-coins"><b>80</b></span>
       </div>
+      <span class="coin-chip" id="lv-coins"><b>80</b></span>
       <button class="ico-btn" id="lv-help" aria-label="教程" title="再看一遍玩法示范"><span class="ico"></span><span class="ico-lbl">教程</span></button>
       <button class="ico-btn" id="lv-set" aria-label="设置" title="设置"><span class="ico"></span><span class="ico-lbl">设置</span></button>
     </div>
@@ -3619,6 +3749,13 @@ Object.assign(CARD_ICONS,{
   'set-theme':{icon:['..YYmm..','.YYYmmm.','YYYYmmmm','YYYYmmmm','YYYYmmmm','YYYYmmmm','.YYYmmm.','..YYmm..'],ipal:{Y:'#ffd23f',m:'#2f4f86'}},
   'set-talk':{icon:['.WWWWWWWWWW.','WWWWWWWWWWWW','WkkWWkkWWkkW','WWWWWWWWWWWW','.WWWWWWWWWW.','..WWW.......','..WW........','..W.........'],ipal:{W:'#ffffff',k:'#8a8070'}}
 });
+/* 好友：两个小人；邀请：一个小人 + 加号 */
+CARD_ICONS.friends={icon:['.........kkkk...','..kkkk..kkkkkk..','.kkkkkk.ksssskk.','.ksssskksesesk..','.ksesesk.ssss...','.kssssk..ssss...','..ssss..BBBBBB..','..ssss.BBBBBBBB.',
+  '.GGGGGGBBBBBBBB.','GGGGGGGGBBBBBBB.','GGGYGGGGGBBBBB..','GGGGGGGG.BBBB...','.GGGGGG..bb.bb..','.gg..gg.........'],
+  ipal:{k:'#2a1a10',s:'#f5cfa5',e:'#1d1006',G:'#3f9a5e',g:'#2a6a3e',Y:'#ffd23f',B:'#3b6ab8',b:'#24447a'}};
+CARD_ICONS.invite={icon:['...kkkk.........','..kkkkkk........','..kssssk........','..ksesek....YY...','..kssssk....YY...','...ssss...YYYYYY.','...ssss...YYYYYY.','.RRRRRRRR...YY...',
+  'RRRRRRRRRR..YY...','RRRYRRRRRR.......','RRRRRRRRRR.......','.RRRRRRRR........','.rr...rr.........'],
+  ipal:{k:'#2a1a10',s:'#f5cfa5',e:'#1d1006',R:'#d83a2e',r:'#8f2311',Y:'#ffd23f'}};
 /* 竞技模式入口：一面擂鼓，两根鼓槌（打擂先擂鼓） */
 CARD_ICONS.gong={icon:['.KK..........KK.','.KKk........kKK.','...kk......kk...','....kk....kk....','.wwwwwkkkkwwwww.','wwwwwwwwwwwwwwww','YRRYRRYRRYRRYRRY','RRRRRRRRRRRRRRRR','RrRRRRRRRRRRRRrR','RrRRRRRRRRRRRRrR','RrRRRRRRRRRRRRrR','RRRRRRRRRRRRRRRR','YRRYRRYRRYRRYRRY','.dd..........dd.'],
   ipal:{K:'#cf3a20',k:'#8a4f22',w:'#fbe9c4',R:'#d83a2e',r:'#8f2311',Y:'#ffd23f',d:'#5a3216'}};
@@ -3815,7 +3952,7 @@ function openWardrobe(opt={}){
     look.append(sec('学徒',genderSeg(()=>draw())),sec('发色',sw(HAIRS,'hair',it=>it[3],'发色')),sec('肤色',sw(SKINS,'skin',()=>1,'肤色')));}
   const card=h('div',{class:'mcard panel shop-card ward-card'},
     h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'学徒造型屋'),h('span',{class:'shop-wallet'},h('span',{class:'coin-chip',id:'shop-coins'}))),
-    h('div',{class:'ward-body'},h('div',{class:'ward-left'},stage,bar),h('div',{class:'ward-right'},tabs,grid,look)),
+    h('div',{class:'ward-body'},h('div',{class:'ward-left'},stage),h('div',{class:'ward-right'},tabs,grid,look)),
     h('div',{class:'mbtns'},
       h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();openShop({tab:tab==='look'?'outfit':tab});}},'去百宝铺买新衣'),
       h('button',{class:'btn sm',onclick:()=>{Snd.S.click();closeModal();refreshAvatar();}},'完成搭配')));
@@ -3888,7 +4025,7 @@ function openShop(opt={}){
     el.append(flag,pic,h('b',{},it.name),sub,act);return el;}
   function drawArea(){coinHud();const prev=area.querySelector('.shop-grid');const keep=prev?prev.scrollTop:0;area.innerHTML='';
     shopTabs(tabs,[['tools','道具卡'],...SHOP_TABS,['frame','头像框',FR_ALL()]],tab,id=>{tab=id;trial=null;FS.ftrial=null;drawArea();const g=area.querySelector('.shop-grid');if(g)g.scrollTop=0;});
-    if(tab==='tools'){area.className='tool-shop';TOOL_GOODS.forEach(t=>area.append(toolItem(t)));area.append(gemSwap());return;}
+    if(tab==='tools'){area.className='tool-shop';TOOL_GOODS.forEach(t=>area.append(toolItem(t)));return;}
     if(tab==='frame'){shopFrameArea(area,FS,drawArea);return;}
     area.className='shop-dress';
     const look=curLook();if(trial){if(trial.slot==='outfit')look.outfit=trial.id;else look[trial.slot]=trial.id;}
@@ -4327,6 +4464,16 @@ function openHelp(id,first){return new Promise(res=>{
 /* ================= 印谱 ================= */
 /* 清空进度：关卡、金币、衣服都回到最初；声音和显示这些设置保留 */
 function resetProgress(){Store.d.xp=0;Store.d.daily={};Store.d.arena={played:0,won:0,best:0,speeds:[],master:false,pspeeds:[],pbest:0};Store.d.gems=20;Store.d.stars={};Store.d.seenIntro=false;Store.d.finale=false;Store.d.finaleDone=false;Store.d.coins=80;Store.d.ownedOutfits=['green'];Store.d.ownedAccessories=[];Store.d.outfit='green';Store.d.accessory='none';Store.d.wear={head:'none',face:'none',neck:'none',waist:'none',back:'none'};Store.d.hintCards=3;Store.d.delayCards=2;Store.d.unlockPending=0;Store.d.mapFest=0;Store.d.demoSeen={};Store.d.ownedFrames=[];Store.d.arSeen={};if(Store.d.prof)Store.d.prof.frame='wood';delete Store.d.kidAt;Store.save();coinHud();toast('进度已清空');}
+/* 手艺小记：末行只剩一两个字时，微收字距把它收回上一行，段落方方正正 */
+function lineCount(p){const r=document.createRange();r.selectNodeContents(p);const ys=new Set();for(const q of r.getClientRects())if(q.width>1)ys.add(Math.round(q.top));return ys.size;}
+function lastLineLen(p){const t=p.textContent,r=document.createRange(),tn=p.firstChild;if(!tn||tn.nodeType!==3)return 99;
+  let last=null,n=0;for(let i=t.length-1;i>=0;i--){r.setStart(tn,i);r.setEnd(tn,i+1);const q=r.getBoundingClientRect();if(last==null)last=q.top;if(Math.abs(q.top-last)>2)break;n++;}return n;}
+function fitNotes(root){$$('.card p',root).forEach(p=>{p.style.letterSpacing='';p.style.fontSize='';
+  if(lastLineLen(p)>4)return;const n0=lineCount(p);
+  for(let ls=-.01;ls>=-.09;ls-=.01){p.style.letterSpacing=ls.toFixed(2)+'em';if(lineCount(p)<n0)return;}
+  p.style.letterSpacing='-.06em';for(let fs=13.5;fs>=12.5;fs-=.5){p.style.fontSize=fs+'px';if(lineCount(p)<n0)return;}
+  p.style.letterSpacing='';p.style.fontSize='';});}
+window.addEventListener('resize',()=>{if($('#scr-book').classList.contains('on'))fitNotes($('#book'));});
 function renderBook(){
   const B=$('#book');B.innerHTML='';
   const got=REW.filter((_,i)=>(Store.d.stars[i+1]||0)>0).length;
@@ -4338,7 +4485,7 @@ function renderBook(){
     if(id===8&&!st&&!unlocked(8))continue;
     cards.append(h('div',{class:'card panel'+(st?'':' locked')},st?h('span',{class:'type',style:'--s:58px'},L.reward):h('span',{class:'slot-empty',style:'--s:58px'},'？'),
       h('div',{},h('h4',{html:`${id===8?'隐藏':CN[id]} · ${L.name}${st?' '+stars3(st):''}`}),h('p',{},st?L.fact:'完成这道工序后，这里会记下一条手艺小记。'))));}
-  B.append(cards);
+  B.append(cards);requestAnimationFrame(()=>fitNotes(B));
   let armed=false;const rb=h('button',{class:'btn sm alt'},'清空进度');
   rb.onclick=()=>{if(!armed){armed=true;rb.textContent='再点一次确认清空';setTimeout(()=>{armed=false;rb.textContent='清空进度';},3000);return;}
     resetProgress();renderBook();};
@@ -4490,7 +4637,9 @@ outro:[['m','三轮都过了，眼力不错。这个「字」给你。'],['m','�
 help:'一共三轮 12 题，每轮的限时越来越短。第一轮：四枚字模里挑出印出来正好是目标字的那一枚。第二轮：看一枚字模，猜它印到纸上是什么样——有的字模刻错了、放倒了。第三轮：排横额，版上的字序也要左右反过来，「州徽」两个反字并排，印出来才是「徽州」。连续答对 3 题奖励一滴墨水。',
 fact:'字模上的字是反的，印到纸上才是正的。刻工要先把写好的字样反贴在木坯上，再照着下刀。排版时整行字的先后顺序也要反过来，印出的横额才读得顺。',
 start(stage,api){
-  const T={n:'none',m:'scaleX(-1)',v:'scaleY(-1)',r90:'rotate(90deg)',r180:'rotate(180deg)'};
+  /* 朝向：n=正刻 m=反刻 v=上下颠倒 r90/r180=放倒。n 用 scale(1) 而不是 none：印出来时要拼成 "scaleX(-1) scale(1)"，
+     写成 "scaleX(-1) none" 是无效的 transform，整条样式会被丢掉，正刻的字模就印成了正字——和正确答案长得一模一样 */
+  const T={n:'scale(1)',m:'scaleX(-1)',v:'scaleY(-1)',r90:'rotate(90deg)',r180:'rotate(180deg)'};
   const type=(ch,tf)=>h('span',{class:'type'},h('span',{style:`transform:${T[tf]}`},ch));
   const printed=(ch,tf)=>h('span',{class:'pp-ch',style:`transform:scaleX(-1) ${T[tf]}`},ch);
   const base=c=>[[c,'m'],[c,'n'],[c,'v'],[c,'r90']];
@@ -4503,12 +4652,19 @@ start(stage,api){
     {m:['未','r180'],o:[['未','r180'],['未','m'],['末','r180'],['末','m']],why:'字模放倒了，印出来是倒字'},
     {m:['己','m'],o:[['己','m'],['已','m'],['巳','m'],['己','n']],why:'己、已、巳只差一笔，看清开口'},
     {m:['祖','m'],o:[['祖','m'],['租','m'],['祖','n'],['祖','v']],why:'祖是示字旁，租是禾字旁'},
-    {m:['太','v'],o:[['太','v'],['太','m'],['犬','v'],['太','n']],why:'字模上下颠倒，印出来左右上下都反了'}];
+    {m:['太','v'],o:[['太','v'],['太','m'],['犬','v'],['太','n']],why:'字模上下颠倒，印出来左右上下都反了'},
+    {m:['睦','m'],o:[['睦','m'],['眸','m'],['睦','n'],['睦','v']],why:'睦是目字旁加坴，眸是目字旁加牟'},
+    {m:['族','r180'],o:[['族','r180'],['族','m'],['旅','r180'],['族','n']],why:'字模放倒了，印出来是倒字；族和旅也只差一点'},
+    {m:['版','n'],o:[['版','n'],['版','m'],['板','m'],['版','r180']],why:'这枚字模刻成了正字，印出来就是反的'},
+    {m:['传','v'],o:[['传','v'],['传','m'],['转','v'],['传','n']],why:'字模上下颠倒，印出来也是倒的'}];
   /* 第三轮：排横额。o 里每项是 [左字,左朝向,右字,右朝向]，第一项正确 */
   const P3=[{t:'徽州',o:[['州','m','徽','m'],['徽','m','州','m'],['州','n','徽','n'],['州','m','徽','n']]},
     {t:'宗谱',o:[['谱','m','宗','m'],['宗','m','谱','m'],['谱','n','宗','n'],['谱','m','宗','v']]},
     {t:'活字',o:[['字','m','活','m'],['活','m','字','m'],['字','n','活','m'],['宇','m','活','m']]}];
-  const Q=[...shuffle(P1).slice(0,5).map(q=>({k:1,...q})),...shuffle(P2).slice(0,4).map(q=>({k:2,...q})),...shuffle(P3).map(q=>({k:3,...q}))];
+  /* 第一轮用过的字，第二轮不再出（以前两轮都可能抽到「祖」，同一个字连考两遍） */
+  const Q1=shuffle(P1).slice(0,5),used=new Set(Q1.map(q=>q.t));
+  const Q2=shuffle(P2).filter(q=>!used.has(q.m[0])).slice(0,4);
+  const Q=[...Q1.map(q=>({k:1,...q})),...Q2.map(q=>({k:2,...q})),...shuffle(P3).map(q=>({k:3,...q}))];
   const LIM={1:12,2:10,3:9},RN={1:'第一轮 · 认字模',2:'第二轮 · 看字模猜印出来的字',3:'第三轮 · 排横额'};
   const MAXL=4;let qi=0,lives=MAXL,errs=0,lock=true,qStart=0,hints=0,curItems=[],qExtra=0,qTick=-1,combo=0,best=0,bonusInk=0,lastK=0;
   const prompt=h('div',{class:'mir-prompt panel'}),bar=h('div',{class:'timebar'},h('i')),opts=h('div',{class:'mir-opts'});
@@ -4888,17 +5044,15 @@ start(stage,api){
 LV[5]={key:'compose',name:'排字',icon:'排',reward:'徽',limit:180,
 intro:[['m','元代有位王祯，在咱们皖南的旌德县做官时，请工匠刻了三万多个木活字。'],['m','活字都码在字架上，每一格贴着标签。排字，就是照着原稿把字一个个拣出来，排进版框。'],['m','宗谱开头的族训——“耕读传家，敬祖睦族”，你来拣。'],['p','字架上长得像的字好多……我看准了再拿！']],
 outro:[['m','排得漂亮！这个「徽」字给你。'],['m','对了，刚才雨好像要来了……你听见雷声没有？']],
-steps:['照着原稿按顺序拣字：红框标着下一个要拣的字','第一列用贴标签的字架：看清标签，形近字（读/续、族/旅……）别拿错','第二列换成王祯的转轮排字架：没有标签，只能认反字。点 ⟲ ⟳ 转动轮盘，把字转到「取字口」再拣','八个字排好后会一枚枚冒头，趁它冒头赶紧点、用木槌敲平；漏敲的字印出来会发花','最后点「试印一张」，纸上从右往左读'],
+steps:['照着原稿按顺序拣字：红框标着下一个要拣的字','第一列用贴标签的字架：看清标签，形近字（读/续、族/旅……）别拿错','第二列开拣前，字架会被重新码一遍，标签也被墨水洇糊了：只能认活字上的反字，形近字（敬/警、祖/租……）要看仔细','八个字排好后会一枚枚冒头，趁它冒头赶紧点、用木槌敲平；漏敲的字印出来会发花','最后点「试印一张」，纸上从右往左读'],
 fact:'元代王祯任旌德县尹时，请工匠刻木活字三万多个，按韵分格存放，并设计转轮排字架，“以字就人”，用来试印《旌德县志》。排好的版要用木槌敲平，字面一样高，印出来才均匀。',
 start(stage,api){
   const MS=['耕读传家','敬祖睦族'],SEQ=[...MS.join('')];
   const DECOY={耕:'耘',读:'续',传:'转',家:'冢',敬:'警',祖:'租',睦:'眸',族:'旅'};
   const all=shuffle([...SEQ,...Object.values(DECOY),...'书礼诗山明安福华']);
-  let k=0,mist=0,hints=0,phase='pick',busy=false,wheel=false,ring=[],off=0,pops=0,popMiss=0,popTok=0;const WIN=6,POPS=7,missed=new Set();
+  let k=0,mist=0,hints=0,phase='pick',busy=false,blind=false,pops=0,popMiss=0,popTok=0;const POPS=7,missed=new Set();
   const tip=h('div',{class:'tip'},'照着原稿按顺序拣字：红框是下一个要拣的字，到字架上找到它点一下');
   const kase=h('div',{class:'k5-case'});
-  const wl=h('button',{class:'btn sm alt',onclick:()=>spin(-1),'aria-label':'轮盘往左转'},'⟲'),wr=h('button',{class:'btn sm alt',onclick:()=>spin(1),'aria-label':'轮盘往右转'},'⟳');
-  const wbar=h('div',{class:'k5-wbar',hidden:''},wl,h('span',{class:'outline'},'取字口'),wr);
   const cells=all.map(ch=>{const b=h('button',{class:'k5-cell','aria-label':`字架上的「${ch}」`},h('span',{class:'type'},h('span',{class:'mir'},ch)),h('span',{class:'k5-lab'},ch));b.onclick=()=>pick(ch,b);kase.append(b);return{ch,b};});
   const ms=h('div',{class:'k5-ms'},...MS.map((col,c)=>h('div',{class:'col'},...[...col].map((ch,r)=>h('span',{'data-k':c*4+r},ch)))));
   const frame=h('div',{class:'k5-frame'});
@@ -4907,13 +5061,17 @@ start(stage,api){
   const act=h('div',{class:'row k5-act'});
   stage.append(tip,h('div',{class:'k5-wrap'},
     h('div',{class:'k5-side'},h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'原稿'),ms),h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'版框（反面）'),frame)),
-    h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'字架（格子上贴着标签）'),kase,wbar)),act);
-  function toWheel(){wheel=true;Snd.S.chime();ring=shuffle(cells.filter(o=>!o.b.classList.contains('empty')));off=0;kase.classList.add('wheel');wbar.hidden=false;
-    const lb=kase.parentNode.querySelector('.k5-lbl');if(lb)lb.textContent='王祯转轮排字架（没有标签，认反字）';
-    tip.textContent='第二列换成转轮排字架：格子没有标签，只能认反字。转动轮盘，把要的字送到取字口再拣';drawWheel();toast('换转轮字架了：认反字！');}
-  function drawWheel(){const n=ring.length,show=[];for(let i=0;i<Math.min(WIN,n);i++)show.push(ring[(off+i)%n].b);kase.replaceChildren(...show);}
-  function spin(d){if(!wheel||busy||!ring.length)return;off=(off+d+ring.length)%ring.length;Snd.S.tick?Snd.S.tick():Snd.S.click();drawWheel();if(!REDUCED)kase.animate([{transform:`translateX(${d*14}px)`},{transform:'none'}],{duration:140,easing:'ease-out'});}
-  api.on(document,'keydown',e=>{if(!wheel)return;if(e.key==='ArrowLeft'||e.key==='q'||e.key==='Q')spin(-1);if(e.key==='ArrowRight'||e.key==='e'||e.key==='E')spin(1);});
+    h('div',{class:'k5-box'},h('div',{class:'outline k5-lbl'},'字架（格子上贴着标签）'),kase)),act);
+  /* 第二列：字架还是同一个字架、同样的拣法，只是重新码过一遍，标签也被墨洇糊了——只能认活字上的反字 */
+  function toBlind(){blind=true;busy=true;Snd.S.chime();
+    const lb=kase.parentNode.querySelector('.k5-lbl');if(lb)lb.textContent='字架（标签洇糊了，认反字）';
+    tip.textContent='第二列：字架重新码过，标签也洇糊了——只能认活字上的反字来拣';toast('标签洇糊了：认反字！');
+    const order=shuffle(cells.slice());
+    const swap=()=>{kase.replaceChildren(...order.map(o=>o.b));kase.classList.add('blind');busy=false;};
+    if(REDUCED){swap();return;}
+    const a1=kase.animate([{transform:'none'},{transform:'scaleX(.04)',filter:'brightness(.6)'}],{duration:220,easing:'ease-in',fill:'forwards'});a1.onfinish=()=>{swap();a1.cancel();
+      kase.animate([{transform:'scaleX(.04)',filter:'brightness(.6)'},{transform:'none',filter:'none'}],{duration:260,easing:'cubic-bezier(.3,1.4,.5,1)'});
+      $$('.k5-lab',kase).forEach((l,i)=>l.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:240,delay:260+i*18,fill:'backwards'}));};}
   function fit(){const W=stage.clientWidth,H=stage.clientHeight,narrow=W<780;
     const kcW=narrow?(W-50)/6.4:(W-300)/6.4,kcH=narrow?(H-270)/5.4:(H-150)/5.4;
     kase.style.setProperty('--kc',Math.floor(Math.max(40,Math.min(70,kcW,kcH)))+'px');
@@ -4924,9 +5082,8 @@ start(stage,api){
     busy=true;Snd.S.pick();const slot=slotOf(k),ty=b.querySelector('.type');b.classList.add('empty');
     await flyType(ty,slot,ch);if(api.over)return;
     slot.append(h('span',{class:'type'},h('span',{class:'mir'},ch)));slot.classList.add('full');Snd.S.drop();
-    if(wheel){ring=ring.filter(o=>o.b!==b);off=ring.length?off%ring.length:0;drawWheel();}
-    k++;markMs();status();busy=false;if(k===SEQ.length)toLevel();else if(k===4&&!wheel)toWheel();}
-  function toLevel(){phase='level';Snd.S.good();toast('字拣齐了！准备敲平');wbar.hidden=true;
+    k++;markMs();status();busy=false;if(k===SEQ.length)toLevel();else if(k===4&&!blind)toBlind();}
+  function toLevel(){phase='level';Snd.S.good();toast('字拣齐了！准备敲平');
     tip.textContent='活字会一枚枚冒头——趁它冒头赶紧点，用木槌敲平！漏敲的字印出来会发花';status();api.after(1100,popNext);}
   function popNext(){if(phase!=='level')return;if(pops>=POPS){api.after(300,()=>{phase='print';tip.textContent=popMiss?`漏敲了 ${popMiss} 枚，印出来会有点花。可以试印了`:'版面平平整整，可以试印了';act.append(h('button',{class:'btn',onclick:printTry},'试印一张'));status();});return;}
     const free=[0,1,2,3,4,5,6,7].filter(i=>!slotOf(i).classList.contains('up'));const i=free[(Math.random()*free.length)|0],s=slotOf(i),tok=++popTok;pops++;
@@ -4941,7 +5098,7 @@ start(stage,api){
     Snd.S.good();burstAt(sheet);const t=api.time(),e=mist+hints+popMiss;status();
     api.after(1700,()=>api.done(t<=80&&e<=1?3:t<=140&&e<=3?2:1,`用时 ${fmt(t)} · 拿错 ${mist} 次 · 漏敲 ${popMiss} 枚${hints?` · 提示 ${hints} 次`:''}`));}
   api.setHint(()=>{hints++;status();
-    if(phase==='pick'){const c=cells.find(o=>o.ch===SEQ[k]&&!o.b.classList.contains('empty'));if(c&&wheel){const j=ring.indexOf(c);if(j>=0){off=j;drawWheel();}}if(c){c.b.classList.remove('hl');void c.b.offsetWidth;c.b.classList.add('hl');api.after(2800,()=>c.b.classList.remove('hl'));toast(`「${SEQ[k]}」在发光的那一格`);}}
+    if(phase==='pick'){const c=cells.find(o=>o.ch===SEQ[k]&&!o.b.classList.contains('empty'));if(c){c.b.classList.remove('hl');void c.b.offsetWidth;c.b.classList.add('hl');api.after(2800,()=>c.b.classList.remove('hl'));toast(`「${SEQ[k]}」在发光的那一格`);}}
     else if(phase==='level'){$$('.k5-slot.up',frame).forEach(s=>{s.classList.remove('pulse');void s.offsetWidth;s.classList.add('pulse');});toast('点那几枚冒头的活字');}
     else if(phase==='print'){const b=act.querySelector('.btn');if(b){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');}}
     else{hints--;return false;}},'指给我看');
@@ -5232,7 +5389,7 @@ LV[2].demo=async D=>{
   D.scene.append(h('div',{class:'row',style:'gap:12px'},lb('要印出'),h('span',{class:'paper-char',style:'width:52px;height:52px;font-size:34px'},'书'),lb('印出来'),paper),h('div',{class:'row',style:'gap:14px'},a,b,c));
   const stamp=tf=>{const sp=paper.firstChild;sp.textContent='书';sp.style.transform=`scaleX(-1) ${tf}`;paper.classList.remove('stamped');void paper.offsetWidth;paper.classList.add('stamped');};
   D.cap('要印出「书」，该选哪一枚字模？');await D.wait(1000);
-  await D.to(a);await D.tap();stamp('none');a.classList.add('wrong');D.cap('字模上是正字，印到纸上反而成了反字 ✗');await D.wait(1600);
+  await D.to(a);await D.tap();stamp('scale(1)');a.classList.add('wrong');D.cap('字模上是正字，印到纸上反而成了反字 ✗');await D.wait(1600);
   await D.to(b);await D.tap();stamp('scaleX(-1)');D.cap('字模上是反字，印到纸上才是正字 ✓');burstAt(paper,null,8);await D.wait(1200);
 };
 
@@ -5441,7 +5598,7 @@ function titleEntrance(full){
   $('#scr-title .seal').animate([{transform:'rotate(7deg) scale(2.6)',opacity:0},{transform:'rotate(7deg) scale(2.6)',opacity:1,offset:.01},{transform:'rotate(7deg) scale(1)',opacity:1}],{duration:300,delay:B+680,easing:'cubic-bezier(.22,.9,.32,1)',fill:'backwards'});
   if(full)setTimeout(()=>Snd.S.stamp(),B+980);
   $('#mascot').animate([{transform:'translateY(-90vh)',easing:'cubic-bezier(.55,0,1,.45)'},{transform:'translateY(0px)',offset:.6,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translateY(-26px)',offset:.8,easing:'cubic-bezier(.6,0,.8,.5)'},{transform:'translateY(0px)'}],{duration:820,delay:B+420,easing:'linear',fill:'backwards'});
-  $('.tagline').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:600,delay:B+1050,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'});
+  const tgl=$('.tagline');if(tgl)tgl.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:600,delay:B+1050,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'});
   $$('.mode-card').forEach((b,i)=>b.animate([{opacity:0,scale:'.72'},{opacity:1,scale:'1.06',offset:.7},{opacity:1,scale:'1'}],{duration:440,delay:B+1250+i*140,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'}));
   const ts=$('#title-set');if(ts)ts.animate([{opacity:0,transform:'translateY(-18px)'},{opacity:1,transform:'none'}],{duration:320,delay:B+1500,easing:'ease-out',fill:'backwards'});
   $$('.fb').forEach((f,i)=>f.animate([{transform:'scale(0)',opacity:0},{transform:'scale(0)',opacity:1,offset:.01},{transform:'scale(1)',opacity:1}],{duration:300,delay:B+760+i*70,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}));
@@ -5976,7 +6133,7 @@ TAB_IC.frame=()=>pix(['oooooooooo','oYYYYYYYYo','oYooooooYo','oYoBBBBoYo','oYoBw
 /* 地图左上的名帖牌：带框的头像 + 朱漆牌 + 金色等级章 + 经验槽 */
 let hudLook='',hudFrame='',hudAv=null;
 function lvHud(){const b=$('#map-lv');if(!b)return;const I=lvInfo(),P=pg().prof;
-  b.className='hud-prof v4';
+  b.className='hud-prof v4 pt-'+curFrame();
   if(!b.querySelector('.hp-frw')){hudLook='';hudFrame='';b.innerHTML='';hudAv=h('span',{class:'hp-av','aria-hidden':'true'});
     b.append(h('span',{class:'hp-frw','aria-hidden':'true'}),h('span',{class:'hp-main'},
       h('span',{class:'hp-top'},h('b',{class:'hp-name'}),h('span',{class:'hp-lv'})),
@@ -6186,9 +6343,12 @@ const AR_MODES=[
   {id:'multi',name:'四人抢字赛',lv:4,kind:'count',game:'rain',dur:45,opp:3},
   {id:'team',name:'2v2 排句赛',lv:6,kind:'team',game:'order',dur:45,opp:3},
   {id:'master',name:'挑战汪师傅',lv:8,kind:'race',game:'memory',K:8,opp:1,master:true}];
-const AR_REW={win:{xp:30,c:15,g:2},master:{xp:80,c:60,g:8},lose:{xp:12,c:0,g:0}};
+const AR_REW={win:{xp:30,c:40,g:2},master:{xp:80,c:160,g:8},lose:{xp:12,c:0,g:0}};
+/* 赢了：彩头连本带利翻倍拿回 */
+const AR_WIN={duel:{xp:30,c:40,g:2},multi:{xp:40,c:60,g:3},team:{xp:45,c:80,g:3},master:{xp:80,c:160,g:8}};
+const arWin=m=>AR_WIN[m.id]||(m.master?AR_REW.master:AR_REW.win);
 /* 报名要先交一笔金币当“彩头”：赢了彩头连本带利一起回来（算进 AR_REW 的奖励），输了彩头就留在擂台上，不再退 */
-const AR_COST={duel:5,multi:5,team:5,master:10};
+const AR_COST={duel:20,multi:30,team:40,master:80};
 const arCost=m=>AR_COST[m.id]||0;
 const avgPick=()=>{const s=pg().arena.pspeeds||[];return s.length?Math.min(4,Math.max(.8,s.reduce((a,b)=>a+b,0)/s.length)):2.2;};
 const enc36=n=>Math.max(0,Math.round(n)).toString(36);
@@ -6196,92 +6356,94 @@ function makeCode(seed,ms,name){const body=`${enc36(seed)}.${enc36(ms)}`;const s
 function readCode(s){const m=String(s||'').trim().match(/^JZ-([0-9a-z]+)\.([0-9a-z]+)\.([0-9a-z])-(.+)$/i);if(!m)return null;
   const body=`${m[1].toLowerCase()}.${m[2].toLowerCase()}`;if([...body].reduce((a,c)=>a+c.charCodeAt(0),0)%36!==parseInt(m[3],36))return null;
   let name='朋友';try{name=decodeURIComponent(m[4]).slice(0,6);}catch(e){}const ms=parseInt(m[2],36);if(!(ms>3000&&ms<600000))return null;return{seed:parseInt(m[1],36),ms,name};}
-/* ---------- 好友 / 排行榜：公开发布的单文件本身没有服务器，这里借 claude.ai 的 db / user 两项能力当后端 ----------
-   没登录 claude.ai 账号、或者这两项能力这次没给到，就只留“挑战码”（纯本地，谁都能用），好友和排行榜那两块改成提示文字，不报错、不硬等。 */
-let DB=null,USER=null,MY_ID=null,SOC_TRIED=false;
-async function ensureSocial(){if(SOC_TRIED)return!!(DB&&USER&&MY_ID);SOC_TRIED=true;
-  try{if(window.claude&&window.claude.use){DB=await window.claude.use('db');USER=await window.claude.use('user');if(USER)MY_ID=await USER.id();}}catch(e){}
-  return!!(DB&&USER&&MY_ID);}
-/* 每把拣字赛打完都顺手报一下分：排行榜按“最快拣字时间”排，只在 1v1／挑战师傅这种计时赛才有时间可报 */
-async function reportArenaResult(M,win,ms){try{const ok=await ensureSocial();if(!ok)return;
-  const ref=DB.doc('leaderboard/'+MY_ID);const snap=await ref.get();const cur=snap.exists?snap.data():null;
-  const bestMs=ms!=null?(cur&&cur.bestMs&&cur.bestMs<ms?cur.bestMs:ms):(cur?cur.bestMs:null);
-  const body={uid:MY_ID,wins:(cur&&cur.wins||0)+(win?1:0),played:(cur&&cur.played||0)+1,updatedAt:Date.now()};
-  if(bestMs!=null)body.bestMs=bestMs;
-  await ref.set(body);}catch(e){}}
-async function getFriendIds(){try{const ok=await ensureSocial();if(!ok)return[];
-  const snap=await DB.doc('data/users/'+MY_ID+'/friends').get();return snap.exists?(snap.data().ids||[]):[];}catch(e){return[];}}
-async function addFriendId(id){try{const ok=await ensureSocial();if(!ok)return false;
-  const ref=DB.doc('data/users/'+MY_ID+'/friends');const snap=await ref.get();const ids=snap.exists?(snap.data().ids||[]):[];
-  if(!ids.includes(id))ids.push(id);await ref.set({ids});return true;}catch(e){return false;}}
-async function removeFriendId(id){try{const ok=await ensureSocial();if(!ok)return false;
-  const ref=DB.doc('data/users/'+MY_ID+'/friends');const snap=await ref.get();const ids=(snap.exists?(snap.data().ids||[]):[]).filter(x=>x!==id);
-  await ref.set({ids});return true;}catch(e){return false;}}
-async function fetchLeaderboard(n){try{const ok=await ensureSocial();if(!ok)return[];
-  const qs=await DB.collection('leaderboard').where('bestMs','>',0).orderBy('bestMs','asc').limit(n).get();
-  return qs.docs.map(d=>({id:d.id,...d.data()}));}catch(e){return[];}}
-async function fetchFriendScores(ids){if(!ids.length)return[];try{const ok=await ensureSocial();if(!ok)return[];
-  const qs=await DB.collection('leaderboard').where('uid','in',ids.slice(0,30)).get();
-  return qs.docs.map(d=>({id:d.id,...d.data()}));}catch(e){return[];}}
-/* 好友 / 排行榜面板：挑战码对战谁都能用；排行榜和好友要登录了 claude.ai 账号才有 */
+/* ---------- 好友 / 排行榜：不需要登录任何账号 ----------
+   每位玩家第一次打开游戏会自动生成一个 8 位学号。好友码 = 学号 + 名字 + 头像框 + 1v1 最好成绩 + 胜场。
+   · 没配服务器（SOCIAL_API 留空）：互相贴好友码就加上了，在游戏里就能完成，谁都不用登录。
+     朋友的成绩是好友码里带的，朋友跑出新成绩后再发一次码，贴上就更新。
+   · 上线公网时，把 SOCIAL_API 填成你自己的服务器地址（附带的 huozi-social-server.js 就能直接跑），
+     好友成绩和全服排行榜会实时同步；服务器连不上时自动退回好友码模式，不报错、不卡住。
+   接口约定（JSON）：
+     POST {API}/players           body {id,name,frame,bestMs,wins,played}  存 / 更新自己的成绩
+     GET  {API}/players?ids=a,b   → [{id,name,frame,bestMs,wins}]
+     GET  {API}/leaderboard?limit=20 → [{id,name,frame,bestMs,wins}]，bestMs 从小到大 */
+const SOCIAL_API='';
+const PID_AB='23456789abcdefghjkmnpqrstuvwxyz';
+function myPid(){let p=Store.d.pid;if(typeof p!=='string'||!/^[0-9a-z]{8}$/.test(p)){const a=new Uint8Array(8);
+    try{crypto.getRandomValues(a);}catch(e){for(let i=0;i<8;i++)a[i]=(Math.random()*256)|0;}
+    p=[...a].map(x=>PID_AB[x%PID_AB.length]).join('');Store.d.pid=p;Store.save();}return p;}
+const FR_IDS=()=>FR_ALL().map(f=>f.id);
+function myCard(){const A=pg().arena;return{id:myPid(),name:apName(),frame:curFrame(),bestMs:Store.d.bestRaceMs||0,wins:A.won||0};}
+function friendCode(c=myCard()){const fi=Math.max(0,FR_IDS().indexOf(c.frame));const body=`${c.id}.${enc36(c.bestMs||0)}.${enc36(c.wins||0)}.${enc36(fi)}`;
+  const sum=[...body].reduce((a,ch)=>a+ch.charCodeAt(0),0)%36;return `HZ-${body}.${sum.toString(36)}-${encodeURIComponent((c.name||'学徒').slice(0,8))}`;}
+function readFriendCode(s){s=String(s||'').trim();
+  const m=s.match(/^HZ-([0-9a-z]{8})\.([0-9a-z]+)\.([0-9a-z]+)\.([0-9a-z]+)\.([0-9a-z])-(.+)$/i);
+  if(m){const body=`${m[1]}.${m[2]}.${m[3]}.${m[4]}`.toLowerCase();if([...body].reduce((a,c)=>a+c.charCodeAt(0),0)%36!==parseInt(m[5],36))return null;
+    let name='朋友';try{name=decodeURIComponent(m[6]).slice(0,8);}catch(e){}
+    return{id:m[1].toLowerCase(),bestMs:parseInt(m[2],36)||0,wins:parseInt(m[3],36)||0,frame:FR_IDS()[parseInt(m[4],36)]||'wood',name};}
+  const sh=s.match(/^HZ-([0-9a-z]{8})$/i);if(sh&&SOCIAL_API)return{id:sh[1].toLowerCase(),short:true};return null;}
+let socOnline=null;
+async function socApi(path,opt={}){if(!SOCIAL_API)throw new Error('off');const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),5000);
+  try{const r=await fetch(SOCIAL_API.replace(/\/+$/,'')+path,{...opt,signal:ctl.signal,headers:{'Content-Type':'application/json'}});if(!r.ok)throw new Error(r.status);const j=await r.json();socOnline=true;return j;}
+  catch(e){socOnline=false;throw e;}finally{clearTimeout(tm);}}
+async function pushMe(){if(!SOCIAL_API)return;try{await socApi('/players',{method:'POST',body:JSON.stringify({...myCard(),played:pg().arena.played||0})});}catch(e){}}
+/* 每把打完都记一下：1v1 速拣赛的总用时就是排行榜成绩 */
+async function reportArenaResult(M,win,ms){if(ms!=null&&(!Store.d.bestRaceMs||ms<Store.d.bestRaceMs)){Store.d.bestRaceMs=ms;Store.save();}pushMe();}
+const friendList=()=>(Store.d.friends=Array.isArray(Store.d.friends)?Store.d.friends:[]);
+function upsertFriend(f){const L=friendList(),i=L.findIndex(x=>x.id===f.id);const o={...(i>=0?L[i]:{}),...f};delete o.short;if(i>=0)L[i]=o;else L.push(o);Store.save();return i<0;}
+async function refreshFriends(){const L=friendList();if(!SOCIAL_API||!L.length)return;
+  try{const rows=await socApi('/players?ids='+L.map(f=>f.id).join(','));(rows||[]).forEach(r=>{if(L.some(f=>f.id===r.id))upsertFriend({id:r.id,name:r.name,frame:r.frame,bestMs:r.bestMs,wins:r.wins});});}catch(e){}}
+async function fetchBoard(){if(SOCIAL_API){try{const rows=await socApi('/leaderboard?limit=20');return{global:true,rows:(rows||[]).map(r=>({...r,me:r.id===myPid()}))};}catch(e){}}
+  return{global:false,rows:[{...myCard(),me:true},...friendList()].filter(r=>r.bestMs>0).sort((a,b)=>a.bestMs-b.bestMs)};}
+function copyText(t,input){const ok=()=>{Snd.S.coin();toast('好友码已复制，发给朋友吧');};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{if(input){input.select();toast('已选中，长按或 Ctrl+C 复制');}});
+  else if(input){input.select();try{document.execCommand('copy');ok();}catch(e){toast('已选中，长按或 Ctrl+C 复制');}}}
+/* 好友面板：我的好友码 + 贴码加好友（也能贴挑战码直接对战）+ 排行榜 / 我的好友 */
 function openArenaSocial(){
-  let tab='rank';
-  const paste=h('input',{class:'prof-in',placeholder:'粘贴朋友的挑战码',maxlength:'40'});
-  const goCode=()=>{const code=readCode(paste.value);
-    if(!code){Snd.S.bad();toast('这串挑战码看着不对，再跟朋友核对一下');return;}
-    Snd.S.click();closeModal();arenaMatch({id:'duel',name:'好友挑战',kind:'race',K:10,opp:1,ghost:code});};
+  let tab='friend';pushMe();
+  const myCodeI=h('input',{class:'prof-in soc-mycode',readonly:'',value:friendCode(),'aria-label':'我的好友码'});
+  myCodeI.addEventListener('focus',()=>myCodeI.select());
+  const paste=h('input',{class:'prof-in',placeholder:'贴上朋友的好友码或挑战码',maxlength:'80'});
+  const goCode=async()=>{const v=paste.value.trim();
+    const ch=readCode(v);if(ch){Snd.S.click();closeModal();arenaMatch({id:'duel',name:'好友挑战',kind:'race',K:10,opp:1,ghost:ch});return;}
+    let f=readFriendCode(v);
+    if(!f){Snd.S.bad();toast('这串码看着不对，再跟朋友核对一下');return;}
+    if(f.id===myPid()){Snd.S.bad();toast('这是你自己的好友码哦');return;}
+    if(f.short){try{const rows=await socApi('/players?ids='+f.id);if(!rows||!rows[0]){Snd.S.bad();toast('没找到这位学徒');return;}f={...rows[0]};}catch(e){Snd.S.bad();toast('服务器连不上，请让朋友发完整的好友码');return;}}
+    const isNew=upsertFriend({id:f.id,name:f.name,frame:f.frame,bestMs:f.bestMs,wins:f.wins});
+    Snd.S.good();toast(isNew?`已加「${f.name}」为好友，把你的好友码也发给对方吧`:`「${f.name}」的成绩更新了`);paste.value='';tab='friend';drawTabs();draw();};
   paste.addEventListener('keydown',e=>{if(e.key==='Enter')goCode();});
   const tabs=h('div',{class:'shop-tabs',role:'tablist','aria-label':'好友分类'});
   const body=h('div',{class:'soc-body'});
+  const note=h('p',{class:'mdetail soc-note'});
   const card=h('div',{class:'mcard panel shop-card soc-card'},
     h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'好友 · 排行榜')),
-    h('div',{class:'soc-code'},h('b',{},'挑战码对战'),h('small',{},'贴上朋友给你的挑战码，拣同一组字，比谁更快。不用登录也能用。'),
-      h('div',{class:'ar-code-row'},paste,h('button',{class:'btn sm',onclick:goCode},'开始对战'))),
-    tabs,body,
+    h('div',{class:'soc-code'},h('b',{},'我的好友码'),h('small',{},'发给朋友，对方贴到下面就能加你，不用登录任何账号。'),
+      h('div',{class:'ar-code-row'},myCodeI,h('button',{class:'btn sm',onclick:()=>copyText(myCodeI.value,myCodeI)},'复制'))),
+    h('div',{class:'soc-code'},h('b',{},'加好友 / 好友对战'),h('small',{},'好友码：加为好友；挑战码：拣同一组字，比谁更快。'),
+      h('div',{class:'ar-code-row'},paste,h('button',{class:'btn sm',onclick:goCode},'确定'))),
+    tabs,body,note,
     h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭')));
-  function drawTabs(){tabs.innerHTML='';[['rank','排行榜'],['friend','我的好友']].forEach(([id,label])=>{
+  function drawTabs(){tabs.innerHTML='';[['friend','我的好友'],['rank',SOCIAL_API&&socOnline!==false?'排行榜':'好友榜']].forEach(([id,label])=>{
     tabs.append(h('button',{class:'shop-tab',role:'tab','aria-selected':String(id===tab),onclick:()=>{if(id!==tab){Snd.S.click();tab=id;drawTabs();draw();}}},label));});}
-  const row=(opts)=>h('div',{class:'soc-row'+(opts.me?' me':'')},
-    opts.rank!=null?h('b',{class:'soc-rk'},String(opts.rank)):null,
-    opts.avatar?h('img',{class:'soc-av',src:opts.avatar,alt:''}):h('span',{class:'soc-av ph','aria-hidden':'true'}),
-    h('span',{class:'soc-nm'},opts.name||'一位学徒'),
-    h('b',{class:'soc-time'},opts.time!=null?opts.time.toFixed(2)+' 秒':'还没比过'),
-    opts.extra||null);
-  async function draw(){
-    body.innerHTML='';body.append(h('p',{class:'mdetail soc-loading'},'读取中…'));
-    const ok=await ensureSocial();
-    if(!ok){body.innerHTML='';body.append(h('p',{class:'mdetail'},'登录 Claude 账号后，才能用排行榜和好友——挑战码不用登录也能用。'));return;}
-    if(tab==='rank'){
-      const rows=await fetchLeaderboard(20);body.innerHTML='';
-      if(!rows.length){body.append(h('p',{class:'mdetail'},'还没人上榜。去「1v1 速拣赛」跑出一个时间，就是头一个上榜的人。'));return;}
-      const ids=rows.map(r=>r.uid);const profiles=await USER.profiles(ids);
-      const list=h('div',{class:'soc-list'});
-      rows.forEach((r,i)=>{const p=profiles[r.uid]||{name:'',avatarUrl:'',isMe:false};
-        list.append(row({rank:i+1,avatar:p.avatarUrl,name:p.name,time:r.bestMs?r.bestMs/1000:null,me:p.isMe}));});
-      body.append(list);
-    }else{
-      body.innerHTML='';
-      const searchI=h('input',{class:'prof-in',placeholder:'按名字搜索，添加好友'});
-      const results=h('div',{class:'soc-search'});
-      let sTok=0;
-      searchI.addEventListener('input',async()=>{const my=++sTok,q=searchI.value.trim();
-        const hits=await USER.search(q);if(my!==sTok)return;results.innerHTML='';
-        hits.filter(p=>!p.isMe).slice(0,8).forEach(p=>{
-          results.append(h('button',{class:'soc-hit',onclick:async()=>{Snd.S.click();const added=await addFriendId(p.id);
-            if(added){toast(`已添加「${p.name||'这位学徒'}」为好友`);searchI.value='';results.innerHTML='';drawList();}else{Snd.S.bad();toast('添加失败，待会再试');}}},
-            h('img',{class:'soc-av sm',src:p.avatarUrl,alt:''}),h('span',{},p.name||'一位学徒')));});});
-      const listWrap=h('div',{class:'soc-list'});
-      async function drawList(){listWrap.innerHTML='';listWrap.append(h('p',{class:'mdetail soc-loading'},'读取中…'));
-        const ids=await getFriendIds();listWrap.innerHTML='';
-        if(!ids.length){listWrap.append(h('p',{class:'mdetail'},'还没有加好友，搜名字加一个吧。'));return;}
-        const[scores,profiles]=await Promise.all([fetchFriendScores(ids),USER.profiles(ids)]);
-        const byId=Object.fromEntries(scores.map(s=>[s.uid,s]));
-        ids.forEach(id=>{const p=profiles[id]||{name:'',avatarUrl:''},s=byId[id];
-          listWrap.append(row({avatar:p.avatarUrl,name:p.name,time:s&&s.bestMs?s.bestMs/1000:null,
-            extra:h('button',{class:'btn sm alt soc-rm',onclick:async()=>{Snd.S.click();await removeFriendId(id);toast('已移除好友');drawList();}},'移除')}));});}
-      body.append(h('div',{class:'soc-add'},searchI,results),listWrap);drawList();
-    }
-  }
+  const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
+  const row=(f,o={})=>h('div',{class:'soc-row'+(f.me?' me':'')},
+    o.rank!=null?h('b',{class:'soc-rk'},String(o.rank)):null,seal(f),
+    h('span',{class:'soc-nm'},(f.name||'一位学徒')+(f.me?'（我）':'')),
+    h('b',{class:'soc-time'},f.bestMs>0?(f.bestMs/1000).toFixed(1)+' 秒':'还没比过'),...(o.extra||[]));
+  function setNote(){note.textContent=!SOCIAL_API?'成绩跟着好友码走：朋友跑出新成绩，再发一次好友码贴上就更新。':
+    socOnline===false?'服务器暂时连不上，先显示本机记下的好友成绩。':'已连上服务器，好友成绩实时同步。';}
+  async function draw(){body.innerHTML='';body.append(h('p',{class:'mdetail soc-loading'},'读取中…'));
+    if(tab==='rank'){const B=await fetchBoard();body.innerHTML='';drawTabs();
+      if(!B.rows.length){body.append(h('p',{class:'mdetail'},B.global?'还没人上榜。去「1v1 速拣赛」跑出一个时间，就是头一个上榜的人。':'你和好友都还没有 1v1 成绩。去「1v1 速拣赛」跑一把吧。'));}
+      else{const list=h('div',{class:'soc-list'});B.rows.forEach((r,i)=>list.append(row(r,{rank:i+1})));body.append(list);}}
+    else{await refreshFriends();body.innerHTML='';drawTabs();const L=friendList();
+      if(!L.length)body.append(h('p',{class:'mdetail'},'还没有好友。把上面的好友码发给朋友，再把朋友的好友码贴进来，就互相加上了。'));
+      else{const list=h('div',{class:'soc-list'});
+        L.forEach(f=>list.append(row(f,{extra:[
+          f.bestMs>3000?h('button',{class:'btn sm soc-rm',onclick:()=>{Snd.S.click();closeModal();arenaMatch({id:'duel',name:`挑战${f.name}`,kind:'race',K:10,opp:1,ghost:{seed:(Math.random()*1e6)|0,ms:f.bestMs,name:f.name}});}},'挑战'):null,
+          h('button',{class:'btn sm alt soc-rm',onclick:()=>{Snd.S.click();Store.d.friends=friendList().filter(x=>x.id!==f.id);Store.save();toast('已移除好友');draw();}},'移除')]})));
+        body.append(list);}}
+    setNote();}
   modal(card);drawTabs();draw();}
 /* 一盘字：1 枚对的反字 + 常有 1 枚刻成正字的废字 + 最多 3 枚形近字，其余随手从诗里抓 */
 function arTray(c,n){const tiles=[{ch:c,ok:true}];
@@ -6339,8 +6501,7 @@ function renderArena(){arStop();arStop=()=>{};arBackLabel(false);$('#ar-title').
           const seen=Store.d.arSeen||{};if(!seen[m.id])arenaBrief(m);else arenaMatch({...m});}},
       h('span',{class:'aw-art'},...arArt(m),h('span',{class:'type aw-glyph','aria-hidden':'true'},h('span',{class:'mir'},AR_GLYPH[m.id])),
         lk?h('span',{class:'aw-lock'}):m.master&&A.master?h('span',{class:'aw-done'},'出师'):null),
-      h('span',{class:'aw-body'},h('b',{class:'aw-name'},m.name),
-        h('span',{class:'aw-tags'},rwChip('xp',R.xp),rwChip('coin',R.c),rwChip('gem',R.g)),go)));});
+      h('span',{class:'aw-body'},h('b',{class:'aw-name'},m.name),go)));});
   page.append(grid);
   if(!REDUCED)$$('.ar-win',page).forEach(w=>w.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:360,delay:parseInt(w.style.getPropertyValue('--d'))||0,easing:'cubic-bezier(.22,.9,.32,1)',fill:'backwards'}));}
 
@@ -6373,7 +6534,7 @@ function arenaBrief(m){
       h('div',{class:'ab-stake'},h('span',{class:'ab-seal win'},'赢'),h('span',{},'连本带利拿回'),h('span',{class:'ab-seal lose'},'输'),h('span',{},'入场金币归擂台')),
       h('div',{class:'mbtns'},h('button',{class:'btn sm',onclick:()=>{Snd.S.click();closeModal();}},'知道了'))));return;}
   Store.d.arSeen=Store.d.arSeen||{};Store.d.arSeen[m.id]=1;Store.save();
-  const R=m.master?AR_REW.master:AR_REW.win,cost=arCost(m);
+  const R=arWin(m),cost=arCost(m);
   modal(h('div',{class:'mcard panel ar-brief w-'+m.id},h('h2',{},m.name),arDemo(m.game||'pick'),
     h('div',{class:'ab-rules'},...AR_TIP[m.id].map(t=>h('span',{},t))),
     h('div',{class:'ab-stake'},h('span',{class:'ab-seal win'},'赢'),rwChip('xp',R.xp),rwChip('coin',R.c),rwChip('gem',R.g),
@@ -6549,7 +6710,7 @@ function arenaMatch(M){
     else{const a=STATE.done+Math.floor(opps[0].n),b=Math.floor(opps[1].n)+Math.floor(opps[2].n);win=a>b;const mx=Math.max(1,a,b);
       rows=[{me:true,name:'A 队',faces:[meFace(),arSprite(opps[0].face)],p:a/mx,v:`${a} ${unit}`,n:a},{name:'B 队',faces:[arSprite(opps[1].face),arSprite(opps[2].face)],p:b/mx,v:`${b} ${unit}`,n:b}].sort((x,y)=>y.n-x.n);}
     if(win)A.won++;if(win&&M.master)A.master=true;
-    const RW=win?(M.master?AR_REW.master:AR_REW.win):AR_REW.lose;
+    const RW=win?arWin(M):AR_REW.lose;
     Store.d.coins=(Store.d.coins||0)+RW.c;Store.d.gems=(Store.d.gems||0)+RW.g;Store.save();updateTitle();
     if(!RW.c)coinHud();
     orderEvent('arena');if(win)orderEvent('arenaWin');
@@ -6585,15 +6746,38 @@ function arenaMatch(M){
 
   (async()=>{const c=ov.firstChild;
     if(game.peek)game.peek(true);
-    for(const s of ['3','2','1',AR_GO[G]]){if(!alive())return;c.textContent=s;Snd.S.tock();if(!REDUCED)c.animate([{transform:'scale(1.6)',opacity:0},{transform:'none',opacity:1}],{duration:260});await sleep(REDUCED?420:(G==='memory'&&s!==AR_GO[G]?900:650));}
-    if(!alive())return;if(game.peek)game.peek(false);ov.remove();if(game.start)game.start();
+    c.classList.remove('outline');
+    for(const s of ['3','2','1',AR_GO[G]]){if(!alive())return;const go=s===AR_GO[G];c.textContent=s;c.classList.toggle('go',go);
+      if(go)Snd.S.stamp();else Snd.S.tock();
+      if(!REDUCED){c.animate([{transform:'scale(2.3) rotate(-16deg)',opacity:0},{transform:'scale(.88) rotate(0deg)',opacity:1,offset:.62},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.5,0,.6,1)'});
+        setTimeout(()=>{if(alive())burstAt(c,go?['#ffd23f','#fff3a6','#cf3a20']:['#cf3a20','#8f2311','#fff7e0'],go?16:8);},190);}
+      await sleep(REDUCED?420:(G==='memory'&&!go?900:650));}
+    if(!alive())return;if(game.peek)game.peek(false);
+    if(REDUCED)ov.remove();else ov.animate([{opacity:1},{opacity:0,transform:'scale(1.15)'}],{duration:180,easing:'ease-in'}).onfinish=()=>ov.remove();if(game.start)game.start();
     STATE.t0=performance.now();STATE.run=true;})();
   raf=requestAnimationFrame(tick);}
 
-/* 顶栏「好友」按钮：大厅里才显示 */
+/* 顶栏「邀请好友」：选一位游戏好友。有 1v1 成绩的直接对战 TA 的影子，没有成绩的复制邀请发给 TA */
+function openInvite(){const L=friendList(),M0=AR_MODES[0],cost=arCost(M0);
+  const list=h('div',{class:'soc-list inv-list'});
+  const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
+  L.forEach(f=>{const can=f.bestMs>3000;
+    list.append(h('div',{class:'soc-row'},seal(f),h('span',{class:'soc-nm'},f.name||'一位学徒'),
+      h('b',{class:'soc-time'},can?(f.bestMs/1000).toFixed(1)+' 秒':'还没比过'),
+      h('button',{class:'btn sm soc-rm',onclick:()=>{Snd.S.click();
+        if(can){closeModal();arenaMatch({id:'duel',name:`和${f.name}比拼`,kind:'race',K:10,opp:1,ghost:{seed:(Math.random()*1e6)|0,ms:f.bestMs,name:f.name}});return;}
+        const msg=`来《活字活现》拣字擂台和我比一把！我的好友码：${friendCode()}`;
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(()=>toast(`邀请已复制，发给「${f.name}」吧`),()=>toast('复制没成功，去地图「好友」里复制好友码'));
+        else toast('去地图「好友」里复制好友码发给 TA');}},'邀请')));});
+  modal(h('div',{class:'mcard panel shop-card soc-card inv-card'},
+    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'邀请好友')),
+    L.length?list:h('p',{class:'mdetail inv-empty'},'还没有游戏好友。回地图左下角「好友」里加一位吧。'),
+    L.length?h('p',{class:'mdetail soc-note'},`对战 1v1 速拣赛，入场 ${cost} 金币`):null,
+    h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭'),
+      L.length?null:h('button',{class:'btn sm',onclick:()=>{Snd.S.click();openArenaSocial();}},'加好友'))));}
 (()=>{const bar=$('#scr-arena .hud-res');if(!bar||$('#ar-friend'))return;
-  const b=h('button',{class:'ico-btn',id:'ar-friend','aria-label':'好友和排行榜',title:'好友 / 排行榜'},h('span',{class:'ico',html:cardIcon('gong')}),h('span',{class:'ico-lbl'},'好友'));
-  b.onclick=()=>{Snd.S.click();openArenaSocial();};bar.insertBefore(b,$('#ar-help'));})();
+  const b=h('button',{class:'ico-btn',id:'ar-friend','aria-label':'邀请好友',title:'邀请游戏好友'},h('span',{class:'ico',html:cardIcon('invite')}),h('span',{class:'ico-lbl'},'邀请'));
+  b.onclick=()=>{Snd.S.click();openInvite();};bar.insertBefore(b,$('#ar-help'));})();
 
 /* ---------- 关卡教程：每关最多三句短话 ---------- */
 LV[1].steps=['点木板，放下 2×2 字坯','避开木结和虫眼','铺满三块好木料'];
@@ -6610,7 +6794,7 @@ LV[8].steps=['左右移动字盘接活字','金活字 +3，连接翻倍','躲开
 ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,()=>{Snd.init();},{capture:true,passive:true}));
 Scene.set('base');Photo.boot();
 /* 图标入口：图标在这里统一放进去 */
-[['#ar-back','home'],['#ar-help','help'],['#ar-set','gear'],['#map-home','home'],['#map-order','order'],['#map-dress','dress'],['#map-shop','shop'],['#map-book','book'],['#map-set','gear'],['#title-set','gear'],['#lv-back','map'],['#lv-help','help'],['#lv-set','gear'],['#book-back','back'],['#book-set','gear']]
+[['#ar-back','home'],['#ar-help','help'],['#ar-set','gear'],['#map-home','home'],['#map-order','order'],['#map-dress','dress'],['#map-shop','shop'],['#map-book','book'],['#map-set','gear'],['#title-set','gear'],['#lv-back','map'],['#lv-help','help'],['#lv-set','gear'],['#book-back','back'],['#book-set','gear'],['#map-friend','friends']]
   .forEach(([s,k])=>{const el=$(s+' .ico');if(el)el.innerHTML=cardIcon(k);});
 ['#map-set','#lv-set','#book-set','#title-set','#ar-set'].forEach(s=>{$(s).onclick=()=>{Snd.init();Snd.S.click();openSettings();};});
 $('#btn-start .mc-ic').innerHTML=cardIcon('map');$('#btn-arena .mc-ic').innerHTML=cardIcon('gong');
@@ -6634,6 +6818,7 @@ $('#map-shop').onclick=()=>{Snd.S.click();openShop();};
 $('#map-home').onclick=()=>{if(going)return;Snd.init();Snd.S.click();go('title','pull');};
 $('#map-lv').onclick=()=>{Snd.S.click();openProfile();};
 $('#map-order').onclick=()=>{Snd.S.click();openOrders();};
+$('#map-friend').onclick=()=>{Snd.S.click();openArenaSocial();};
 /* 首页琉璃牌：跟着鼠标轻轻偏转 */
 $$('.mode-card').forEach(c=>{c.addEventListener('pointermove',e=>{if(REDUCED||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*14).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*16).toFixed(2)+'deg');});
@@ -6673,6 +6858,5 @@ updateTitle();
 runIntro();
 
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"78694dd907a245f5a9176ee8479b2a13","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
