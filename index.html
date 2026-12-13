@@ -2493,6 +2493,56 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
 }
 @media (max-width:640px){.ward-card .shop-tabs{grid-template-columns:repeat(4,1fr)}.ward-card .shop-tab small{display:none}}
 @media (max-width:380px){.shop-tabs{grid-template-columns:repeat(2,1fr)}.map-hud .coin-chip b{font-size:15px}}
+
+/* ===== v9 修订 ===== */
+/* 第三关：拖放 + 点按都能用；触屏上不留“粘住的悬停” */
+.pk-drag{position:fixed!important;z-index:130;pointer-events:none;opacity:.92;transition:none}
+.pk-drag svg{filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+.pc-btn{touch-action:pan-x;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pc-btn.dragging{opacity:.38}
+.box,.bc,.tray{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media (hover:none){.bc:not(.filled):not(.g-ok):not(.g-bad):not(.wall):hover{background:transparent}.pc-btn:hover{transform:none}}
+/* 卷轴里的提示：行与行长短匀开，不剩一两个字单独一行 */
+.tip{text-wrap:balance;word-break:normal;line-break:strict}
+/* 手机：关卡顶栏 地图 · 关名 · 沙漏 · 教程 · 设置 */
+@media (max-width:640px){
+  #scr-level .lv-hud{order:3}#lv-help{order:4}#lv-set{order:5}
+  #lv-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 地图：金币、钻石叠成两条短签，放在名帖和首页之间，不再挡太阳 */
+  .map-hud{grid-template-columns:auto minmax(0,1fr) auto!important}
+  .map-hud #map-home,.map-hud #map-set{grid-column:3!important;grid-row:1!important}
+  .map-hud .coin-chip,.map-hud #map-coins,.map-hud #map-gems{grid-column:2!important;grid-row:1!important;width:auto!important;max-width:118px;justify-self:start!important;
+    min-width:0!important;height:26px!important;margin-left:14px;padding:0 7px 0 20px!important;font-size:14px}
+  .map-hud .coin-chip svg{left:-13px!important;width:27px!important;height:27px!important;margin-top:-13.5px!important}
+  .map-hud #map-coins{align-self:start;margin-top:4px;width:calc(100% - 16px)!important}
+  .map-hud #map-gems{align-self:end;margin-bottom:4px;width:calc(100% - 16px)!important}
+}
+/* 联机：在线状态、弹出的邀请 / 好友申请 */
+.net-dot{display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--line);background:#9a9a9a;vertical-align:1px;flex:none}
+.net-dot.on{background:#46c35a;box-shadow:0 0 0 2px rgba(70,195,90,.25)}
+.net-dot.wait{background:#ffd23f}
+.soc-st{font-family:var(--f-body);font-size:12px;color:var(--txt-2);white-space:nowrap}
+.soc-st.on{color:#2e8a43;font-weight:700}
+.soc-nm{display:inline-flex;align-items:center;min-width:0}
+.soc-id{font-family:var(--f-body);font-size:11px;color:var(--txt-2);margin-left:6px}
+.net-me{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.net-me .pid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red);background:#fffdf3;border:3px solid var(--line);padding:2px 10px}
+#net-pop{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.np-card{pointer-events:auto;display:grid;gap:8px;padding:10px 12px 12px;background:var(--paper);color:var(--txt);border:3px solid var(--line);box-shadow:inset -3px -3px 0 var(--paper-d),0 6px 0 rgba(0,0,0,.3);font-family:var(--f-body);font-size:15px;line-height:1.5;animation:npIn .28s cubic-bezier(.2,.9,.3,1.2)}
+.np-card b{font-family:var(--f-title);font-weight:400;font-size:18px;color:var(--red)}
+.np-card .np-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.np-card .np-bar{height:4px;background:rgba(0,0,0,.12)}.np-card .np-bar i{display:block;height:100%;background:var(--red);transform-origin:0 50%}
+@keyframes npIn{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+.net-badge{position:absolute;right:2px;top:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px var(--f-body);border:2px solid var(--line);text-align:center}
+.soc-search{display:flex;gap:6px}.soc-search input{flex:1;min-width:0;text-transform:lowercase;letter-spacing:.08em}
+.soc-req{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+@media (max-width:640px){
+  .shop-card:not(.ward-card):not(.soc-card) .shop-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+  .shop-card:not(.ward-card):not(.soc-card) .shop-tab{font-size:13px;padding:5px 2px!important;gap:2px;flex-wrap:wrap;line-height:1.2}
+  .shop-card:not(.ward-card):not(.soc-card) .shop-tab small{font-size:10px;flex-basis:100%;text-align:center}
+  .shop-card:not(.ward-card):not(.soc-card) .shop-tab .tab-ic{width:18px;height:18px}
+}
 </style>
 </head>
 <body class="pre">
@@ -2822,7 +2872,7 @@ const Snd=(()=>{
     setTimeout(()=>{if(cue===b)cueStop(.5);},7600);
   }
   function now(){return ctx?ctx.currentTime-(ctx.outputLatency||ctx.baseLatency||0):performance.now()/1000;}
-  function fx(fn){if(!Store.d.sfx)return;if(!init())return;fn(ctx.currentTime+.005);}
+  function fx(fn){try{if(!Store.d.sfx)return;if(!init())return;fn(ctx.currentTime+.005);}catch(e){}}
   const G=()=>sfxG;
   const S={
     click:()=>fx(t=>tone(900,t,.03,{vol:.06,dest:G(),release:.03})),
@@ -3709,6 +3759,36 @@ const ACCS=[
 /* 三类货品都按价格从低到高摆（青衫学徒 0 金币，始终排第一）。
    每类在铺子里各 15 / 12 / 12 件，货架固定三列，正好一排排摆满 */
 [OUTFITS,HATS,ACCS].forEach(a=>a.sort((x,y)=>x.price-y.price));
+const HAIRDOS=[
+  {id:'crew',name:'寸头',price:30,desc:'剪得短短的寸头，洗脸顺手就洗了',pre:[],rows:["............", "............", "...kkkkkk...", "..kkkkkkkkk.", ".kkkkkkkkkk.", ".kkkkkksssk.", ".kkksssssss.", "..kSsessses.", "..Sspsssssp.", "..sssssmss..", "...ssssss..."]},
+  {id:'peach',name:'桃子头',price:40,desc:'剃得光溜溜，脑门上留一撮桃子毛',pre:[],rows:["............", "............", "....sskk....", "..ssssskkk..", ".Ssssssskks.", ".Ssssssssss.", ".Ssssssssss.", ".Sssesssses.", ".Sspsssssp..", "..sssssmss..", "...ssssss..."]},
+  {id:'bob',name:'齐刘海短发',price:50,desc:'齐齐的刘海，盖住小眉毛',pre:[],rows:["............", "....kkkk....", "..kkkkkkkk..", ".kkkkkkkkkk.", ".kkkkkkkkkkk", ".kkkkkkkkkkk", ".kkksssssssk", ".kkssesssesk", ".kkspsssssp.", ".kksssssmss.", ".kkssssss..."]},
+  {id:'spike',name:'冲天辫',price:60,desc:'头顶扎一根冲天小辫，红绳一系精神百倍',pre:[".....kk.....", "....kkk....."],rows:[".....RR.....", "....kkkk....", "...kkkkkkk..", "..kkkkkkkkk.", ".kkkkkkkkkk.", ".kkkksssssk.", ".kkksssssss.", ".kkssessses.", ".kSspsssssp.", "..sssssmss..", "...ssssss..."]},
+  {id:'pony',name:'高马尾',price:70,desc:'脑后一把高马尾，跑起来甩呀甩',pre:[],rows:["............", "....kkkkk...", ".RRkkkkkkk..", "kRkkkkkkkkk.", "kkkkkkkkkkk.", "k.kkksssssk.", "k.kksssssss.", "k.kssessses.", "k.Sspsssssp.", ".ksssssmss..", "...ssssss..."]},
+  {id:'twin',name:'双丫髻',price:80,desc:'两边各盘一个小髻，徽州小丫头的老样子',pre:[".kk.....kk..", "kRkk...kkRk."],rows:["kkkk...kkkk.", ".kkkkkkkkk..", "...kkkkkkk..", "..kkkkkkkkk.", ".kkkkkkkkkk.", ".kkkksssssk.", ".kkksssssss.", ".kkssessses.", ".kSspsssssp.", "..sssssmss..", "...ssssss..."]},
+  {id:'braid',name:'麻花辫',price:90,desc:'编一条长长的麻花辫，辫梢系红绳',pre:[],rows:["............", "...kkkkk....", "..kkkkkkkk..", "..kkkkkkkkk.", ".kkkkkkkkkk.", ".kkkksssssk.", ".kkksssssss.", ".kkssessses.", "kkSspsssssp.", "kksssssmss..", ".k.ssssss...", "kk..........", ".k..........", "RR.........."]},
+  {id:'knot',name:'书生发髻',price:110,desc:'头顶挽个发髻，插一支金簪，像个小先生',pre:[".....kk.....", "..YYYkkYY..."],rows:["....kkkk....", "...kkkkkkk..", "...kkkkkkk..", "..kkkkkkkkk.", ".kkkkkkkkkk.", ".kkkksssssk.", ".kkksssssss.", ".kkssessses.", ".kSspsssssp.", "..sssssmss..", "...ssssss..."]},
+  {id:'long',name:'披肩长发',price:130,desc:'长发披到肩头，风一吹就飘起来',pre:[],rows:["............", "....kkkkk...", "..kkkkkkkk..", ".kkkkkkkkkk.", ".kkkkkkkkkk.", ".kkkksssssk.", ".kkksssssss.", ".kkssessses.", ".kkspsssssp.", "kksssssmss..", "kkkssssss...", "kkk.........", ".kk........."]},
+];
+const SHOES=[
+  {id:'straw',name:'草鞋',price:30,desc:'稻草编的草鞋，走山路透气',c:'#d9b25a',d:'#9a7a30',h:'#f2d98a'},
+  {id:'cloth',name:'千层底布鞋',price:40,desc:'外婆一针一线纳的千层底，走路没声',c:'#2e2e38',d:'#f4ecd8',h:'#55556a'},
+  {id:'leather',name:'小皮鞋',price:50,desc:'擦得锃亮的小黑皮鞋，镇上新买的',c:'#3a2418',d:'#140a04',h:'#a07a60'},
+  {id:'redflower',name:'红绣花鞋',price:60,desc:'鞋面绣着小梅花，过年才舍得穿',c:'#d83a2e',d:'#7a1a12',h:'#ffd0d8'},
+  {id:'clog',name:'木屐',price:70,desc:'木头底的屐子，走在石板路上嗒嗒响',c:'#c08a4a',d:'#6a4222',h:'#e8bf86'},
+  {id:'tigershoe',name:'虎头鞋',price:80,desc:'鞋头绣个小老虎，辟邪又神气',c:'#f2a12e',d:'#8a4a12',h:'#ffd88a',tiger:true},
+  {id:'bluboot',name:'青布靴',price:100,desc:'书童出门穿的青布长靴',c:'#2f4f86',d:'#1d1006',h:'#5a7fc0',b:'#3d63a6'},
+  {id:'snowboot',name:'雪地棉靴',price:130,desc:'冬至下雪也不怕，靴口一圈白绒',c:'#8a5a2c',d:'#4a2c12',h:'#b8844e',b:'#fff3d6'},
+  {id:'goldshoe',name:'金线云头履',price:180,desc:'鞋头翘起一朵祥云，金线滚边',c:'#ffd23f',d:'#a86d12',h:'#fff6b0'}
+];
+/* 鞋子、发型的图标直接按数据拼：鞋子是侧面一只鞋（靴子加靴筒），发型就是那颗小脑袋 */
+SHOES.forEach(s=>{s.slot='feet';
+  s.icon=s.b?['.bbbb.......','.bbbb.......','.bbbb.......','.bbbbccc....','.bbccccccc..','cchccccccccc','cccccccccccc','dddddddddddd']
+    :s.tiger?['..cccc......','.cecccec....','.cccccccccc.','cchcckkccccc','cccccccccccc','dddddddddddd']
+    :['.cccc.......','ckkkkcc.....','cccccccccc..','cchcccccccc.','ccccccccccc.','ddddddddddd.'];
+  s.ipal={c:s.c,d:s.d,h:s.h||s.c,b:s.b||s.c,e:'#1d1006',k:'#1d1006'};});
+HAIRDOS.forEach(x=>{x.slot='hairdo';x.blink=x.rows[7].replace(/e/g,'S');x.icon=[...x.pre,...x.rows];
+  x.ipal={k:'#2a1a10',R:'#cf3a20',s:'#f5cfa5',S:'#e3a97c',e:'#1d1006',p:'#ff9aa2',m:'#a8443a',Y:'#ffd23f'};});
 /* ---------- 道具卡 ---------- */
 const CARD_ICONS={
   hint:{icon:['...CCCCCCCCCC...','..CppppppppppC..','..CpppbbbbpppC..','..CppbYYYYbppC..','..CpbYWYYYYbpC..','..CpbYWYYYYbpC..','..CpbYYYYYYbpC..','..CppbYYYYbppC..',
@@ -3769,11 +3849,15 @@ function kidGrid(fi,look){
   const O=byId(OUTFITS,look.outfit)||OUTFITS[0];
   /* under：背在身后的部分（斗篷、书笈）最先画，身子、头、腿盖在上面，只露出边上 */
   for(const slot of ['back','neck','waist']){const A=byId(ACCS,look[slot]);if(A&&A.slot===slot&&A.under)put(A.under,12+T+b+(A.udy||0),A.pal);}
-  put(F.legs,17+T+b,{l:O.legs[0],L:O.legs[1],f:O.shoe});
+  const SH=byId(SHOES,look.feet);
+  put(F.legs,17+T+b,{l:O.legs[0],L:O.legs[1],f:SH?SH.c:O.shoe});
+  if(SH&&SH.b){const n=F.legs.length;put([F.legs[n-2]],17+T+b+n-2,{l:SH.b,L:SH.b});}
   put(O.body,12+T+b,O.pal);put(O.hem,17+T+b,O.pal);
   const HD=KID_HEADS[look.gender||gender()]||KID_HEADS.f;
-  const SK=typeof skinOf==='function'?skinOf(look.skin):null,HP=Object.assign({},KID_HEAD_PAL,typeof hairOf==='function'?{k:hairOf(look.hair)}:{},SK?{s:SK[2],S:SK[3]}:{});
-  put(F.blink?HD.rows.map((r,y)=>y===7?HD.blink:r):HD.rows,1+T+b,HP);
+  const SK=typeof skinOf==='function'?skinOf(look.skin):null,HP=Object.assign({Y:'#ffd23f'},KID_HEAD_PAL,typeof hairOf==='function'?{k:hairOf(look.hair)}:{},SK?{s:SK[2],S:SK[3]}:{});
+  const HDO=byId(HAIRDOS,look.hairdo),hRows=HDO?HDO.rows:HD.rows,hBlink=HDO?HDO.blink:HD.blink;
+  put(F.blink?hRows.map((r,y)=>y===7?hBlink:r):hRows,1+T+b,HP);
+  if(HDO&&HDO.pre.length)put(HDO.pre,1+T+b-HDO.pre.length,HP);
   for(const slot of ['back','waist','neck']){const A=byId(ACCS,look[slot]);if(A&&A.slot===slot)put(A.sprite,12+T+b+(A.dy||0),A.pal);}
   const hat=byId(HATS,look.head);if(hat)put(hat.sprite,1+T+b+(hat.dy||0),hat.pal);
   const face=byId(ACCS,look.face);if(face&&face.slot==='face')put(face.sprite,1+T+b+(face.dy||0),face.pal);
@@ -3795,13 +3879,13 @@ function gridSvg(g){const H=g.length,W=g[0].length;let r='';
   return `<svg viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${r}</svg>`;}
 const KID_KH=1.02*(KID_H+2)/22;   /* 小人高度 = 活字边长 × 这个系数（多出的两行留给帽子，身子大小不变） */
 OUTFITS.forEach(x=>{x.slot='outfit';});HATS.forEach(x=>{x.slot='head';});
-const ITEMS=[...OUTFITS,...HATS,...ACCS];
+const ITEMS=[...OUTFITS,...HATS,...ACCS,...HAIRDOS,...SHOES];
 const itemById=id=>ITEMS.find(x=>x.id===id);
-const WEAR_SLOTS=['head','face','neck','waist','back'];
-const SLOT_LABEL={outfit:'服饰',head:'头饰',face:'眼镜',neck:'颈饰',waist:'腰饰',back:'背包'};
-const SHOP_TABS=[['outfit','服饰',OUTFITS],['head','头饰',HATS],['acc','配饰',ACCS]];
+const WEAR_SLOTS=['head','face','neck','waist','back','hairdo','feet'];
+const SLOT_LABEL={outfit:'服饰',head:'头饰',face:'眼镜',neck:'颈饰',waist:'腰饰',back:'背包',hairdo:'发型',feet:'鞋子'};
+const SHOP_TABS=[['outfit','服饰',OUTFITS],['hairdo','发型',HAIRDOS],['head','头饰',HATS],['acc','配饰',ACCS],['feet','鞋子',SHOES]];
 const SHELF_COLS=3;   /* 货架列数，和 CSS 里 .shop-grid 的三列保持一致 */
-const tabOf=it=>it.slot==='outfit'?'outfit':it.slot==='head'?'head':'acc';
+const tabOf=it=>it.slot==='outfit'?'outfit':it.slot==='head'?'head':it.slot==='hairdo'?'hairdo':it.slot==='feet'?'feet':'acc';
 /* 旧存档：原来只能戴一件配饰，换成按位置穿戴（头饰、眼镜、颈饰、腰饰、背包可以同时戴） */
 (()=>{const d=Store.d,w=(d.wear&&typeof d.wear==='object')?d.wear:{};
   d.ownedOutfits=[...new Set(['green',...(d.ownedOutfits||[])])].filter(id=>itemById(id));
@@ -3896,7 +3980,7 @@ function buyItem(it,from){
   Store.d.coins=c-it.price;ownedList(it).push(it.id);wearItem(it);Store.save();
   Snd.S.coin();setTimeout(()=>Snd.S.chime(),140);if(from)burstAt(from,['#ffd23f','#ffffff','#cf3a20'],18);
   toast(`买下「${it.name}」，已经穿上啦。之后在「装扮」里随时换`);coinHud();bumpCoins();return true;}
-const TAB_IC={tools:()=>cardIcon('hint'),outfit:()=>itemIcon(itemById('green')),head:()=>itemIcon(itemById('tiger')),acc:()=>itemIcon(itemById('lock')),look:()=>cardIcon('dress')};
+const TAB_IC={tools:()=>cardIcon('hint'),outfit:()=>itemIcon(itemById('green')),head:()=>itemIcon(itemById('tiger')),acc:()=>itemIcon(itemById('lock')),hairdo:()=>itemIcon(itemById('twin')),feet:()=>itemIcon(itemById('tigershoe')),look:()=>cardIcon('dress')};
 /* 试衣台的布景：造型屋是一间小厢房，百宝铺是一面木框试衣镜 */
 const sprO=(rows,pal)=>gridSvg(outlineGrid(rows.map(r=>[...r].map(c=>c==='.'?null:pal[c]))));
 const ST_LAN=pix(['...o...','..oGo..','.oGGGo.','oRRRRRo','oRrRrRo','oRrRrRo','oRrRrRo','oRrRrRo','.oRRRo.','..oGo..','...Y...','..YYY..','..Y.Y..'],{o:'#1d1006',G:'#ffd23f',R:'#d83a2e',r:'#a82418',Y:'#ffd23f'});
@@ -4302,7 +4386,7 @@ async function startLevel(id,origin){
   /* 记录小徒弟进入的关卡位置：首次通关返回地图时，才能从当前关卡真实走向下一关 */
   if(id>=1&&id<=7){Store.d.kidAt=id;Store.save();}
   cleanupActive();Snd.play('play');
-  const lt=$('#lv-title'),fi=Scene.info(id);coinHud();lt.textContent=(id===8?'隐藏关 ':CN[id]+' · ')+L.name;if(fi.name)lt.append(h('span',{class:'fest-tag'},fi.name));$('#lv-status').innerHTML='';
+  const lt=$('#lv-title'),fi=Scene.info(id);coinHud();lt.textContent=(id===8?'隐藏关 ':CN[id]+' · ')+L.name;$('#lv-status').innerHTML='';
   const st=$('#stage');st.className='stage';st.innerHTML='';st.append(h('span',{class:'type big-icon'},L.icon));
   await go('level',origin?'iris':'tiles',origin);
   await say(L.intro);
@@ -4474,6 +4558,18 @@ function fitNotes(root){$$('.card p',root).forEach(p=>{p.style.letterSpacing='';
   p.style.letterSpacing='-.06em';for(let fs=13.5;fs>=12.5;fs-=.5){p.style.fontSize=fs+'px';if(lineCount(p)<n0)return;}
   p.style.letterSpacing='';p.style.fontSize='';});}
 window.addEventListener('resize',()=>{if($('#scr-book').classList.contains('on'))fitNotes($('#book'));});
+/* 卷轴提示：浏览器不支持 text-wrap:balance 时，用左右留白把几行匀成差不多长 */
+const BAL_CSS=typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('text-wrap','balance');
+function balanceTip(el){if(!el||!el.isConnected||BAL_CSS)return;el.style.paddingLeft=el.style.paddingRight='';el.style.width='';
+  const n0=lineCount(el);if(n0<2)return;const cs=getComputedStyle(el),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+  el.style.width=el.offsetWidth+'px';let lo=0,hi=(el.clientWidth-pl-pr)*.6;
+  for(let k=0;k<9;k++){const m=(lo+hi)/2;el.style.paddingLeft=(pl+m/2)+'px';el.style.paddingRight=(pr+m/2)+'px';if(lineCount(el)>n0)hi=m;else lo=m;}
+  el.style.paddingLeft=(pl+lo/2)+'px';el.style.paddingRight=(pr+lo/2)+'px';}
+(()=>{const st=document.getElementById('stage');if(!st||BAL_CSS)return;const q=new Set();let raf=0;
+  const want=el=>{q.add(el);if(!raf)raf=requestAnimationFrame(()=>{raf=0;q.forEach(balanceTip);q.clear();});};
+  new MutationObserver(ms=>{for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;const tip=t&&t.closest?t.closest('.tip'):null;if(tip)want(tip);
+    m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('.tip'))want(n);if(n.querySelectorAll)n.querySelectorAll('.tip').forEach(want);}});}}).observe(st,{childList:true,subtree:true,characterData:true});
+  addEventListener('resize',()=>document.querySelectorAll('#stage .tip').forEach(want));})();
 function renderBook(){
   const B=$('#book');B.innerHTML='';
   const got=REW.filter((_,i)=>(Store.d.stars[i+1]||0)>0).length;
@@ -4767,7 +4863,7 @@ function pkArt(d,rot,flip,unit,gap=0){const[w,hh]=pkSize(d.cells),W=rot%2?hh:w,H
 LV[3]={key:'tools',name:'器具',icon:'器',reward:'印',limit:240,
 intro:[['m','糟了，我的工具箱被猫翻了个底朝天……'],['m','一共三只箱子，一只比一只难装。第二只箱底钉着隔板，第三只里的墨碗、棕刷还沾着墨。'],['p','沾着墨……那就不能翻过来放？'],['m','对，转也不行，一歪墨就洒了。箱子都得塞满，一格都不许空着！']],
 outro:[['m','三只箱子收拾得比我还利索。「印」字归你了。']],
-help:'先在右边选一件家什，再点工具箱里的格子放进去（点的格子对应它最上面一行的第一格）。可以旋转（R 键或右键）和翻转（F 键）。点已放好的家什可以拿出来。一共三只箱子：第二只箱底有隔板（深色格子）不能放；第三只里的墨碗和棕刷沾着墨，不能转也不能翻，只能照原样摆。每只都要塞满。',
+help:'按住托盘里的家什拖进工具箱，松手就放下；也可以先点家什、再点箱子里的格子（点的格子对应它最上面一行的第一格）。可以旋转（R 键或右键）和翻转（F 键）。点已放好的家什可以拿出来。一共三只箱子：第二只箱底有隔板（深色格子）不能放；第三只里的墨碗和棕刷沾着墨，不能转也不能翻，只能照原样摆。每只都要塞满。',
 fact:'字盘、刻刀、棕刷、墨碗、竹片……一套活字印刷的家什样样都有讲究。王祯就曾削竹片夹在字行之间，把字排得整整齐齐。',
 start(stage,api){
   const ROUNDS=[{C:5,R:4,wall:[],fixed:[],name:'第一只箱子'},{C:6,R:4,wall:[3,15,19,22],fixed:[],name:'第二只箱子 · 有隔板'},{C:6,R:4,wall:[0,2,16,19],fixed:['刷','墨'],name:'第三只箱子 · 墨碗棕刷不能转'}];
@@ -4795,7 +4891,8 @@ start(stage,api){
   const cellXY=(x,y)=>{const o=cellEls[0];return[o.offsetLeft+x*(cs+GAP),o.offsetTop+y*(cs+GAP)];};
   function pieceAt(p,abs,cls){const mx=Math.min(...abs.map(c=>c[0])),my=Math.min(...abs.map(c=>c[1]));const a=pkArt(p,p.rot,p.flip,cs+GAP,GAP);
     const[l,t]=cellXY(mx,my);a.style.left=l+'px';a.style.top=t+'px';if(cls)a.className+=' '+cls;if(p.fixed)a.classList.add('inky');return a;}
-  function render(){const o=occ();let g=null;
+  /* 画箱子（格子、已放好的家什、跟手的虚影）。托盘单独画，拖动 / 悬停时不重建托盘按钮，手指下的按钮不会被换掉 */
+  function renderBoard(){const o=occ();let g=null;
     if(hover&&sel!=null&&P[sel]&&!P[sel].at){const p=P[sel];const abs=cellsAt(p,hover.c,hover.r);g={p,abs,set:new Set(abs.filter(([x,y])=>x>=0&&y>=0&&x<C&&y<R).map(([x,y])=>y*C+x)),ok:fits(p,hover.c,hover.r,o)};}
     cellEls.forEach((d,i)=>{d.className='bc'+(wall.has(i)?' wall':'');if(o[i]>=0)d.classList.add('filled');else if(g&&g.set.has(i)&&!wall.has(i))d.classList.add(g.ok?'g-ok':'g-bad');});
     layer.innerHTML='';
@@ -4803,25 +4900,64 @@ start(stage,api){
     if(g)layer.append(pieceAt(g.p,g.abs,'ghost'+(g.ok?'':' bad')));
     landed=-1;
     const left=P.filter(p=>!p.at).length;packLbl.textContent=left?`家什（还剩 ${left} 件）`:'都收进箱子啦！';
-    tray.innerHTML='';P.forEach((p,pi)=>{if(p.at)return;
-      tray.append(h('button',{class:'pc-btn'+(pi===sel?' sel':'')+(p.fixed?' inky':''),'aria-label':p.name+(p.fixed?'（沾着墨，不能转）':''),onclick:()=>{sel=pi;Snd.S.click();render();}},h('span',{class:'pc-art'},pkArt(p,p.rot,p.flip,trayU)),p.name));});
     const sp=sel!=null&&P[sel];rotB.disabled=flipB.disabled=!!(sp&&sp.fixed);
     status();}
+  function renderTray(){tray.innerHTML='';P.forEach((p,pi)=>{if(p.at)return;
+      const b=h('button',{class:'pc-btn'+(pi===sel?' sel':'')+(p.fixed?' inky':''),type:'button','aria-label':p.name+(p.fixed?'（沾着墨，不能转）':''),
+        onclick:e=>{if(e.detail===0||performance.now()-tapT>600){pickTray(pi);}}},h('span',{class:'pc-art'},pkArt(p,p.rot,p.flip,trayU)),p.name);
+      b.dataset.pi=pi;b.addEventListener('pointerdown',e=>trayDown(e,pi,b));tray.append(b);});}
+  function markSel(){$$('.pc-btn',tray).forEach(b=>b.classList.toggle('sel',+b.dataset.pi===sel));const sp=sel!=null&&P[sel];rotB.disabled=flipB.disabled=!!(sp&&sp.fixed);}
+  function render(){renderBoard();renderTray();}
+  function pickTray(pi){if(finished||!P[pi]||P[pi].at)return;tapT=performance.now();if(sel!==pi){sel=pi;Snd.S.click();}markSel();renderBoard();}
   function turn(m){if(sel==null||!P[sel]||P[sel].at)return;const p=P[sel];
     if(p.fixed){Snd.S.bad();toast(`「${p.name}」沾着墨，一转就洒，只能照原样摆`);return;}
     if(m==='r')p.rot=(p.rot+1)%4;else{p.flip=!p.flip;p.rot=(4-p.rot)%4;}
     p.cur=pkOrient(p.cells,p.rot,p.flip);Snd.S.click();render();
-    const art=tray.querySelector('.pc-btn.sel .pk');if(art)art.animate([{transform:m==='r'?'rotate(-90deg)':'scaleX(-1)'},{transform:'none'}],{duration:180,easing:'ease-out'});}
-  const cellFrom=e=>{const d=e.target.closest&&e.target.closest('.bc');return d?{c:+d.dataset.c,r:+d.dataset.r}:null;};
-  box.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const c=cellFrom(e);if(!c){if(hover){hover=null;render();}return;}if(!hover||hover.c!==c.c||hover.r!==c.r){hover=c;render();}});
-  box.addEventListener('pointerleave',()=>{hover=null;render();});
-  box.addEventListener('contextmenu',e=>{e.preventDefault();turn('r');});
-  box.addEventListener('click',e=>{if(finished)return;const c=cellFrom(e);if(!c)return;const o=occ();const pi=o[c.r*C+c.c];
+    const art=tray.querySelector('.pc-btn.sel .pk');if(art&&!REDUCED)art.animate([{transform:m==='r'?'rotate(-90deg)':'scaleX(-1)'},{transform:'none'}],{duration:180,easing:'ease-out'});}
+  /* 按坐标算格子：不依赖 click 的命中目标，iOS / 安卓 / 电脑一样准 */
+  function cellAtPt(x,y){const o=cellEls[0];if(!o)return null;const r0=o.getBoundingClientRect();if(!r0.width)return null;
+    const c=Math.floor((x-r0.left+GAP/2)/(cs+GAP)),r=Math.floor((y-r0.top+GAP/2)/(cs+GAP));return c>=0&&r>=0&&c<C&&r<R?{c,r}:null;}
+  function tapCell(c){if(finished||!c)return;tapT=performance.now();const o=occ();const pi=o[c.r*C+c.c];
     if(pi===-2){Snd.S.bad();toast('这是箱底的隔板，放不了东西');return;}
-    if(pi>=0){P[pi].at=null;sel=pi;Snd.S.pick();render();return;}
-    if(sel==null){toast('先在右边选一件家什');return;}
-    const p=P[sel];if(!fits(p,c.c,c.r,o)){Snd.S.bad();shake(box);return;}
-    place(sel,c.c,c.r);if(ri===0)toast(p.info);});
+    if(pi>=0){P[pi].at=null;sel=pi;hover=null;Snd.S.pick();render();return;}
+    if(sel==null||!P[sel]||P[sel].at){toast('先在托盘里选一件家什');return;}
+    const p=P[sel];if(!fits(p,c.c,c.r,o)){Snd.S.bad();shake(box);hover=c;renderBoard();api.after(450,()=>{if(hover===c){hover=null;renderBoard();}});return;}
+    place(sel,c.c,c.r);if(ri===0)toast(p.info);}
+  /* 拖放：按住托盘里的家什拖进箱子，松手就放下；只点一下 = 选中它，再点箱子里的格子 */
+  let drag=null,tapT=0;
+  const LIFT=e=>e.pointerType==='touch'?Math.round(cs*.55):0;   /* 手指会挡住，触屏上家什浮在指尖上方一点 */
+  function dragOff(){window.removeEventListener('pointermove',dMove);window.removeEventListener('pointerup',dUp);window.removeEventListener('pointercancel',dCancel);
+    if(drag&&drag.fl)drag.fl.remove();if(drag&&drag.btn)drag.btn.classList.remove('dragging');drag=null;}
+  function trayDown(e,pi,btn){if(finished||(e.button&&e.button>0)||!P[pi]||P[pi].at)return;dragOff();
+    drag={pi,btn,x0:e.clientX,y0:e.clientY,id:e.pointerId,on:false,fl:null};
+    window.addEventListener('pointermove',dMove,{passive:false});window.addEventListener('pointerup',dUp);window.addEventListener('pointercancel',dCancel);}
+  function pivotPx(p){const xs=p.cur.map(c=>c[0]),ys=p.cur.map(c=>c[1]),pv=p.cur[0];
+    return[(pv[0]-Math.min(...xs))*(cs+GAP)+cs/2,(pv[1]-Math.min(...ys))*(cs+GAP)+cs/2];}
+  function dMove(e){if(!drag||e.pointerId!==drag.id)return;if(api.over||finished){dragOff();return;}
+    if(!drag.on){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<8)return;drag.on=true;sel=drag.pi;markSel();Snd.S.pick();
+      const p=P[drag.pi];const fl=pkArt(p,p.rot,p.flip,cs+GAP,GAP);fl.classList.add('pk-drag');if(p.fixed)fl.classList.add('inky');document.body.append(fl);drag.fl=fl;drag.btn.classList.add('dragging');}
+    if(e.cancelable)e.preventDefault();
+    const p=P[drag.pi],[ox,oy]=pivotPx(p),lift=LIFT(e),fx=e.clientX,fy=e.clientY-lift;
+    drag.fl.style.left=(fx-ox)+'px';drag.fl.style.top=(fy-oy)+'px';
+    const c=cellAtPt(fx,fy);if((c&&(!hover||hover.c!==c.c||hover.r!==c.r))||(!c&&hover)){hover=c;renderBoard();}}
+  function dUp(e){if(!drag||e.pointerId!==drag.id)return;if(api.over||finished){dragOff();return;}const d=drag,pi=d.pi;
+    if(!d.on){dragOff();pickTray(pi);return;}
+    const c=cellAtPt(e.clientX,e.clientY-LIFT(e));dragOff();tapT=performance.now();
+    if(c&&fits(P[pi],c.c,c.r,occ())){sel=pi;const p=P[pi];place(pi,c.c,c.r);if(ri===0)toast(p.info);return;}
+    hover=null;if(c){Snd.S.bad();shake(box);}renderBoard();}
+  function dCancel(e){if(!drag||e.pointerId!==drag.id)return;dragOff();hover=null;renderBoard();}
+  api.on(window,'blur',()=>{if(drag){dragOff();hover=null;renderBoard();}});
+  box.addEventListener('pointermove',e=>{if(drag||e.pointerType==='touch')return;const c=cellAtPt(e.clientX,e.clientY);if(!c){if(hover){hover=null;renderBoard();}return;}if(!hover||hover.c!==c.c||hover.r!==c.r){hover=c;renderBoard();}});
+  box.addEventListener('pointerleave',e=>{if(drag||e.pointerType==='touch')return;hover=null;renderBoard();});
+  box.addEventListener('contextmenu',e=>{e.preventDefault();turn('r');});
+  let bDown=null;
+  box.addEventListener('pointerdown',e=>{if(e.button&&e.button>0)return;bDown={x:e.clientX,y:e.clientY,id:e.pointerId};});
+  box.addEventListener('pointerup',e=>{if(!bDown||bDown.id!==e.pointerId)return;const m=Math.hypot(e.clientX-bDown.x,e.clientY-bDown.y);bDown=null;if(m>14)return;tapCell(cellAtPt(e.clientX,e.clientY));});
+  box.addEventListener('pointercancel',()=>{bDown=null;});
+  /* 兜底：个别浏览器只给 click 不给 pointer 事件时也能玩（刚处理过的点按不会再算一次） */
+  box.addEventListener('click',e=>{if(performance.now()-tapT<600)return;tapCell(cellAtPt(e.clientX,e.clientY));});
+  api.onPause(()=>{if(drag){dragOff();hover=null;renderBoard();}});
+  api.after(10,()=>{});api.on(window,'pagehide',()=>dragOff());
   function place(pi,c,r){const p=P[pi];p.at={c,r};landed=pi;Snd.S.drop();
     const nx=P.findIndex(q=>!q.at);sel=nx<0?null:nx;hover=null;render();
     const el=layer.querySelector('.pk.landed')||layer.lastChild;if(el)api.after(120,()=>burstAt(el,['#f0c08a','#fff3d6','#c98a4b'],8));checkDone();}
@@ -6397,54 +6533,6 @@ async function fetchBoard(){if(SOCIAL_API){try{const rows=await socApi('/leaderb
 function copyText(t,input){const ok=()=>{Snd.S.coin();toast('好友码已复制，发给朋友吧');};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{if(input){input.select();toast('已选中，长按或 Ctrl+C 复制');}});
   else if(input){input.select();try{document.execCommand('copy');ok();}catch(e){toast('已选中，长按或 Ctrl+C 复制');}}}
-/* 好友面板：我的好友码 + 贴码加好友（也能贴挑战码直接对战）+ 排行榜 / 我的好友 */
-function openArenaSocial(){
-  let tab='friend';pushMe();
-  const myCodeI=h('input',{class:'prof-in soc-mycode',readonly:'',value:friendCode(),'aria-label':'我的好友码'});
-  myCodeI.addEventListener('focus',()=>myCodeI.select());
-  const paste=h('input',{class:'prof-in',placeholder:'贴上朋友的好友码或挑战码',maxlength:'80'});
-  const goCode=async()=>{const v=paste.value.trim();
-    const ch=readCode(v);if(ch){Snd.S.click();closeModal();arenaMatch({id:'duel',name:'好友挑战',kind:'race',K:10,opp:1,ghost:ch});return;}
-    let f=readFriendCode(v);
-    if(!f){Snd.S.bad();toast('这串码看着不对，再跟朋友核对一下');return;}
-    if(f.id===myPid()){Snd.S.bad();toast('这是你自己的好友码哦');return;}
-    if(f.short){try{const rows=await socApi('/players?ids='+f.id);if(!rows||!rows[0]){Snd.S.bad();toast('没找到这位学徒');return;}f={...rows[0]};}catch(e){Snd.S.bad();toast('服务器连不上，请让朋友发完整的好友码');return;}}
-    const isNew=upsertFriend({id:f.id,name:f.name,frame:f.frame,bestMs:f.bestMs,wins:f.wins});
-    Snd.S.good();toast(isNew?`已加「${f.name}」为好友，把你的好友码也发给对方吧`:`「${f.name}」的成绩更新了`);paste.value='';tab='friend';drawTabs();draw();};
-  paste.addEventListener('keydown',e=>{if(e.key==='Enter')goCode();});
-  const tabs=h('div',{class:'shop-tabs',role:'tablist','aria-label':'好友分类'});
-  const body=h('div',{class:'soc-body'});
-  const note=h('p',{class:'mdetail soc-note'});
-  const card=h('div',{class:'mcard panel shop-card soc-card'},
-    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'好友 · 排行榜')),
-    h('div',{class:'soc-code'},h('b',{},'我的好友码'),h('small',{},'发给朋友，对方贴到下面就能加你，不用登录任何账号。'),
-      h('div',{class:'ar-code-row'},myCodeI,h('button',{class:'btn sm',onclick:()=>copyText(myCodeI.value,myCodeI)},'复制'))),
-    h('div',{class:'soc-code'},h('b',{},'加好友 / 好友对战'),h('small',{},'好友码：加为好友；挑战码：拣同一组字，比谁更快。'),
-      h('div',{class:'ar-code-row'},paste,h('button',{class:'btn sm',onclick:goCode},'确定'))),
-    tabs,body,note,
-    h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭')));
-  function drawTabs(){tabs.innerHTML='';[['friend','我的好友'],['rank',SOCIAL_API&&socOnline!==false?'排行榜':'好友榜']].forEach(([id,label])=>{
-    tabs.append(h('button',{class:'shop-tab',role:'tab','aria-selected':String(id===tab),onclick:()=>{if(id!==tab){Snd.S.click();tab=id;drawTabs();draw();}}},label));});}
-  const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
-  const row=(f,o={})=>h('div',{class:'soc-row'+(f.me?' me':'')},
-    o.rank!=null?h('b',{class:'soc-rk'},String(o.rank)):null,seal(f),
-    h('span',{class:'soc-nm'},(f.name||'一位学徒')+(f.me?'（我）':'')),
-    h('b',{class:'soc-time'},f.bestMs>0?(f.bestMs/1000).toFixed(1)+' 秒':'还没比过'),...(o.extra||[]));
-  function setNote(){note.textContent=!SOCIAL_API?'成绩跟着好友码走：朋友跑出新成绩，再发一次好友码贴上就更新。':
-    socOnline===false?'服务器暂时连不上，先显示本机记下的好友成绩。':'已连上服务器，好友成绩实时同步。';}
-  async function draw(){body.innerHTML='';body.append(h('p',{class:'mdetail soc-loading'},'读取中…'));
-    if(tab==='rank'){const B=await fetchBoard();body.innerHTML='';drawTabs();
-      if(!B.rows.length){body.append(h('p',{class:'mdetail'},B.global?'还没人上榜。去「1v1 速拣赛」跑出一个时间，就是头一个上榜的人。':'你和好友都还没有 1v1 成绩。去「1v1 速拣赛」跑一把吧。'));}
-      else{const list=h('div',{class:'soc-list'});B.rows.forEach((r,i)=>list.append(row(r,{rank:i+1})));body.append(list);}}
-    else{await refreshFriends();body.innerHTML='';drawTabs();const L=friendList();
-      if(!L.length)body.append(h('p',{class:'mdetail'},'还没有好友。把上面的好友码发给朋友，再把朋友的好友码贴进来，就互相加上了。'));
-      else{const list=h('div',{class:'soc-list'});
-        L.forEach(f=>list.append(row(f,{extra:[
-          f.bestMs>3000?h('button',{class:'btn sm soc-rm',onclick:()=>{Snd.S.click();closeModal();arenaMatch({id:'duel',name:`挑战${f.name}`,kind:'race',K:10,opp:1,ghost:{seed:(Math.random()*1e6)|0,ms:f.bestMs,name:f.name}});}},'挑战'):null,
-          h('button',{class:'btn sm alt soc-rm',onclick:()=>{Snd.S.click();Store.d.friends=friendList().filter(x=>x.id!==f.id);Store.save();toast('已移除好友');draw();}},'移除')]})));
-        body.append(list);}}
-    setNote();}
-  modal(card);drawTabs();draw();}
 /* 一盘字：1 枚对的反字 + 常有 1 枚刻成正字的废字 + 最多 3 枚形近字，其余随手从诗里抓 */
 function arTray(c,n){const tiles=[{ch:c,ok:true}];
   if(!AR_SYM.has(c)&&Math.random()<.7)tiles.push({ch:c,flip:true});
@@ -6545,7 +6633,7 @@ function arenaMatch(M){
   const G=M.game||'pick',entryCost=arCost(M);
   if(entryCost){if((Store.d.coins||0)<entryCost){Snd.S.bad();toast(`金币不够，入场要 ${entryCost} 金币`);renderArena();return;}
     Store.d.coins-=entryCost;Store.save();coinHud();}
-  const seed=M.ghost?M.ghost.seed:(Math.random()*1e6)|0,R=mulberry(seed);
+  const seed=M.ghost?M.ghost.seed:M.live?M.live.seed:(Math.random()*1e6)|0,R=mulberry(seed);
   const order=AR_LINES.slice();for(let i=order.length-1;i>0;i--){const j=(R()*(i+1))|0;[order[i],order[j]]=[order[j],order[i]];}
   const seq=[...order.join('')],at=i=>seq[i%seq.length];
   const base=avgPick(),rnd2=mulberry(seed^0x5bd1),names=shuffle(AR_NAMES),opps=[];
@@ -6554,8 +6642,8 @@ function arenaMatch(M){
   for(let i=0;i<M.opp;i++){let spc=pace*(.9+rnd2()*.24);
     if(G==='rain')spc=1.3+rnd2()*.5;
     if(M.master)spc=G==='memory'?4.6:Math.max(1.05,base*.72);
-    const nm=M.ghost?M.ghost.name:M.master?'汪师傅':names[i];
-    opps.push({name:nm,spc,face:faces[i]||'r1',tag:M.ghost?'影子':M.master?'师傅':M.kind==='team'&&i===0?'队友':'陪练',team:M.kind==='team'?(i===0?'A':'B'):null,n:0,fin:0,
+    const nm=M.live?M.live.name:M.ghost?M.ghost.name:M.master?'汪师傅':names[i];
+    opps.push({name:nm,spc,face:faces[i]||'r1',tag:M.live?'好友':M.ghost?'影子':M.master?'师傅':M.kind==='team'&&i===0?'队友':'陪练',team:M.kind==='team'?(i===0?'A':'B'):null,n:0,fin:0,
       jitter:Array.from({length:240},()=>.7+rnd2()*.6)});}
   if(M.ghost)opps[0].spc=M.ghost.ms/1000/M.K;
   const goal=M.kind==='race'?M.K:G==='rain'?32:Math.max(12,Math.ceil(M.dur/pace*1.2));
@@ -6588,8 +6676,8 @@ function arenaMatch(M){
   /* 拿对：记分；计时赛够数了返回 true */
   function hit(n=1){const now=performance.now();STATE.times.push((now-STATE.t0)/1000);STATE.done+=n;STATE.combo++;STATE.best=Math.max(STATE.best,STATE.combo);
     if(STATE.combo>=3){combo.hidden=false;combo.textContent=`连对 ×${STATE.combo}`;if(!REDUCED)combo.animate([{scale:'1.45'},{scale:'1'}],{duration:220,easing:'ease-out'});}
-    Snd.S.pick();orderEvent('picked',n);setLane(me,STATE.done);
-    if(M.kind==='race'&&STATE.done>=M.K){STATE.tEnd=(now-STATE.t0)/1000;STATE.run=false;stage.classList.add('stall');return true;}
+    Snd.S.pick();orderEvent('picked',n);setLane(me,STATE.done);if(M.live)Net.send(M.live.fid,{t:'prog',n:STATE.done});
+    if(M.kind==='race'&&STATE.done>=M.K){STATE.tEnd=(now-STATE.t0)/1000;STATE.run=false;stage.classList.add('stall');if(M.live)Net.send(M.live.fid,{t:'fin',ms:Math.round(STATE.tEnd*1000)});return true;}
     return false;}
   /* 共用：字条、版框、飞字、印一行 */
   function mkBoard(){const slip=h('div',{class:'pk-slip',role:'img'}),stick=h('div',{class:'pk-stick','aria-label':'版框'}),board=h('div',{class:'pk-board'},slip,stick);
@@ -6683,26 +6771,34 @@ function arenaMatch(M){
     return{peek(on){deck.forEach(d=>d.el.classList.toggle('on',on));}};}
 
   const game=({pick:gPick,rain:gRain,order:gOrder,memory:gMemory}[G]||gPick)();
-  arStop=()=>{STATE.over=true;cancelAnimationFrame(raf);if(game.stop)game.stop();};
+  arStop=()=>{if(M.live){if(!STATE.over)Net.send(M.live.fid,{t:'quit'});Net.setLive(null);}STATE.over=true;cancelAnimationFrame(raf);if(game.stop)game.stop();};
+  if(M.live){const o=opps[0];Net.setLive({fid:M.live.fid,on:d=>{if(STATE.over)return;
+    if(d.t==='prog')o.netN=Math.max(o.netN||0,Math.min(M.K,+d.n||0));
+    else if(d.t==='fin'){o.finMs=+d.ms||0;o.netN=M.K;}
+    else if(d.t==='quit'){o.quit=true;toast(`「${o.name}」退出了对战，排完就算你赢`);}
+    else if(d.t==='lost'){toast('和对方的连接断开了');}}});}
 
   /* 陪练进度：第 k 个用时 spc×抖动 */
   function oppAt(o,t){let acc=0;for(let k=0;k<o.jitter.length;k++){const d=o.spc*o.jitter[k];if(acc+d>t)return k+(t-acc)/d;acc+=d;}return o.jitter.length;}
   function tick(){if(!alive())return;raf=requestAnimationFrame(tick);if(!STATE.run)return;
     const t=(performance.now()-STATE.t0)/1000;if(game.tick)game.tick(t);
-    opps.forEach(o=>{let v=M.ghost?t/o.spc:oppAt(o,t);if(M.kind==='race')v=Math.min(v,M.K);o.n=v;setLane(o.ui,v);
+    opps.forEach(o=>{let v=M.live?(o.netN||0):M.ghost?t/o.spc:oppAt(o,t);if(M.kind==='race')v=Math.min(v,M.K);o.n=v;setLane(o.ui,v);
       if(M.kind==='race'&&!o.fin&&v>=M.K){o.fin=t;Snd.S.bad();toast(G==='memory'?`${o.name}配完了！`:`${o.name}排完了！`);}});
     if(M.kind==='race'){clockN.textContent=t.toFixed(1);if(opps.every(o=>o.fin)&&t>opps[0].fin+.01){STATE.run=false;finish();}}
     else{const lf=M.dur-t;clockN.textContent=Math.max(0,Math.ceil(lf));clock.classList.toggle('hurry',lf<=10);
       if(lf<=10&&lf>0&&Math.ceil(lf)!==STATE.lastSec){STATE.lastSec=Math.ceil(lf);Snd.S.tock();}
       if(lf<=0){STATE.run=false;Snd.S.timeup();finish();}}}
 
-  function finish(){if(STATE.over||!wrap.isConnected)return;STATE.over=true;STATE.run=false;cancelAnimationFrame(raf);if(game.stop)game.stop();
+  function finish(){if(STATE.over||!wrap.isConnected)return;
+    /* 联机：自己先排完时，等一小会儿对方的成绩（网络有延迟），两边按同一组用时判输赢 */
+    if(M.live&&STATE.tEnd!=null&&opps[0].finMs==null&&!STATE.graced){STATE.graced=true;setTimeout(finish,1300);return;}
+    if(M.live)Net.setLive(null);STATE.over=true;STATE.run=false;cancelAnimationFrame(raf);if(game.stop)game.stop();
     const t=STATE.tEnd!=null?STATE.tEnd:(performance.now()-STATE.t0)/1000;if(M.kind==='race')clockN.textContent=t.toFixed(1);const A=pg().arena;A.played++;let win=false;
     const sp=STATE.times.map((x,i,arr)=>x-(i?arr[i-1]:0)),per=sp.length?sp.reduce((a,b)=>a+b,0)/sp.length:0;
     if(G==='pick'&&sp.length){A.pspeeds=[...(A.pspeeds||[]),...sp].slice(-30);if(sp.length>=5&&(!A.pbest||per<A.pbest))A.pbest=per;}
     /* 名次表：每人一行，头像 + 名字 + 进度条 + 成绩 */
     let rows=[];const unit=G==='memory'?'对':'字';
-    if(M.kind==='race'){const myT=STATE.done>=M.K?t:Infinity,o=opps[0],oT=M.ghost?M.ghost.ms/1000:(o.fin||Infinity);win=myT<oT;
+    if(M.kind==='race'){const myT=STATE.done>=M.K?t:Infinity,o=opps[0],oT=M.live?(o.finMs!=null?o.finMs/1000:Infinity):M.ghost?M.ghost.ms/1000:(o.fin||Infinity);win=myT<oT;
       rows=[{me:true,name:apName(),faces:[meFace()],p:STATE.done/M.K,v:isFinite(myT)?myT.toFixed(1)+' 秒':`${STATE.done}/${M.K}`,s:isFinite(myT)?myT:1e6-STATE.done},
         {name:o.name,faces:[arSprite(o.face)],p:Math.min(1,o.n/M.K),v:isFinite(oT)?oT.toFixed(1)+' 秒':`${Math.floor(o.n)}/${M.K}`,s:isFinite(oT)?oT:1e6-o.n}].sort((a,b)=>a.s-b.s);}
     else if(M.kind==='count'){rows=[{me:true,name:apName(),faces:[meFace()],n:STATE.done},...opps.map(o=>({name:o.name,faces:[arSprite(o.face)],n:Math.floor(o.n)}))].sort((a,b)=>b.n-a.n||(b.me?1:0)-(a.me?1:0));
@@ -6716,7 +6812,7 @@ function arenaMatch(M){
     orderEvent('arena');if(win)orderEvent('arenaWin');
     if(win){Snd.S.win();confetti(50);}else Snd.S.bad();
     reportArenaResult(M,win,G==='pick'&&M.kind==='race'&&STATE.tEnd!=null?Math.round(STATE.tEnd*1000):null);
-    const share=(G==='pick'&&M.kind==='race'&&STATE.tEnd!=null)?makeCode(seed,Math.round(STATE.tEnd*1000),apName()):null;
+    const share=(!M.live&&G==='pick'&&M.kind==='race'&&STATE.tEnd!=null)?makeCode(seed,Math.round(STATE.tEnd*1000),apName()):null;
     const board=h('div',{class:'arr-board'},...rows.map((r,i)=>h('div',{class:'arr-row'+(r.me?' me':'')+(i===0?' first':''),style:`--d:${i*90}ms`},
       h('span',{class:'arr-rk'},i===0?h('i',{'aria-hidden':'true',html:star(true)}):String(i+1)),
       h('span',{class:'arr-faces'},...r.faces.map(f=>h('i',{'aria-hidden':'true',html:f}))),
@@ -6739,7 +6835,7 @@ function arenaMatch(M){
       board,prize,
       h('p',{class:'arr-detail'},bits.join('　')),
       tip?h('p',{class:'arr-tip'},tip):null,shareBox,
-      h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();renderArena();}},'回擂台'),arStartBtn(M,'再来')));
+      h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();renderArena();}},'回擂台'),M.live?h('button',{class:'btn sm',onclick:()=>{Snd.S.click();closeModal();renderArena();inviteFriend({id:M.live.fid,name:M.live.name});}},'再邀一局'):arStartBtn(M,'再来')));
     modal(res);gainXp(RW.xp);
     if(!REDUCED)$$('.arr-row',res).forEach(r=>r.animate([{transform:'translateX(-18px)',opacity:0},{transform:'none',opacity:1}],{duration:320,delay:200+(parseInt(r.style.getPropertyValue('--d'))||0),easing:'cubic-bezier(.22,.9,.32,1)',fill:'backwards'}));
     if(RW.c)setTimeout(()=>arCoinRewardFx(RW.c),REDUCED?150:700);}
@@ -6757,24 +6853,229 @@ function arenaMatch(M){
     STATE.t0=performance.now();STATE.run=true;})();
   raf=requestAnimationFrame(tick);}
 
-/* 顶栏「邀请好友」：选一位游戏好友。有 1v1 成绩的直接对战 TA 的影子，没有成绩的复制邀请发给 TA */
-function openInvite(){const L=friendList(),M0=AR_MODES[0],cost=arCost(M0);
-  const list=h('div',{class:'soc-list inv-list'});
+/* ================= 联机：在线状态 · 学号加好友 · 好友实时对战 =================
+   用 PeerJS（WebRTC 点对点）直连好友，不需要自己的服务器、不需要登录。
+   每位玩家的联机身份 = 前缀 + 8 位学号。想换成自建 PeerServer，把 NET_CFG.server 填成 {host,port,path,secure}。 */
+const NET_CFG={prefix:'hzxz-v1-',server:null,
+  libs:['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js']};
+const Net=(()=>{
+  let peer=null,state='off',libP=null,loopT=0,retryT=0;
+  const conns=new Map(),seen=new Map(),pend=new Map(),cards=new Map(),subs=new Set();let live=null;
+  const pidOf=id=>NET_CFG.prefix+id,idOf=p=>{p=String(p||'');return p.startsWith(NET_CFG.prefix)?p.slice(NET_CFG.prefix.length):null;};
+  const emit=()=>subs.forEach(f=>{try{f();}catch(e){}});
+  function loadLib(){if(window.Peer)return Promise.resolve(true);if(libP)return libP;
+    libP=(async()=>{for(const u of NET_CFG.libs){const ok=await new Promise(res=>{const s=document.createElement('script');s.src=u;s.async=true;
+        const t=setTimeout(()=>{s.remove();res(false);},9000);s.onload=()=>{clearTimeout(t);res(!!window.Peer);};s.onerror=()=>{clearTimeout(t);s.remove();res(false);};document.head.append(s);});
+      if(ok)return true;}libP=null;return false;})();return libP;}
+  function schedule(ms){clearTimeout(retryT);retryT=setTimeout(start,ms);}
+  function kill(){try{if(peer)peer.destroy();}catch(e){}peer=null;conns.clear();}
+  async function start(){if(peer||state==='loading')return;state='loading';emit();
+    const ok=await loadLib();if(!ok){state='error';emit();schedule(30000);return;}
+    try{peer=new Peer(pidOf(myPid()),Object.assign({debug:0},NET_CFG.server||{}));}catch(e){peer=null;state='error';emit();schedule(30000);return;}
+    const me=peer;
+    me.on('open',()=>{if(peer!==me)return;state='online';emit();tick();});
+    me.on('connection',c=>wire(c));
+    me.on('disconnected',()=>{if(peer!==me)return;state='error';emit();setTimeout(()=>{try{if(peer===me&&!me.destroyed)me.reconnect();}catch(e){}},2500);});
+    me.on('error',err=>{const t=err&&err.type;
+      if(t==='peer-unavailable'){const m=String(err.message||'').match(/hzxz-v1-([0-9a-z]{8})/);if(m)fail(m[1]);return;}
+      if(peer!==me)return;
+      if(t==='unavailable-id'){state='dup';emit();kill();schedule(20000);return;}
+      if(['network','server-error','socket-error','socket-closed','browser-incompatible','webrtc'].includes(t)){state='error';emit();kill();schedule(20000);}});
+    if(!loopT)loopT=setInterval(()=>{if(!document.hidden)tick();},15000);}
+  function bestConn(fid){const c=conns.get(fid);if(c&&c.open)return c;
+    const all=peer&&peer.connections?peer.connections[pidOf(fid)]:null;const o=all&&all.find(x=>x.open);if(o){conns.set(fid,o);return o;}return null;}
+  function wire(c){const fid=idOf(c.peer);if(!fid||fid===myPid()){try{c.close();}catch(e){}return;}
+    c.on('open',()=>{conns.set(fid,c);seen.set(fid,Date.now());const p=pend.get(fid);if(p){clearTimeout(p.tm);pend.delete(fid);p.res(c);}
+      try{c.send({t:'hi',card:myCard()});}catch(e){}emit();});
+    c.on('data',d=>{seen.set(fid,Date.now());if(!d||typeof d!=='object')return;handle(fid,d);});
+    c.on('close',()=>{if(conns.get(fid)===c){conns.delete(fid);if(!bestConn(fid)){emit();if(live&&live.fid===fid&&live.on)live.on({t:'lost'});}}});
+    c.on('error',()=>{});}
+  function fail(fid){const p=pend.get(fid);if(p){clearTimeout(p.tm);pend.delete(fid);p.res(null);}emit();}
+  function connect(fid,ms=9000){const c=bestConn(fid);if(c)return Promise.resolve(c);if(!peer||state!=='online')return Promise.resolve(null);
+    if(pend.has(fid))return pend.get(fid).p;let res;const p=new Promise(r=>res=r);
+    let cc=null;try{cc=peer.connect(pidOf(fid),{reliable:true});wire(cc);}catch(e){return Promise.resolve(null);}
+    const tm=setTimeout(()=>{pend.delete(fid);try{if(cc&&!cc.open)cc.close();}catch(e){}res(null);emit();},ms);pend.set(fid,{p,res,tm});emit();return p;}
+  function isOn(fid){const c=bestConn(fid);return !!(c&&Date.now()-(seen.get(fid)||0)<50000);}
+  function send(fid,o){const c=bestConn(fid);if(!c)return false;try{c.send(o);return true;}catch(e){return false;}}
+  function tick(){if(!peer){if(state!=='loading')start();return;}if(state!=='online')return;
+    for(const fid of conns.keys())send(fid,{t:'ping'});
+    friendList().forEach(f=>{if(!isOn(f.id)&&!pend.has(f.id))connect(f.id);});
+    freqOut().forEach(r=>{if(isOn(r.id))send(r.id,{t:'freq',card:myCard()});else if(!pend.has(r.id))connect(r.id).then(c=>{if(c)send(r.id,{t:'freq',card:myCard()});});});
+    emit();}
+  function handle(fid,d){
+    if(d.card&&typeof d.card==='object')cards.set(fid,{id:fid,name:String(d.card.name||'学徒').slice(0,8),frame:d.card.frame||'wood',bestMs:+d.card.bestMs||0,wins:+d.card.wins||0});
+    const card=cards.get(fid)||{id:fid,name:'学徒'};
+    switch(d.t){
+      case 'ping':send(fid,{t:'pong'});break;
+      case 'hi':if(friendList().some(f=>f.id===fid))upsertFriend(card);
+        if(freqOut().some(r=>r.id===fid))send(fid,{t:'freq',card:myCard()});emit();break;
+      case 'freq':if(friendList().some(f=>f.id===fid)){send(fid,{t:'facc',card:myCard()});break;}NetUI.friendReq(card);break;
+      case 'facc':upsertFriend(card);setFreqOut(freqOut().filter(r=>r.id!==fid));Snd.S.good();toast(`「${card.name}」同意了你的好友申请`);emit();break;
+      case 'fdec':setFreqOut(freqOut().filter(r=>r.id!==fid));toast(`「${card.name}」婉拒了好友申请`);emit();break;
+      case 'here':NetUI.here(card);break;
+      case 'inv':NetUI.invited(fid,card,d);break;
+      default:if(live&&live.fid===fid&&live.on)live.on(d);else NetUI.msg(fid,card,d);}}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(peer&&peer.disconnected&&!peer.destroyed){try{peer.reconnect();}catch(e){}}tick();}});
+  window.addEventListener('online',()=>{if(!peer)start();});
+  return{start,connect,send,isOn,tick,state:()=>state,sub:f=>{subs.add(f);return()=>subs.delete(f);},card:id=>cards.get(id),
+    pending:id=>pend.has(id),setLive:o=>{live=o;},getLive:()=>live,emit};
+})();
+const freqOut=()=>(Store.d.freqOut=Array.isArray(Store.d.freqOut)?Store.d.freqOut:[]);
+const setFreqOut=L=>{Store.d.freqOut=L;Store.save();};
+const freqIn=()=>(Store.d.freqIn=Array.isArray(Store.d.freqIn)?Store.d.freqIn:[]);
+const setFreqIn=L=>{Store.d.freqIn=L;Store.save();netBadge();};
+const NET_TXT={off:'未联机',loading:'正在连接联机服务…',online:'已联机',error:'联机服务暂时连不上，稍后自动重试',dup:'你在另一个窗口也开着游戏，这里先不联机'};
+function netBadge(){const n=freqIn().length;['#map-friend','#ar-friend'].forEach(s=>{const b=$(s);if(!b)return;let i=b.querySelector('.net-badge');
+  if(!n){if(i)i.remove();return;}if(!i){i=h('i',{class:'net-badge'});b.style.position='relative';b.append(i);}i.textContent=String(n);});}
+/* 顶部小卡片：好友申请、对战邀请、等待对方……不挡游戏，点按钮处理 */
+function netPop(o){let box=$('#net-pop');if(!box){box=h('div',{id:'net-pop','aria-live':'polite'});document.body.append(box);}
+  const bar=o.timeout?h('i'):null;let done=false,tm=0;
+  const close=()=>{if(done)return;done=true;clearTimeout(tm);card.remove();};
+  const card=h('div',{class:'np-card',role:'alertdialog'},h('b',{},o.title),h('div',{},o.text),bar?h('div',{class:'np-bar'},bar):null,
+    h('div',{class:'np-row'},...(o.btns||[]).map(([lab,fn,alt])=>h('button',{class:'btn sm'+(alt?' alt':''),onclick:()=>{Snd.S.click();close();fn&&fn();}},lab))));
+  box.append(card);
+  if(o.timeout){tm=setTimeout(()=>{if(!done){close();o.onTimeout&&o.onTimeout();}},o.timeout);
+    if(bar&&bar.animate)bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:o.timeout,easing:'linear',fill:'forwards'});}
+  Snd.S.chime&&Snd.S.chime();return{close,get done(){return done;}};}
+const NetUI={
+  friendReq(card){const L=freqIn().filter(r=>r.id!==card.id);L.push({id:card.id,name:card.name,frame:card.frame,at:Date.now()});setFreqIn(L);Net.emit();
+    netPop({title:'好友申请',text:`「${card.name}」（学号 ${card.id}）想加你为好友`,btns:[['拒绝',()=>friendAnswer(card.id,false),true],['同意',()=>friendAnswer(card.id,true)]]});},
+  here(card){const fr=friendList().some(f=>f.id===card.id);
+    netPop({title:'好友上线啦',text:`「${card.name}」点开你的链接上线了`,timeout:30000,btns:fr?[['稍后',null,true],['邀请对战',()=>inviteFriend(card)]]:[['稍后',null,true],['加为好友',()=>sendFriendReq(card.id)]]});},
+  invited(fid,card,d){if(Net.getLive()||NetUI.inv){Net.send(fid,{t:'inv-no',iid:d.iid,why:'busy'});return;}
+    const cost=+d.cost||0;
+    const pop=netPop({title:'对战邀请',text:`「${card.name}」邀请你来一局 1v1 速拣赛${cost?`（入场 ${cost} 金币）`:''}`,timeout:30000,
+      onTimeout:()=>{NetUI.inv=null;Net.send(fid,{t:'inv-no',iid:d.iid,why:'timeout'});},
+      btns:[['拒绝',()=>{NetUI.inv=null;Net.send(fid,{t:'inv-no',iid:d.iid,why:'no'});},true],
+        ['接受',()=>{if((Store.d.coins||0)<cost){NetUI.inv=null;Snd.S.bad();toast(`金币不够，入场要 ${cost} 金币`);Net.send(fid,{t:'inv-no',iid:d.iid,why:'coins'});return;}
+          if(!Net.send(fid,{t:'inv-ok',iid:d.iid})){NetUI.inv=null;toast('和对方的连接断开了');return;}
+          NetUI.inv={fid,iid:d.iid,card,role:'guest',tm:setTimeout(()=>{if(NetUI.inv&&NetUI.inv.iid===d.iid){NetUI.inv=null;toast('对方没有开局，邀请作废了');}},10000)};}]]});
+    NetUI.inv={fid,iid:d.iid,card,role:'ask',pop};},
+  msg(fid,card,d){const I=NetUI.inv;
+    if(d.t==='inv-x'&&I&&I.iid===d.iid){if(I.pop)I.pop.close();clearTimeout(I.tm);NetUI.inv=null;toast(`「${card.name}」取消了邀请`);return;}
+    if(d.t==='inv-ok'&&I&&I.role==='host'&&I.iid===d.iid){if(I.pop)I.pop.close();clearTimeout(I.tm);NetUI.inv=null;
+      Net.send(fid,{t:'go',iid:d.iid,seed:I.seed});enterLiveMatch(fid,I.card.name||card.name,I.seed);return;}
+    if(d.t==='inv-no'&&I&&I.role==='host'&&I.iid===d.iid){if(I.pop)I.pop.close();clearTimeout(I.tm);NetUI.inv=null;Snd.S.bad();
+      toast({busy:`「${card.name}」正在忙，等会儿再邀请吧`,coins:`「${card.name}」金币不够入场`,timeout:`「${card.name}」没有回应`}[d.why]||`「${card.name}」婉拒了邀请`);return;}
+    if(d.t==='go'&&I&&I.role==='guest'&&I.iid===d.iid){clearTimeout(I.tm);NetUI.inv=null;enterLiveMatch(fid,card.name,+d.seed||1);return;}},
+  inv:null};
+function friendAnswer(id,yes){const r=freqIn().find(x=>x.id===id);setFreqIn(freqIn().filter(x=>x.id!==id));
+  const card=Net.card(id)||r||{id,name:'学徒'};
+  if(yes){upsertFriend({id,name:card.name,frame:card.frame,bestMs:card.bestMs||0,wins:card.wins||0});Snd.S.good();toast(`已和「${card.name}」成为好友`);}
+  Net.connect(id).then(c=>{if(c)Net.send(id,{t:yes?'facc':'fdec',card:myCard()});});Net.emit();}
+async function sendFriendReq(id){id=String(id||'').trim().toLowerCase();
+  if(!/^[0-9a-z]{8}$/.test(id)){Snd.S.bad();toast('学号是 8 位字母和数字');return false;}
+  if(id===myPid()){Snd.S.bad();toast('这是你自己的学号哦');return false;}
+  if(friendList().some(f=>f.id===id)){toast('你们已经是好友了');return false;}
+  if(!freqOut().some(r=>r.id===id))setFreqOut([...freqOut(),{id,at:Date.now()}]);
+  const c=await Net.connect(id);
+  if(c){Net.send(id,{t:'freq',card:myCard()});Snd.S.good();toast('好友申请已发出，等对方同意');}
+  else toast(Net.state()==='online'?'对方现在不在线：申请先存着，TA 一上线就自动送到':'联机服务还没连上：申请先存着，连上后自动发送');
+  Net.emit();return true;}
+async function inviteFriend(f){const M0=AR_MODES[0],cost=arCost(M0);
+  if(NetUI.inv||Net.getLive()){toast('上一个邀请还没结束');return;}
+  if((Store.d.coins||0)<cost){Snd.S.bad();toast(`金币不够，入场要 ${cost} 金币`);return;}
+  if(!Net.isOn(f.id)){const c=await Net.connect(f.id,6000);if(!c){Snd.S.bad();toast(`「${f.name}」不在线，先喊 TA 上线吧`);Net.emit();return;}}
+  const iid=Math.random().toString(36).slice(2,9),seed=(Math.random()*1e6)|0;
+  if(!Net.send(f.id,{t:'inv',iid,seed,mode:'duel',cost,card:myCard()})){toast('发送失败，稍后再试');return;}
+  const pop=netPop({title:'等待对方接受',text:`已向「${f.name}」发出 1v1 速拣赛邀请…`,timeout:32000,
+    onTimeout:()=>{if(NetUI.inv&&NetUI.inv.iid===iid){NetUI.inv=null;toast(`「${f.name}」没有回应`);}},
+    btns:[['取消邀请',()=>{NetUI.inv=null;Net.send(f.id,{t:'inv-x',iid});},true]]});
+  NetUI.inv={fid:f.id,iid,seed,card:f,role:'host',pop};}
+function callOnline(f){const link=location.href.split('#')[0]+'#hz-call-'+myPid();
+  const msg=`「${apName()}」喊你上线一起玩《活字活现》拣字擂台！点开链接：${link}`;
+  if(navigator.share){navigator.share({title:'活字活现',text:msg}).catch(()=>{});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(()=>toast(`上线链接已复制，发给「${f?f.name:'好友'}」吧`),()=>toast('复制没成功'));
+  else toast('复制没成功，请手动把游戏链接发给好友');}
+async function enterLiveMatch(fid,name,seed){if(typeof active!=='undefined'&&active)cleanupActive();closeModal();
+  if(!$('#scr-arena').classList.contains('on')){arenaFrom=$('#scr-map').classList.contains('on')?'map':'title';for(let i=0;i<40&&going;i++)await sleep(50);await go('arena','tiles');}
+  arenaMatch({id:'duel',name:`和${name}联机对战`,kind:'race',game:'pick',K:10,opp:1,live:{fid,name,seed}});}
+/* 状态点：绿 = 在线，黄 = 正在找，灰 = 离线 */
+const netDot=id=>h('i',{class:'net-dot'+(Net.isOn(id)?' on':Net.pending(id)?' wait':''),'aria-hidden':'true'});
+const netStTxt=id=>Net.isOn(id)?'在线':Net.pending(id)?'查找中…':Net.state()==='online'?'离线':'—';
+/* 自己点开“喊上线”的链接：连上喊我的人，告诉 TA 我来了 */
+(()=>{const m=location.hash.match(/^#hz-call-([0-9a-z]{8})$/);if(!m)return;const caller=m[1];
+  try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){}
+  if(caller===myPid())return;const un=Net.sub(()=>{if(Net.state()!=='online')return;un();Net.connect(caller).then(c=>{if(c)Net.send(caller,{t:'here',card:myCard()});});});})();
+setTimeout(()=>{Net.start();netBadge();},1200);
+
+/* 好友面板：我的学号 + 搜学号加好友 + 好友申请 + 好友列表（在线状态）/ 好友榜 */
+function openArenaSocial(){
+  let tab='friend',found=null;pushMe();Net.tick();
+  const st=h('small',{class:'soc-st'});
+  const meBox=h('div',{class:'soc-code'},h('b',{},'我的学号'),
+    h('div',{class:'net-me'},h('span',{class:'pid'},myPid()),h('button',{class:'btn sm',onclick:()=>{const t=myPid();
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('学号已复制，发给朋友吧'),()=>toast('学号：'+t));else toast('学号：'+t);}},'复制'),st),
+    h('small',{},'朋友在下面输入你的学号就能找到你，你同意后才会成为好友。'));
+  const q=h('input',{class:'prof-in',placeholder:'输入对方的 8 位学号',maxlength:'8',autocapitalize:'off',autocomplete:'off',spellcheck:'false'});
+  const res=h('div',{class:'soc-list'});
+  const search=async()=>{const id=q.value.trim().toLowerCase();
+    if(!/^[0-9a-z]{8}$/.test(id)){Snd.S.bad();toast('学号是 8 位字母和数字');return;}
+    if(id===myPid()){Snd.S.bad();toast('这是你自己的学号哦');return;}
+    Snd.S.click();found={id,loading:true};draw();const c=await Net.connect(id,8000);found={id,on:!!c};draw();};
+  q.addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+  const searchBox=h('div',{class:'soc-code'},h('b',{},'搜学号加好友'),h('div',{class:'soc-search'},q,h('button',{class:'btn sm',onclick:search},'搜索')),res);
+  const reqBox=h('div',{class:'soc-code'});
+  /* 旧的好友码 / 挑战码，没网时还能用 */
+  const paste=h('input',{class:'prof-in',placeholder:'贴上好友码或挑战码',maxlength:'80'});
+  const goCode=()=>{const v=paste.value.trim();const ch=readCode(v);if(ch){Snd.S.click();closeModal();arenaMatch({id:'duel',name:'好友挑战',kind:'race',K:10,opp:1,ghost:ch});return;}
+    const f=readFriendCode(v);if(!f||f.short){Snd.S.bad();toast('这串码看着不对，再跟朋友核对一下');return;}
+    if(f.id===myPid()){Snd.S.bad();toast('这是你自己的好友码哦');return;}
+    sendFriendReq(f.id);paste.value='';};
+  const more=h('details',{class:'soc-code'},h('summary',{},'其他方式：好友码 / 挑战码'),
+    h('div',{class:'ar-code-row'},h('input',{class:'prof-in soc-mycode',readonly:'',value:friendCode(),onfocus:e=>e.target.select()}),h('button',{class:'btn sm',onclick:e=>copyText(friendCode(),e.currentTarget.previousSibling)},'复制')),
+    h('div',{class:'ar-code-row'},paste,h('button',{class:'btn sm',onclick:goCode},'确定')));
+  const tabs=h('div',{class:'shop-tabs',role:'tablist'}),body=h('div',{class:'soc-body'});
+  const card=h('div',{class:'mcard panel shop-card soc-card'},
+    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'好友')),
+    meBox,searchBox,reqBox,tabs,body,more,
+    h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭')));
   const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
-  L.forEach(f=>{const can=f.bestMs>3000;
-    list.append(h('div',{class:'soc-row'},seal(f),h('span',{class:'soc-nm'},f.name||'一位学徒'),
-      h('b',{class:'soc-time'},can?(f.bestMs/1000).toFixed(1)+' 秒':'还没比过'),
-      h('button',{class:'btn sm soc-rm',onclick:()=>{Snd.S.click();
-        if(can){closeModal();arenaMatch({id:'duel',name:`和${f.name}比拼`,kind:'race',K:10,opp:1,ghost:{seed:(Math.random()*1e6)|0,ms:f.bestMs,name:f.name}});return;}
-        const msg=`来《活字活现》拣字擂台和我比一把！我的好友码：${friendCode()}`;
-        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(()=>toast(`邀请已复制，发给「${f.name}」吧`),()=>toast('复制没成功，去地图「好友」里复制好友码'));
-        else toast('去地图「好友」里复制好友码发给 TA');}},'邀请')));});
-  modal(h('div',{class:'mcard panel shop-card soc-card inv-card'},
-    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'邀请好友')),
-    L.length?list:h('p',{class:'mdetail inv-empty'},'还没有游戏好友。回地图左下角「好友」里加一位吧。'),
-    L.length?h('p',{class:'mdetail soc-note'},`对战 1v1 速拣赛，入场 ${cost} 金币`):null,
+  function drawTabs(){tabs.innerHTML='';[['friend','我的好友'],['rank','好友榜']].forEach(([id,label])=>
+    tabs.append(h('button',{class:'shop-tab',role:'tab','aria-selected':String(id===tab),onclick:()=>{if(id!==tab){Snd.S.click();tab=id;draw();}}},label)));}
+  function draw(){if(!card.isConnected&&card.parentNode)return;
+    st.textContent=NET_TXT[Net.state()]||'';st.classList.toggle('on',Net.state()==='online');
+    res.innerHTML='';if(found){const f=Net.card(found.id)||{id:found.id,name:'学号 '+found.id};const fr=friendList().some(x=>x.id===found.id),sent=freqOut().some(x=>x.id===found.id);
+      res.append(h('div',{class:'soc-row'},netDot(found.id),seal(f),h('span',{class:'soc-nm'},f.name),
+        h('small',{class:'soc-st'+(found.on?' on':'')},found.loading?'查找中…':found.on?'在线':'不在线'),
+        found.loading?null:fr?h('small',{class:'soc-st'},'已是好友'):h('button',{class:'btn sm soc-rm',onclick:async()=>{await sendFriendReq(found.id);draw();}},sent?'再发一次':found.on?'申请加好友':'仍然申请')));}
+    const In=freqIn(),Out=freqOut();reqBox.hidden=!In.length&&!Out.length;reqBox.innerHTML='';
+    if(!reqBox.hidden){reqBox.append(h('b',{},'好友申请'));const l=h('div',{class:'soc-list'});
+      In.forEach(r=>l.append(h('div',{class:'soc-row'},netDot(r.id),seal(r),h('span',{class:'soc-nm'},r.name||'学徒',h('em',{class:'soc-id'},r.id)),
+        h('button',{class:'btn sm alt soc-rm',onclick:()=>{friendAnswer(r.id,false);draw();}},'拒绝'),h('button',{class:'btn sm soc-rm',onclick:()=>{friendAnswer(r.id,true);draw();}},'同意'))));
+      Out.forEach(r=>{const c=Net.card(r.id)||{name:'学号 '+r.id};l.append(h('div',{class:'soc-row'},netDot(r.id),seal(c),h('span',{class:'soc-nm'},c.name),
+        h('small',{class:'soc-st'},'等对方同意'),h('button',{class:'btn sm alt soc-rm',onclick:()=>{setFreqOut(freqOut().filter(x=>x.id!==r.id));draw();}},'撤回')));});
+      reqBox.append(l);}
+    drawTabs();body.innerHTML='';
+    if(tab==='rank'){const rows=[{...myCard(),me:true},...friendList()].filter(r=>r.bestMs>0).sort((a,b)=>a.bestMs-b.bestMs);
+      if(!rows.length)body.append(h('p',{class:'mdetail'},'你和好友都还没有 1v1 成绩。去「1v1 速拣赛」跑一把吧。'));
+      else{const l=h('div',{class:'soc-list'});rows.forEach((r,i)=>l.append(h('div',{class:'soc-row'+(r.me?' me':'')},h('b',{class:'soc-rk'},String(i+1)),seal(r),
+        h('span',{class:'soc-nm'},(r.name||'学徒')+(r.me?'（我）':'')),h('b',{class:'soc-time'},(r.bestMs/1000).toFixed(1)+' 秒'))));body.append(l);}return;}
+    const L=friendList().slice().sort((a,b)=>(Net.isOn(b.id)?1:0)-(Net.isOn(a.id)?1:0));
+    if(!L.length){body.append(h('p',{class:'mdetail'},'还没有好友。把你的学号发给朋友，或者在上面搜朋友的学号。'));return;}
+    const l=h('div',{class:'soc-list'});
+    L.forEach(f=>{const on=Net.isOn(f.id);l.append(h('div',{class:'soc-row'},netDot(f.id),seal(f),h('span',{class:'soc-nm'},f.name||'学徒'),
+      h('small',{class:'soc-st'+(on?' on':'')},netStTxt(f.id)),
+      on?h('button',{class:'btn sm soc-rm',onclick:()=>{closeModal();inviteFriend(f);}},'对战'):h('button',{class:'btn sm alt soc-rm',onclick:()=>callOnline(f)},'喊上线'),
+      h('button',{class:'btn sm alt soc-rm',onclick:()=>{Snd.S.click();Store.d.friends=friendList().filter(x=>x.id!==f.id);Store.save();toast('已移除好友');draw();}},'移除')));});
+    body.append(l);}
+  modal(card);draw();const un=Net.sub(()=>{if(!card.isConnected){un();return;}draw();});}
+/* 擂台顶栏「邀请」：在线的好友直接发联机邀请，对方弹窗接受后同时开局；离线的发链接喊 TA 上线 */
+function openInvite(){const cost=arCost(AR_MODES[0]);Net.tick();
+  const list=h('div',{class:'soc-list inv-list'}),st=h('p',{class:'mdetail soc-note'});
+  const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
+  const card=h('div',{class:'mcard panel shop-card soc-card inv-card'},
+    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'邀请好友')),list,st,
     h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭'),
-      L.length?null:h('button',{class:'btn sm',onclick:()=>{Snd.S.click();openArenaSocial();}},'加好友'))));}
+      h('button',{class:'btn sm',onclick:()=>{Snd.S.click();openArenaSocial();}},'加好友')));
+  function draw(){list.innerHTML='';const L=friendList().slice().sort((a,b)=>(Net.isOn(b.id)?1:0)-(Net.isOn(a.id)?1:0));
+    if(!L.length)list.append(h('p',{class:'mdetail inv-empty'},'还没有游戏好友。点「加好友」，输入朋友的学号。'));
+    L.forEach(f=>{const on=Net.isOn(f.id);list.append(h('div',{class:'soc-row'},netDot(f.id),seal(f),h('span',{class:'soc-nm'},f.name||'一位学徒'),
+      h('small',{class:'soc-st'+(on?' on':'')},netStTxt(f.id)),
+      on?h('button',{class:'btn sm soc-rm',onclick:()=>{closeModal();inviteFriend(f);}},'邀请')
+        :h('button',{class:'btn sm alt soc-rm',onclick:()=>callOnline(f)},'喊上线')));});
+    st.textContent=Net.state()==='online'?`在线的好友可以直接联机 1v1 速拣赛（入场 ${cost} 金币）；离线的点「喊上线」把链接发给 TA。`:NET_TXT[Net.state()];}
+  modal(card);draw();const un=Net.sub(()=>{if(!card.isConnected){un();return;}draw();});}
 (()=>{const bar=$('#scr-arena .hud-res');if(!bar||$('#ar-friend'))return;
   const b=h('button',{class:'ico-btn',id:'ar-friend','aria-label':'邀请好友',title:'邀请游戏好友'},h('span',{class:'ico',html:cardIcon('invite')}),h('span',{class:'ico-lbl'},'邀请'));
   b.onclick=()=>{Snd.S.click();openInvite();};bar.insertBefore(b,$('#ar-help'));})();
@@ -6782,7 +7083,7 @@ function openInvite(){const L=friendList(),M0=AR_MODES[0],cost=arCost(M0);
 /* ---------- 关卡教程：每关最多三句短话 ---------- */
 LV[1].steps=['点木板，放下 2×2 字坯','避开木结和虫眼','铺满三块好木料'];
 LV[2].steps=['选印出来正好是它的字模','字模上是反字，印到纸上才正','当心倒字和形近字'];
-LV[3].steps=['选一件家什，点格子放进箱子','R 旋转，F 翻转','把 5×4 的箱子塞满'];
+LV[3].steps=['把家什拖进箱子，或先点它再点格子','R 旋转，F 翻转','把 5×4 的箱子塞满'];
 if(LV[4])LV[4].steps=['点字样，贴到木坯上','刻刀沿墨字边刻，铲刀铲空白','上墨试印，刻完三个字'];
 LV[5].steps=['照原稿顺序拣字，红框是下一个','转轮没有标签，转到取字口再拣','字冒头就敲平，最后试印'];
 LV[6].steps=['方块落在哪列，就按哪列的键','落进发光框时按下','按得越准，印得越清楚'];
