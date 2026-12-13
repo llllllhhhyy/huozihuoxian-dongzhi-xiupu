@@ -2596,6 +2596,17 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
   .shop-card:not(.soc-card) .shop-tab small{margin:0;font-size:10px!important}
 }
 
+/* v12：造型屋 / 百宝铺的分类按键按可用宽度均分，6 个都完整显示，不再藏到右边被裁掉 */
+.shop-card:not(.soc-card) .shop-tabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible;container-type:inline-size}
+.shop-card:not(.soc-card) .shop-tab{min-width:0;padding:5px 4px!important;gap:3px!important;font-size:15px!important}
+.shop-card:not(.soc-card) .shop-tab small{margin-left:0;font-size:11px!important}
+@container (max-width:680px){
+  .shop-card:not(.soc-card) .shop-tab{flex-direction:column!important;gap:1px!important;padding:4px 2px 3px!important;font-size:13px!important}
+  .shop-card:not(.soc-card) .shop-tab .tab-ic{width:18px;height:18px}
+  .shop-card:not(.soc-card) .shop-tab small{font-size:10px!important}
+}
+@container (max-width:330px){.shop-card:not(.soc-card) .shop-tab small{display:none!important}}
+
 /* 百宝铺：试衣镜下没有试穿时不放说明；道具卡不显示张数 */
 .ward-bar[hidden]{display:none!important}
 .tool-have{display:none!important}
@@ -2630,6 +2641,21 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
 
 /* 宗谱成了：面板只留标题和三个入口 */
 #fin-end .fe-txt{flex:0 1 auto}
+
+/* v11：今日任务标题图标+文字整体居中 */
+.order-card .od-head{display:flex!important;justify-content:center;align-items:center;gap:10px}
+.order-card .od-head-sp{display:none!important}
+/* v11：写样题目里的米字格，字正好落在格子正中 */
+.paper-char{line-height:1;letter-spacing:0;text-indent:0;padding:0;text-align:center}
+.paper-char:not(.wide){display:flex;align-items:center;justify-content:center}
+/* v11：手机端百宝铺的试衣镜和造型屋一样，整幅居中放在上面（电脑端不变） */
+@media (max-width:719px){
+  .shop-dress .ward-left{flex-direction:column;align-items:stretch}
+  .shop-dress .ward-stage{flex:none;width:100%;height:210px}
+  .shop-dress .ward-stage:not(.fr-stage) .kid{--kh:160px}
+  .shop-dress .ward-bar{flex:none;width:100%}
+}
+@media (max-width:719px) and (max-height:620px){.shop-dress .ward-stage{height:170px}.shop-dress .ward-stage:not(.fr-stage) .kid{--kh:128px}}
 </style>
 </head>
 <body class="pre">
@@ -2887,15 +2913,15 @@ const Snd=(()=>{
     w:(t,d)=>tone(780,t,.05,{type:'sine',vol:.3,slide:.72,release:.06,dest:d}),
     b:(t,d)=>tone(1450,t,.03,{type:'sine',vol:.24,slide:.9,release:.05,dest:d})
   };
-  const CH={C:['C','E','G'],Am:['A','C','E'],F:['F','A','C'],G:['G','B','D']};
+  const CH={C:['C','E','G'],Am:['A','C','E'],F:['F','A','C'],G:['G','B','D'],Dm:['D','F','A'],Em:['E','G','B']};
   const SONGS={
-    /* 开场“轻触开始”那一屏的等待曲：慢一点、轻一点，和开场曲同一个调 */
-    gate:{bpm:100,gain:.8,chords:['C','Am','F','G','C','Am','F','G'],
-      lead:'E5 - G5 - A5 - G5 E5 | D5 - - - C5 - D5 - | E5 - G5 - C6 - A5 G5 | A5 - - - G5 - - - | E5 - G5 - A5 - C6 A5 | G5 - E5 - D5 - E5 G5 | A5 G5 E5 D5 C5 - D5 - | C5 - - - - - - -',
-      drums:'k - h - s - h -|k - h - s h h -'},
-    main:{bpm:132,chords:['C','Am','F','G','F','C','G','C'],
-      lead:'C5 D5 E5 G5 A5 G5 E5 D5 | E5 - G5 - A5 C6 A5 G5 | A5 G5 E5 D5 C5 D5 E5 G5 | D5 - E5 D5 C5 - - - | G5 A5 C6 A5 G5 E5 G5 A5 | C6 - D6 C6 A5 G5 E5 - | E5 G5 A5 G5 E5 D5 C5 D5 | C5 - G4 - C5 - - -',
-      drums:'k h s h k k s h|k h s h k w s w'},
+    /* 主题曲（v12 重写）：流畅、轻快、清新。112 拍/分，C 宫五声调式，16 小节一轮。
+       主旋律用柔和的三角波连奏并带一点回声，下面是一串像拨古筝的分解和弦，鼓只留木鱼、沙锤和轻轻的底鼓。
+       开场曲最后的 G、A 两个音正好接进第 1 小节的 C */
+    main:{bpm:112,gain:1.25,soft:true,echo:true,
+      chords:['C','Em','F','C','Am','Em','Dm','G','F','G','Em','Am','F','G','C','C'],
+      lead:'C5 - E5 G5 - A5 G5 E5 | G5 - E5 - - - D5 E5 | A5 - C6 - A5 G5 E5 - | G5 - - - - - E5 G5 | A5 - C6 - E6 - D6 C6 | D6 - C6 - G5 - E5 G5 | A5 - G5 A5 D6 - C6 A5 | G5 - - - D5 E5 G5 - | A5 - - C6 A5 - G5 E5 | D5 - E5 - G5 - - - | G5 - E5 G5 - - D5 E5 | E5 - - - C5 - D5 E5 | A5 - - - G5 A5 C6 - | D6 - C6 - D6 - E6 - | E6 - D6 C6 A5 - G5 - | C6 - - - - - G4 A4',
+      drums:'k h w h k h w h|k h w h k w b h'},
     play:{bpm:120,chords:['C','F','C','G','F','C','G','C'],
       lead:'G4 C5 E5 C5 G4 C5 E5 G5 | A5 G5 E5 C5 D5 - - - | E5 D5 C5 D5 E5 G5 E5 D5 | C5 D5 E5 - D5 - - - | A4 C5 D5 C5 A4 C5 D5 E5 | G5 A5 G5 E5 D5 E5 C5 - | D5 E5 G5 E5 D5 C5 A4 C5 | C5 - G4 - C5 - - -',
       drums:'k h s h k h s w|k w s h k h s b'},
@@ -2903,9 +2929,34 @@ const Snd=(()=>{
       lead:'G4 - C5 - E5 - G5 - | A5 - G5 - E5 - D5 - | C5 - D5 - E5 - G5 A5 | G5 - - - D5 - E5 D5 | C5 - E5 - G5 - C6 - | A5 - G5 E5 G5 - A5 - | D5 - E5 - D5 - B4 D5 | C5 - - - - - - -',
       drums:'k - h - s - h w|k - h - s - h -'}
   };
-  for(const k in SONGS){const s=SONGS[k];s._lead=s.lead.replace(/\|/g,' ').trim().split(/\s+/);s._dr=s.drums.split('|').map(b=>b.trim().split(/\s+/));}
+  SONGS.gate=SONGS.main;   /* 开场那一屏和后面用同一首，听起来是一首曲子贯穿到底 */
+  for(const k in SONGS){const s=SONGS[k];if(s._lead)continue;s._lead=s.lead.replace(/\|/g,' ').trim().split(/\s+/);s._dr=s.drums.split('|').map(b=>b.trim().split(/\s+/));}
+  /* 柔和版鼓组：轻底鼓、沙锤、木鱼、小铃 */
+  const softDrum={
+    k:t=>tone(105,t,.1,{type:'sine',vol:.3,slide:.5,release:.05,sustain:1}),
+    h:t=>nz(t,.05,{vol:.04,type:'highpass',f:6500}),
+    w:t=>tone(1050,t,.03,{type:'sine',vol:.13,slide:.85,release:.05}),
+    b:t=>tone(2093,t,.05,{type:'sine',vol:.05,release:.45,sustain:.5})
+  };
+  function playSoft(s,i,t,sd){
+    const bar=(i>>3)%s.chords.length,pos=i%8,L=s._lead,tok=L[i%L.length],ch=CH[s.chords[bar]];
+    const lg=(bus&&bus._lead)||bus||mus;
+    if(tok!=='-'){let n=1;while(L[(i+n)%L.length]==='-'&&n<6)n++;const f=freq(tok);
+      tone(f,t,sd*n*.94,{type:'triangle',vol:.13,attack:.018,release:.22,sustain:.72,dest:lg});
+      tone(f*2,t,sd*Math.min(n,2)*.5,{type:'sine',vol:.02,attack:.01,release:.14,dest:lg});}
+    /* 分解和弦：每个八分音符拨一下，像古筝 */
+    const ap=[0,1,2,3,2,1,2,3][pos];
+    tone(freq(ap===3?ch[0]+'5':ch[ap]+'4'),t,sd*1.3,{type:'sine',vol:.048,attack:.004,release:.25,sustain:.35,dest:lg});
+    /* 低音：一、三拍和最后半拍 */
+    const bn=pos===0||pos===6?ch[0]:pos===4?ch[2]:null;
+    if(bn){let f=freq(bn+'2');if(f<80)f*=2;tone(f,t,sd*(pos===6?1.4:2.6),{type:'triangle',vol:.2,attack:.01,release:.08});}
+    /* 底下一层很轻的长和弦，让整段连成一片 */
+    if(pos===0)ch.forEach(n=>tone(freq(n+'3'),t,sd*7.4,{type:'sine',vol:.02,attack:.3,release:.5,sustain:.9}));
+    const dp=s._dr[bar%2][pos];if(dp&&softDrum[dp])softDrum[dp](t);
+  }
   function playStep(s,i,t,sd){
-    const bar=(i>>3)%8,pos=i%8,L=s._lead,tok=L[i%L.length];
+    if(s.soft)return playSoft(s,i,t,sd);
+    const bar=(i>>3)%s.chords.length,pos=i%8,L=s._lead,tok=L[i%L.length];
     if(tok!=='-'){let n=1;while(L[(i+n)%L.length]==='-'&&n<6)n++;const f=freq(tok);
       tone(f,t,sd*n*.85,{vol:.075,release:.06});tone(f*2.003,t,sd*Math.min(n,2)*.45,{type:'triangle',vol:.025});}
     const ch=CH[s.chords[bar]];const bp=[0,null,1,null,0,0,1,null][pos];
@@ -2918,9 +2969,14 @@ const Snd=(()=>{
   function sched(){if(!cur||!ctx||ctx.state!=='running')return;const s=SONGS[cur],sd=60/s.bpm/2;
     if(next<ctx.currentTime-.25){const skip=Math.ceil((ctx.currentTime+.05-next)/sd);next+=skip*sd;step+=skip;}
     while(next<ctx.currentTime+AHEAD){playStep(s,step,next,sd);next+=sd;step++;}}
-  function retire(){if(!bus)return;const b=bus;bus=null;const t=ctx.currentTime;b.gain.cancelScheduledValues(t);b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+.06);setTimeout(()=>{try{b.disconnect();}catch(e){}},1500);}
+  function retire(){if(!bus)return;const b=bus;bus=null;const t=ctx.currentTime;b.gain.cancelScheduledValues(t);b.gain.setValueAtTime(b.gain.value,t);b.gain.linearRampToValueAtTime(0,t+.06);setTimeout(()=>{try{b.disconnect();}catch(e){}(b._fx||[]).forEach(n=>{try{n.disconnect();}catch(e){}});},1500);}
+  /* 回声：主旋律和分解和弦走一条带反馈的延迟（附点四分），尾音更清亮通透；鼓和低音不进回声 */
+  function addEcho(b,sd){const lg=ctx.createGain(),dl=ctx.createDelay(2),fb=ctx.createGain(),lp=ctx.createBiquadFilter(),wet=ctx.createGain();
+    dl.delayTime.value=sd*3;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=2600;wet.gain.value=.24;
+    lg.connect(b);lg.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(b);
+    b._lead=lg;b._fx=[lg,dl,fb,lp,wet];}
   function play(name,restart=false){if(!init())return 0;if(cur===name&&!restart)return start;
-    clearInterval(timer);retire();bus=ctx.createGain();bus.gain.value=SONGS[name].gain||1;bus.connect(mus);
+    clearInterval(timer);retire();bus=ctx.createGain();bus.gain.value=SONGS[name].gain||1;bus.connect(mus);if(SONGS[name].echo)addEcho(bus,60/SONGS[name].bpm/2);
     cur=name;step=0;next=ctx.currentTime+.12;start=next;sched();timer=setInterval(sched,50);return start;}
   function stop(){clearInterval(timer);timer=null;cur=null;if(ctx)retire();}
   /* 开场曲：配合“轻触开始”之后约 5 秒的开场动画，按八分音符排点（约 145 拍/分）。
@@ -3001,6 +3057,14 @@ const Snd=(()=>{
   function setSfx(on){Store.d.sfx=on;Store.save();}
   function setMusicVol(v){Store.d.musicVol=v;Store.save();if(ctx&&Store.d.music)mus.gain.setTargetAtTime(MUS_K*v,ctx.currentTime,.05);}
   function setSfxVol(v){Store.d.sfxVol=v;Store.save();if(ctx)sfxG.gain.setTargetAtTime(SFX_K*v,ctx.currentTime,.03);}
+  /* 浏览器要等第一次触碰才肯出声：页面上任何一次触碰、按键都先把声音唤醒，正在排的曲子接着放。
+     微信内置浏览器能在 WeixinJSBridgeReady 时直接唤醒，“轻触开始”那一屏一打开就有音乐 */
+  function wake(){if(!init())return;if(ctx.state!=='running'&&!document.hidden)ctx.resume().then(()=>{if(cur)next=Math.max(next,ctx.currentTime+.05);}).catch(()=>{});}
+  const wakeEv=['pointerdown','touchstart','touchend','mousedown','keydown','click'];
+  function wakeOnce(){wake();if(ctx&&ctx.state==='running')wakeEv.forEach(e=>document.removeEventListener(e,wakeOnce,true));}
+  wakeEv.forEach(e=>document.addEventListener(e,wakeOnce,true));
+  function wxWake(){try{window.WeixinJSBridge.invoke('getNetworkType',{},()=>wake());}catch(e){}wake();}
+  if(window.WeixinJSBridge)wxWake();else document.addEventListener('WeixinJSBridgeReady',wxWake,false);
   document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume().then(()=>{if(cur)next=Math.max(next,ctx.currentTime+.05);});});
   return{init,play,stop,intro,cueStop,now,S,setMusic,setSfx,setMusicVol,setSfxVol,playing:()=>cur||(cue?'intro':null),pause:()=>{if(ctx&&ctx.state==='running')ctx.suspend();},resume:()=>{if(ctx&&ctx.state!=='running'&&!document.hidden)ctx.resume();}};
 })();
@@ -4242,7 +4306,7 @@ function openSettings(){
       sec('玩法',
         row('set-talk','对话速度','汪师傅说话时，字出来的快慢',seg([['slow','慢'],['mid','中'],['fast','快']],Store.d.textSpeed,'对话速度',v=>{Store.d.textSpeed=v;Store.save();})),
         row('help','进关先看玩法示范','关掉后，只在第一次进这一关时自动播放',sw(Store.d.autoHelp!==false,'进关先看玩法示范',v=>{Store.d.autoHelp=v;Store.save();}))),
-      inLevel?null:sec('存档',row('back','清空进度','关卡、金币、衣服都回到最初，上面这些设置会留着',rb))),
+      inLevel?null:sec('存档',row('back','清空进度','关卡、金币、衣服都回到最初，设置会保留',rb))),
     h('p',{class:'set-foot'},'设置自动保存在这台设备上。'),
     h('div',{class:'mbtns'},doneB)));
   setTimeout(()=>doneB.focus({preventScroll:true}),80);
@@ -4470,7 +4534,7 @@ async function startLevel(id,origin){
   if(going)return;const L=LV[id];curLevel=id;
   /* 记录小徒弟进入的关卡位置：首次通关返回地图时，才能从当前关卡真实走向下一关 */
   if(id>=1&&id<=7){Store.d.kidAt=id;Store.save();}
-  cleanupActive();Snd.play('play');
+  cleanupActive();Snd.play('main');
   const lt=$('#lv-title'),fi=Scene.info(id);coinHud();lt.textContent=(id===8?'隐藏关 ':CN[id]+' · ')+L.name;$('#lv-status').innerHTML='';
   const st=$('#stage');st.className='stage';st.innerHTML='';st.append(h('span',{class:'type big-icon'},L.icon));
   await go('level',origin?'iris':'tiles',origin);
@@ -5959,7 +6023,7 @@ function gateIn(){
 async function runIntro(){
   const I=$('#intro');
   if(REDUCED){I.remove();document.body.classList.remove('pre');Snd.play('main');return;}
-  Snd.play('gate');
+  Snd.play('main');
   await pxFonts('活字现徽州轻触开始建议打开声音反刻正印·一木','活字现印就徽州谱木刻排传');I.classList.add('ready');gateIn();
   const cv=$('#in-cv'),ctx=pxWrap(cv.getContext('2d'));
   let P,W,H,mn,S,D,PS,G,cx,cy,KC=2,GF='',GB={gx:0,gy:0},stamp={},paper,mini=[],gate={},GL={},floats=[],cap1,cap2;
@@ -6393,7 +6457,7 @@ function shopFrameArea(area,S,redraw){const P=pg().prof;area.className='shop-dre
       :f.lv?h('span',{class:'btn sm short fr-lk','aria-disabled':'true'},'未解锁'):h('button',{class:'btn sm',onclick:()=>buy(f)},'购买');
     grid.append(h('div',{class:'shop-item fr-item'+(trying?' trying':'')+(on?' worn':'')+(!own&&f.lv?' lk':'')},
       on?h('i',{class:'shop-flag'},'戴着'):trying?h('i',{class:'shop-flag try'},'试戴'):'',pic,h('b',{},f.name),sub,act));});
-  area.append(h('div',{class:'ward-left'},stage,bar),h('div',{class:'ward-right'},grid));}
+  area.append(h('div',{class:'ward-left'},stage),h('div',{class:'ward-right'},grid));}
 function gainXp(n){if(!n)return;const before=myLv();pg().xp+=n;Store.save();const after=myLv();lvHud();
   if(after>before)setTimeout(()=>levelUpFx(after),REDUCED?100:900);}
 function levelUpFx(l){Snd.S.win();const t=RANKS[l-1][1];
@@ -7087,6 +7151,8 @@ setTimeout(()=>{Net.start();netBadge();},1200);
 
 /* 好友面板：我的学号 + 搜学号加好友 + 好友申请 + 好友列表（在线状态）/ 好友榜 */
 /* 空状态：一枚淡淡的像素图标 + 两三个字，代替整段说明 */
+CARD_ICONS.rank={icon:['..bbbbbbbbbbbb..','bbbYWYYYYYYYdbbb','b.bYWYYYYYYYdb.b','b.bYWYYYYYYYdb.b','.bbYYYYYYYYYdbb.','...bYYYYYYYdb...','....bYYYYYdb....','.....bbYdbb.....','......bYdb......','......bYdb......','.....bbbbbb.....','....bRRWRRRb....','....bRRRRRRb....','...bbbbbbbbbb...'],
+  ipal:{b:'#4a250c',Y:'#ffd23f',W:'#fff7c2',d:'#d49a1e',R:'#cf3a20'}};
 const socEmpty=(ic,t)=>h('div',{class:'soc-empty'},h('span',{class:'se-ic',html:cardIcon(ic),'aria-hidden':'true'}),h('small',{},t));
 function openArenaSocial(){
   let tab='friend',found=null;pushMe();Net.tick();
@@ -7135,7 +7201,7 @@ function openArenaSocial(){
       reqBox.append(l);}
     drawTabs();body.innerHTML='';
     if(tab==='rank'){const rows=[{...myCard(),me:true},...friendList()].filter(r=>r.bestMs>0).sort((a,b)=>a.bestMs-b.bestMs);
-      if(!rows.length)body.append(socEmpty('delay','暂无成绩'));
+      if(!rows.length)body.append(socEmpty('rank','暂无成绩'));
       else{const l=h('div',{class:'soc-list'});rows.forEach((r,i)=>l.append(h('div',{class:'soc-row'+(r.me?' me':'')},h('b',{class:'soc-rk'},String(i+1)),seal(r),
         h('span',{class:'soc-nm'},(r.name||'学徒')+(r.me?'（我）':'')),h('b',{class:'soc-time'},(r.bestMs/1000).toFixed(1)+' 秒'))));body.append(l);}return;}
     const L=friendList().slice().sort((a,b)=>(Net.isOn(b.id)?1:0)-(Net.isOn(a.id)?1:0));
