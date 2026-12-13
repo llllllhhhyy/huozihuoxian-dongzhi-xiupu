@@ -608,7 +608,7 @@ body.pre .title-wrap>*,body.pre .fb{opacity:0}
 #fin-end.on{display:flex;animation:finup .7s cubic-bezier(.22,.9,.32,1)}
 @keyframes finup{from{transform:translate(-50%,140%)}}
 .fe-txt{flex:1 1 320px;min-width:0}
-.fe-txt h2{margin:0 0 4px;font-weight:400;font-size:clamp(22px,3.4vw,32px)}
+.fe-txt h2{margin:0;font-weight:400;font-size:clamp(22px,3.4vw,32px)}
 .fe-q{margin:0 0 8px;font-family:var(--f-body);font-size:15px;line-height:1.6}
 .fe-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
@@ -1411,9 +1411,11 @@ body.pre .title-wrap>*,body.pre .fb{opacity:0}
 .k5-slot.blur .type,.psheet span.blur{filter:blur(1.2px);opacity:.55}
 .rh-lanes.moyun .rh-track{box-shadow:inset 0 0 0 3px #ffd23f,0 0 14px rgba(255,210,63,.55)}
 .lv-print .stack{grid-template-columns:repeat(4,auto)}
-.fix-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:6px 12px;background:rgba(29,16,6,.55);border:3px solid var(--line)}
+.fix-bar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;padding:6px 12px;background:rgba(29,16,6,.55);border:3px solid var(--line)}
 .fix-bar[hidden]{display:none}.fix-bar .outline{font-size:18px}
-.fix-opt{--s:56px}.fix-opt:disabled{opacity:.35}
+.fix-opt{--s:56px;flex:0 0 auto}.fix-opt:disabled{opacity:.35}
+.fix-bar .outline{white-space:nowrap;flex:0 0 auto}
+@media (max-width:420px){.fix-bar{gap:8px;padding:6px 8px}.fix-opt{--s:50px}.fix-bar .outline{font-size:16px}}
 .c7.fixed{background:#e6f6d8}
 @media (max-width:640px){
   #scr-map .player-actions{grid-template-columns:repeat(3,1fr)}
@@ -2543,6 +2545,91 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
   .shop-card:not(.ward-card):not(.soc-card) .shop-tab small{font-size:10px;flex-basis:100%;text-align:center}
   .shop-card:not(.ward-card):not(.soc-card) .shop-tab .tab-ic{width:18px;height:18px}
 }
+/* ===== v10 修订：精简文字 · 顶栏一行 · 分类一行 ===== */
+/* 擂台顶栏：标题在左，金币 / 钻石 / 邀请 / 教程 / 设置在右上角排成一行，垂直居中对齐 */
+#scr-arena .ar-top{flex-wrap:nowrap;align-items:center}
+#scr-arena .ar-top .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scr-arena .ar-top .hud-res{flex:0 1 auto;order:0;justify-content:flex-end;align-items:center;min-width:0}
+#scr-arena .ar-top .hud-res>*{align-self:center}
+#scr-arena .ar-top .hud-res .coin-chip{margin-top:0;margin-bottom:0}
+@media (max-width:640px){
+  #scr-arena .ar-top{gap:6px;padding:8px 8px 6px}
+  #scr-arena .ar-top .ttl{font-size:17px;flex:0 1 auto}
+  #scr-arena .ar-top .grow{flex:1 1 0;min-width:0}
+  #scr-arena .ar-top .hud-res{flex:0 0 auto;gap:4px!important}
+  #scr-arena .ar-top .ico-btn{--ib:26px}
+  #scr-arena .ar-top .ico-lbl{font-size:10px}
+  #scr-arena .ar-top .coin-chip{min-width:0!important;height:28px;margin-left:12px;padding:0 7px 0 19px;font-size:15px}
+  #scr-arena .ar-top .coin-chip+.coin-chip{margin-left:14px}
+  #scr-arena .ar-top .coin-chip svg{left:-12px!important;width:28px!important;height:28px!important;margin-top:-14px!important}
+  #scr-arena .ar-top .coin-chip b{font-size:15px}
+}
+@media (max-width:360px){#scr-arena .ar-top .ttl{font-size:14px}#scr-arena .ar-top .ico-btn{--ib:22px}}
+
+/* 擂台计时牌：和普通模式的沙漏条同一套颜色和样式 */
+.ar-clock2{position:relative;align-items:center;gap:8px;height:48px;padding:0 14px 0 0;color:var(--hud-ink);
+  background:linear-gradient(#fffbf0,#ffe7a6);border:3px solid var(--hud-ink);box-shadow:inset 0 3px 0 #fff,inset 0 -4px 0 #f0c255,0 4px 0 rgba(0,0,0,.25)}
+.ar-clock2 .lc-ic{align-self:stretch;width:40px;display:grid;place-items:center;background:var(--hud-verm);border-right:3px solid var(--hud-ink);
+  box-shadow:inset 0 3px 0 var(--hud-verm-l),inset 0 -3px 0 var(--hud-verm-d)}
+.ar-clock2 .lc-ic svg{width:18px;height:20px;display:block}
+.ar-clock2 b{color:var(--hud-ink);font-weight:700;font-size:clamp(24px,3vw,32px);text-shadow:none}
+.ar-clock2 small{color:#7a5a32;font-size:13px}
+.ar-clock2 .lc-bar{position:absolute;left:43px;right:5px;bottom:4px;height:4px;background:rgba(58,31,10,.15)}
+.ar-clock2 .lc-bar i{display:block;height:100%;background:var(--hud-verm);transform-origin:left;transform:scaleX(var(--p,1));transition:transform .25s linear}
+.ar-clock2.hurry{background:linear-gradient(#ff8466,#e8472b)}
+.ar-clock2.hurry b,.ar-clock2.hurry small{color:#fff}
+.ar-clock2.hurry .lc-bar i{background:#fff}
+@media (max-width:640px){.ar-clock2{height:38px;gap:6px;padding-right:10px}.ar-clock2 .lc-ic{width:30px}.ar-clock2 .lc-ic svg{width:14px;height:16px}
+  .ar-clock2 b{font-size:22px}.ar-clock2 .lc-bar{left:33px}}
+
+/* 造型屋 / 百宝铺：分类按键整齐排成一行（放不下时横向滑动，不换行） */
+.shop-card:not(.soc-card) .shop-tabs{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto;overflow-y:hidden;
+  padding:0 2px 5px;margin:0 0 8px;scrollbar-width:none;grid-template-columns:none!important}
+.shop-card:not(.soc-card) .shop-tabs::-webkit-scrollbar{display:none}
+.shop-card:not(.soc-card) .shop-tab{flex:1 0 auto;min-width:0;display:inline-flex!important;flex-wrap:nowrap!important;justify-content:center;align-items:center;
+  gap:4px!important;padding:5px 8px!important;margin:0!important;font-size:15px!important;line-height:1.2;white-space:nowrap}
+.shop-card:not(.soc-card) .shop-tab small{display:inline!important;flex-basis:auto!important;margin-left:2px;font-size:11px!important}
+.shop-card:not(.soc-card) .shop-tab .tab-ic{width:20px;height:20px}
+@media (max-width:760px){
+  .shop-card:not(.soc-card) .shop-tab{flex-direction:column!important;gap:1px!important;padding:4px 5px 3px!important;font-size:13px!important}
+  .shop-card:not(.soc-card) .shop-tab .tab-ic{width:18px;height:18px}
+  .shop-card:not(.soc-card) .shop-tab small{margin:0;font-size:10px!important}
+}
+
+/* 百宝铺：试衣镜下没有试穿时不放说明；道具卡不显示张数 */
+.ward-bar[hidden]{display:none!important}
+.tool-have{display:none!important}
+.tool-foot{justify-content:flex-end}
+
+/* 今日任务：只留标题（居中）和任务 */
+.order-card .od-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:10px}
+.order-card .od-head-ic{justify-self:end}
+.order-card .od-head-sp{display:block}
+.od-date,.od-seals{display:none!important}
+
+/* 好友 / 邀请：空状态用图标；按钮在行内垂直居中 */
+.soc-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 0 12px;opacity:.75}
+.soc-empty .se-ic{display:block;width:52px;height:52px;filter:grayscale(.55)}
+.soc-empty .se-ic svg{display:block;width:100%;height:100%}
+.soc-empty small{font:14px var(--f-title);color:var(--txt-2);letter-spacing:.1em}
+.soc-row{min-height:46px}
+.soc-row .soc-rm{align-self:center;top:-3px;margin-top:0;margin-bottom:0}
+.inv-list{margin-bottom:6px}
+.inv-list .soc-row{padding:8px 10px 11px}
+.soc-code .net-me{margin-bottom:0}
+
+/* 地图左上名帖：头像框和名字牌一样高 */
+.hud-prof.v4{align-items:stretch}
+.hud-prof.v4 .hp-frw{align-self:center}
+.hud-prof.v4 .hp-av,.hud-prof.v4:hover .hp-av{width:60px;height:60px}
+.hud-prof.v4 .hp-av .kid{--kh:108px}
+@media (max-width:640px){
+  .hud-prof.v4 .hp-av,.hud-prof.v4:hover .hp-av{width:52px;height:52px}
+  .hud-prof.v4 .hp-av .kid{--kh:95px;top:-2px}
+}
+
+/* 宗谱成了：面板只留标题和三个入口 */
+#fin-end .fe-txt{flex:0 1 auto}
 </style>
 </head>
 <body class="pre">
@@ -2688,7 +2775,6 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
     <div class="gate-main">
       <div class="game-title gate-title" role="img" aria-label="活字活现"><span class="gt"><span class="gch" data-c="活">活</span><span class="type gblk"><span class="mir">活</span></span></span><span class="gt"><span class="gch" data-c="字">字</span><span class="type gblk"><span class="mir">字</span></span></span><span class="gt"><span class="gch" data-c="活">活</span><span class="type gblk"><span class="mir">活</span></span></span><span class="gt"><span class="gch" data-c="现">现</span><span class="type gblk"><span class="mir">现</span></span></span><span class="seal">徽州</span><i class="gsp" style="left:-4%;top:8%;--z:6px;--c:#fff;animation-delay:0s"></i><i class="gsp" style="left:103%;top:2%;--z:5px;--c:#ffd23f;animation-delay:.5s"></i><i class="gsp" style="left:96%;top:92%;--z:6px;--c:#fff;animation-delay:1.1s"></i><i class="gsp" style="left:-7%;top:78%;--z:4px;--c:#ffd23f;animation-delay:1.5s"></i><i class="gsp" style="left:46%;top:-14%;--z:4px;--c:#fff;animation-delay:.8s"></i><i class="gsp" style="left:24%;top:104%;--z:5px;--c:#fff;animation-delay:1.3s"></i></div>
       <button class="btn gate-go" id="in-go"><i class="ga"></i>轻触开始<i class="ga r"></i></button>
-      <div class="gate-tag"><svg viewBox="0 0 8 7" shape-rendering="crispEdges"><rect x="0" y="2" width="2" height="3" fill="#cf3a20"/><rect x="2" y="1" width="1" height="5" fill="#cf3a20"/><rect x="3" y="0" width="1" height="7" fill="#cf3a20"/><rect x="5" y="2" width="1" height="3" fill="#cf3a20"/><rect x="6" y="1" width="1" height="1" fill="#cf3a20"/><rect x="6" y="5" width="1" height="1" fill="#cf3a20"/></svg>建议打开声音</div>
     </div>
   </div>
   <button class="btn sm alt in-skip" id="in-skip">跳过</button></div>
@@ -3986,8 +4072,8 @@ const sprO=(rows,pal)=>gridSvg(outlineGrid(rows.map(r=>[...r].map(c=>c==='.'?nul
 const ST_LAN=pix(['...o...','..oGo..','.oGGGo.','oRRRRRo','oRrRrRo','oRrRrRo','oRrRrRo','oRrRrRo','.oRRRo.','..oGo..','...Y...','..YYY..','..Y.Y..'],{o:'#1d1006',G:'#ffd23f',R:'#d83a2e',r:'#a82418',Y:'#ffd23f'});
 const ST_PLANT=sprO(['.......gg.','..gg..ggG.','.ggG.ggG..','.gG.ggG...','..gGgG..gg','...gGG.ggG','..ggGGgG..','.PPPPPPPP.','.PwPPbPPP.','.PPbPPPbP.','..PPPPPP..','..pppppp..'],
   {g:'#5cb85c',G:'#2e7d4a',P:'#f4f6fa',w:'#ffffff',b:'#2f56a8',p:'#c9cfd9'});
-function stageDecor(kind){
-  if(kind==='mirror')return[h('span',{class:'st st-plq'},'试衣镜'),...['a','b','c','d'].map(k=>h('span',{class:'st st-stud '+k})),h('span',{class:'st st-glare'})];
+function stageDecor(kind,plq){
+  if(kind==='mirror')return[h('span',{class:'st st-plq'},plq||'试衣镜'),...['a','b','c','d'].map(k=>h('span',{class:'st st-stud '+k})),h('span',{class:'st st-glare'})];
   return[h('span',{class:'st st-win'}),h('span',{class:'st st-cur l'}),h('span',{class:'st st-cur r'}),h('span',{class:'st st-val'}),
     h('span',{class:'st st-lan',html:ST_LAN}),h('span',{class:'st st-plant',html:ST_PLANT}),h('span',{class:'st st-rug'})];}
 function shopTabs(box,list,cur,onPick){box.innerHTML='';
@@ -4078,16 +4164,15 @@ function openShop(opt={}){
           Snd.S.chime();burstAt(b,['#ffd23f','#cf3a20','#ffffff'],16);coinShower(GIFT,b,$('#shop-coins'),{onDone:()=>{if(area.isConnected)drawArea();}});drawGift();}},`拆开 +${GIFT}`)
         :h('span',{class:'gift-done'},'已领取'));}
   function toolItem(t){
-    const have=Store.d[t.key]||0,n=Math.max(1,Math.min(5,have)),c=Store.d.coins||0;
-    const stack=h('div',{class:'tool-stack'+(have?'':' empty'),'aria-hidden':'true'},
-      ...Array.from({length:n},(_,i)=>h('span',{class:fresh===t.k&&i===n-1?'new':null,style:`--i:${i-(n-1)/2}`,html:cardIcon(t.k)})),
-      have?h('b',{class:'tool-have'},`×${have}`):'');
+    /* 商城里不显示背包张数，卡面也不随张数变化 */
+    const c=Store.d.coins||0;
+    const stack=h('div',{class:'tool-stack','aria-hidden':'true'},h('span',{class:fresh===t.k?'new':null,style:'--i:0',html:cardIcon(t.k)}));
     const el=h('div',{class:'tool-item'});
     const b=c>=t.price?h('button',{class:'btn sm','aria-label':`买一张${t.name}，${t.price} 金币`,html:`<span class="per-price">${coinHtml(t.price)}金币/张</span>`,onclick:()=>{
         Store.d.coins=(Store.d.coins||0)-t.price;Store.d[t.key]=(Store.d[t.key]||0)+1;Store.save();Snd.S.coin();setTimeout(()=>Snd.S.pick(),90);
-        burstAt(el,['#ffd23f','#ffffff'],12);toast(`${t.name}到手，背包里现在有 ${Store.d[t.key]} 张`);fresh=t.k;bumpCoins();drawArea();fresh=null;}})
+        burstAt(el,['#ffd23f','#ffffff'],12);toast(`${t.name}到手`);fresh=t.k;bumpCoins();drawArea();fresh=null;}})
       :h('button',{class:'btn sm short',onclick:()=>{Snd.S.bad();toast(`还差 ${t.price-c} 金币，回地图再闯一关吧`);}},`还差 ${t.price-c} 金币`);
-    el.append(stack,h('div',{class:'tool-info'},h('b',{},t.name),h('p',{},t.desc),h('div',{class:'tool-foot'},h('small',{},have?`背包里有 ${have} 张`:'背包里没有了'),b)));
+    el.append(stack,h('div',{class:'tool-info'},h('b',{},t.name),h('p',{},t.desc),h('div',{class:'tool-foot'},b)));
     return el;}
   /* 钻石换金币：擂台赢来的钻石，5 颗换 60 金币 */
   function gemSwap(){const g=Store.d.gems||0,ok=g>=5;const el=h('div',{class:'tool-item'});
@@ -4119,7 +4204,7 @@ function openShop(opt={}){
         short>0?h('span',{class:'wb-short'},`还差 ${short} 金币`)
           :h('button',{class:'btn sm',html:`买下穿上 ${coinHtml(trial.price)}`,onclick:()=>{if(buyItem(trial,stage)){trial=null;drawArea();}}}),
         h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();trial=null;drawArea();}},'换回'));}
-    else bar.append(h('p',{},'试衣镜'),h('small',{},'点衣服图片先在这里试穿，满意再买。买过的衣服都收在「装扮」里。'));
+    else bar.hidden=true;
     SHOP_TABS.find(t=>t[0]===tab)[2].filter(it=>it.price>0).forEach(it=>grid.append(sellItem(it)));
     area.append(h('div',{class:'ward-left'},stage,bar),h('div',{class:'ward-right'},grid));grid.scrollTop=keep;}
   modal(card);drawGift();drawArea();
@@ -4338,7 +4423,7 @@ function makeApi(c){
     onPause:fn=>{c.onP.push(fn);},
     onResume:fn=>{c.onR.push(fn);},
     setHint:(fn,label)=>{c.hint=fn;c.hintLabel=label||'';},
-    done:(stars,detail)=>{if(c.over)return;cleanupActive();onLevelDone(c.id,stars,detail);},
+    done:(stars,detail)=>{if(c.over)return;const sec=api.time();cleanupActive();onLevelDone(c.id,stars,detail,sec);},
     fail:msg=>{if(c.over)return;cleanupActive();onLevelFail(c.id,msg);},
     get over(){return c.over;},
     get paused(){return c.paused;}
@@ -4414,7 +4499,7 @@ function levelBanner(id){if(REDUCED)return;const L=LV[id],fi=Scene.info(id);
     {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-95%) scale(.96)',opacity:0}],{duration:1800,easing:'ease-out',fill:'forwards'}).onfinish=()=>b.remove();
   seal.animate([{transform:'scale(2.4)',opacity:0},{transform:'scale(2.4)',opacity:0,offset:.38},{transform:'scale(.88)',opacity:1,offset:.78},{transform:'none',opacity:1}],{duration:640,fill:'backwards'});
   setTimeout(()=>Snd.S.stamp(),480);}
-async function onLevelDone(id,stars,detail){
+async function onLevelDone(id,stars,detail,sec){
   const L=LV[id];const prev=Store.d.stars[id]||0;const first=!prev;
   Store.d.stars[id]=Math.max(prev,stars);
   if(!prev&&id>=1&&id<7)Store.d.unlockPending=id+1;
@@ -4428,7 +4513,10 @@ async function onLevelDone(id,stars,detail){
   const allDone=REW.every((_,i)=>(Store.d.stars[i+1]||0)>0);
   const goFinale=allDone&&!Store.d.finaleDone;
   /* 成绩拆成一块块小木牌：“用时 1:26 · 提示 1 次” → [用时|1:26] [提示|1 次] */
-  const stats=(detail||'').split(' · ').filter(Boolean).map(t=>{const k=t.indexOf(' ');return k>0?[t.slice(0,k),t.slice(k+1)]:[t,''];});
+  /* 结算只留一块主成绩：有「得分」看得分，否则看「用时」；失误、提示、连击之类的小牌子不再展示 */
+  const all=(detail||'').split(' · ').filter(Boolean).map(t=>{const k=t.indexOf(' ');return k>0?[t.slice(0,k),t.slice(k+1)]:[t,''];});
+  const stats=all.filter(([k])=>k==='得分').slice(0,1);
+  if(!stats.length)stats.push(all.find(([k])=>k==='用时')||['用时',fmt(Math.max(0,Math.round(sec||0)))]);
   const next=ITEMS.filter(it=>!isOwned(it)).sort((a,b)=>a.price-b.price).find(it=>it.price<=(Store.d.coins||0));
   const card=h('div',{class:'mcard panel win-card'},
     h('div',{class:'win-top'},h('i',{class:'win-rays','aria-hidden':'true'}),
@@ -4641,7 +4729,7 @@ start(stage,api){
   const wrap=h('div',{class:'saw-wrap'},
     h('div',{class:'saw-ctrl'},h('div',{class:'saw-tools',role:'group','aria-label':'点选要锯的字坯'},tB,tS),stock),
     h('div',{class:'saw-table'},h('i',{class:'saw-clamp l'}),plank,h('i',{class:'saw-clamp r'}),h('i',{class:'saw-legs'})));
-  stage.append(h('div',{class:'tip'},'按订单锯字坯：大坯数目要正好，剩下的用小坯（顺纹横锯）补齐，一格都不浪费'),wrap,
+  stage.append(h('div',{class:'tip'},'大坯按订单数，余下用小坯补满'),wrap,
     h('div',{class:'row'},h('button',{class:'btn sm alt',onclick:()=>{if(!busy){load();Snd.S.click();}}},'重新下锯')));
   function setTool(t){if(tool===t)return;tool=t;Snd.S.click();tB.classList.toggle('on',t==='B');tS.classList.toggle('on',t==='S');
     tB.setAttribute('aria-pressed',String(t==='B'));tS.setAttribute('aria-pressed',String(t==='S'));ghost.style.display='none';
@@ -4765,10 +4853,10 @@ start(stage,api){
   const MAXL=4;let qi=0,lives=MAXL,errs=0,lock=true,qStart=0,hints=0,curItems=[],qExtra=0,qTick=-1,combo=0,best=0,bonusInk=0,lastK=0;
   const prompt=h('div',{class:'mir-prompt panel'}),bar=h('div',{class:'timebar'},h('i')),opts=h('div',{class:'mir-opts'});
   const paper=h('div',{class:'print-paper'});
-  const tip=h('div',{class:'tip'},'字模上的字是反的——选出印到纸上正好是目标字的那一枚');
+  const tip=h('div',{class:'tip'},'选出印出来正好是它的字模');
   stage.append(tip,prompt,bar,opts,h('div',{class:'press'},h('span',{class:'outline',style:'font-size:20px'},'印出来：'),paper));
   function roundBanner(k){Snd.S.chime();const b=h('div',{class:'mir-round outline'},RN[k]);stage.append(b);api.after(1300,()=>b.remove());
-    tip.textContent=k===1?'字模上的字是反的——选出印到纸上正好是目标字的那一枚':k===2?'看清这枚字模，它印到纸上会是什么样？小心刻错、放倒的字模':'整块版印到纸上会左右翻过来：字要反，字序也要反';}
+    tip.textContent=k===1?'选出印出来正好是它的字模':k===2?'这枚字模印出来是什么？':'整版印出会左右翻，字序也反';}
   function showQ(){const q=Q[qi];
     if(q.k!==lastK){lastK=q.k;roundBanner(q.k);lock=true;api.after(1100,()=>{build(q);});return;}build(q);}
   function build(q){prompt.innerHTML='';opts.innerHTML='';curItems=[];paper.innerHTML='';paper.classList.toggle('wide',q.k===3);
@@ -4876,7 +4964,7 @@ start(stage,api){
   const roundLbl=h('div',{class:'pack-round'});
   const tbox=h('div',{class:'tbox'},h('div',{class:'tbox-lid'}),h('div',{class:'tbox-body'},box,h('i',{class:'tbox-latch'}),cover));
   const rotB=h('button',{class:'btn sm alt',onclick:()=>turn('r')},'⟳ 旋转'),flipB=h('button',{class:'btn sm alt',onclick:()=>turn('f')},'⇋ 翻转');
-  stage.append(h('div',{class:'tip'},'选一件家什放进工具箱，把箱子塞满、一格不留！'),
+  stage.append(h('div',{class:'tip'},'把家什放进箱子，塞满不留空'),
     h('div',{class:'pack-wrap'},h('div',{class:'pack-boxcol'},roundLbl,tbox),h('div',{class:'pack-side'},packLbl,tray,h('div',{class:'row'},rotB,flipB))));
   function load(){const RD=ROUNDS[ri];C=RD.C;R=RD.R;wall=new Set(RD.wall);finished=false;hover=null;landed=-1;
     P=PK_DEF.map(d=>{const fx=RD.fixed.includes(d.tag);const rot=fx?0:(Math.random()*4)|0;return{...d,fixed:fx,rot,flip:false,cur:pkOrient(d.cells,rot,false),at:null};});
@@ -5053,7 +5141,7 @@ fact:'刻字前，要把写在薄纸上的字样反贴在木坯上，字迹透�
 start(stage,api){
   const CH=[{name:'上'},{name:'正'},{name:'印'}];
   const N=16,STEPS=['贴样','发刀','剔空','试印'];
-  const TIPS=['先点「字样」把它翻过来，再点「木坯」，把字样反贴上去','拖动刻刀，沿着墨字的边划过带斜纹的地方，别刻进黑色笔画','换铲刀：拖过空白处，把多余的木头铲掉，让笔画凸出来','笔画都凸出来了，点「上墨试印」看看'];
+  const TIPS=['点「字样」翻面，再点「木坯」贴上','刻刀沿墨字边刻斜纹，别伤笔画','铲刀铲掉空白，让笔画凸起','点「上墨试印」'];
   const KN=pix(KNIFE,{o:'#1d1006','#':'#dfe6ee',H:'#a9652f'}),CI=pix(CHISEL,{o:'#1d1006','#':'#dfe6ee',H:'#a9652f'});
   let ci=0,step=0,mist=0,hints=0,g=null,busy=false,drag=null,flipped=false,warnT=0,chipT=0,fxT=0,cs=24,pp=120,side='front',sharp=100,flow=0,dullTold=false;
   let block=null,cv=null,view=null,paper=null,paperLbl=null,resCol=null,brush=null;
@@ -5101,7 +5189,7 @@ start(stage,api){
     await paper.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:160,easing:'ease-in'}).finished;
     side='back';drawPaper();paperLbl.textContent='字样（翻到背面）';
     await paper.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:160,easing:'ease-out'}).finished;
-    if(api.over)return;flipped=true;busy=false;tip.textContent='翻过来了：透过纸背看，字是反的。现在点木坯，把字样贴上去';pulse(block);}
+    if(api.over)return;flipped=true;busy=false;tip.textContent='翻好了，点木坯贴上';pulse(block);}
   async function paste(){busy=true;Snd.S.paper();
     const a=paper.getBoundingClientRect(),c=cv.getBoundingClientRect(),k=c.width/Math.max(1,a.width-6);
     const cl=h('canvas',{class:'k4-yang back'});k4Paper(cl,chN(),a.width,'back',null,N);
@@ -5152,7 +5240,7 @@ start(stage,api){
     const res=h('canvas',{class:'k4-yang'});k4Paper(res,chN(),pp,'front',g.nicks,N);
     const nicks=g.nickCells.size;
     resCol.innerHTML='';resCol.append(h('div',{class:'outline k4-lbl'},'印出来'),res);
-    tip.textContent=nicks?`印出来是「${chN()}」——有 ${nicks} 处笔画刻坏了，印得发白`:`印出来是正的「${chN()}」，和字样一模一样！`;
+    tip.textContent=nicks?`「${chN()}」有 ${nicks} 处刻坏了`:`印出正字「${chN()}」！`;
     [...stepsEl.children].forEach(e=>e.className='k4-step ok');step=4;
     Snd.S.good();fit();burstAt(res,['#ffd23f','#cf3a20','#ffffff'],16);floatAt(res,nicks?'成了':'正！');status();
     api.after(1600,()=>{ci++;renderTray();if(ci<CH.length)between();else{const t=api.time(),em=Math.max(0,mist-Math.min(3,flow));api.done(em<=2?3:em<=6?2:1,`用时 ${fmt(t)} · 失误 ${mist} 次 · 一气呵成 ${flow} 次${hints?` · 提示 ${hints} 次`:''}`);}});}
@@ -5187,7 +5275,7 @@ start(stage,api){
   const DECOY={耕:'耘',读:'续',传:'转',家:'冢',敬:'警',祖:'租',睦:'眸',族:'旅'};
   const all=shuffle([...SEQ,...Object.values(DECOY),...'书礼诗山明安福华']);
   let k=0,mist=0,hints=0,phase='pick',busy=false,blind=false,pops=0,popMiss=0,popTok=0;const POPS=7,missed=new Set();
-  const tip=h('div',{class:'tip'},'照着原稿按顺序拣字：红框是下一个要拣的字，到字架上找到它点一下');
+  const tip=h('div',{class:'tip'},'照原稿顺序拣字，红框是下一个');
   const kase=h('div',{class:'k5-case'});
   const cells=all.map(ch=>{const b=h('button',{class:'k5-cell','aria-label':`字架上的「${ch}」`},h('span',{class:'type'},h('span',{class:'mir'},ch)),h('span',{class:'k5-lab'},ch));b.onclick=()=>pick(ch,b);kase.append(b);return{ch,b};});
   const ms=h('div',{class:'k5-ms'},...MS.map((col,c)=>h('div',{class:'col'},...[...col].map((ch,r)=>h('span',{'data-k':c*4+r},ch)))));
@@ -5201,7 +5289,7 @@ start(stage,api){
   /* 第二列：字架还是同一个字架、同样的拣法，只是重新码过一遍，标签也被墨洇糊了——只能认活字上的反字 */
   function toBlind(){blind=true;busy=true;Snd.S.chime();
     const lb=kase.parentNode.querySelector('.k5-lbl');if(lb)lb.textContent='字架（标签洇糊了，认反字）';
-    tip.textContent='第二列：字架重新码过，标签也洇糊了——只能认活字上的反字来拣';toast('标签洇糊了：认反字！');
+    tip.textContent='标签洇糊了，认反字来拣';toast('标签洇糊了：认反字！');
     const order=shuffle(cells.slice());
     const swap=()=>{kase.replaceChildren(...order.map(o=>o.b));kase.classList.add('blind');busy=false;};
     if(REDUCED){swap();return;}
@@ -5220,8 +5308,8 @@ start(stage,api){
     slot.append(h('span',{class:'type'},h('span',{class:'mir'},ch)));slot.classList.add('full');Snd.S.drop();
     k++;markMs();status();busy=false;if(k===SEQ.length)toLevel();else if(k===4&&!blind)toBlind();}
   function toLevel(){phase='level';Snd.S.good();toast('字拣齐了！准备敲平');
-    tip.textContent='活字会一枚枚冒头——趁它冒头赶紧点，用木槌敲平！漏敲的字印出来会发花';status();api.after(1100,popNext);}
-  function popNext(){if(phase!=='level')return;if(pops>=POPS){api.after(300,()=>{phase='print';tip.textContent=popMiss?`漏敲了 ${popMiss} 枚，印出来会有点花。可以试印了`:'版面平平整整，可以试印了';act.append(h('button',{class:'btn',onclick:printTry},'试印一张'));status();});return;}
+    tip.textContent='活字冒头就点，敲平它';status();api.after(1100,popNext);}
+  function popNext(){if(phase!=='level')return;if(pops>=POPS){api.after(300,()=>{phase='print';tip.textContent=popMiss?`漏敲 ${popMiss} 枚，可以试印了`:'版面平整，可以试印了';act.append(h('button',{class:'btn',onclick:printTry},'试印一张'));status();});return;}
     const free=[0,1,2,3,4,5,6,7].filter(i=>!slotOf(i).classList.contains('up'));const i=free[(Math.random()*free.length)|0],s=slotOf(i),tok=++popTok;pops++;
     s.classList.add('up');s.dataset.i=i;Snd.S.pick();const win=Math.max(700,1350-pops*95);
     api.after(win,()=>{if(s.classList.contains('up')&&s._tok===tok){s.classList.remove('up','pulse');popMiss++;missed.add(i);s.classList.add('blur');Snd.S.bad();floatAt(s,'漏了','#ff8a70');status();}});
@@ -5230,7 +5318,7 @@ start(stage,api){
   function printTry(){if(phase!=='print')return;phase='done';act.innerHTML='';Snd.S.stamp();
     const sheet=h('div',{class:'psheet'},...MS.map((col,ci)=>h('div',{},...[...col].map((c,ri)=>h('span',{class:missed.has(ci*4+ri)?'blur':''},c)))));
     act.append(h('span',{class:'outline',style:'font-size:18px'},'印出来：'),sheet);
-    tip.textContent='版上是反字，印到纸上就正了：从右往左读，耕读传家，敬祖睦族';
+    tip.textContent='印出来：耕读传家，敬祖睦族';
     Snd.S.good();burstAt(sheet);const t=api.time(),e=mist+hints+popMiss;status();
     api.after(1700,()=>api.done(t<=80&&e<=1?3:t<=140&&e<=3?2:1,`用时 ${fmt(t)} · 拿错 ${mist} 次 · 漏敲 ${popMiss} 枚${hints?` · 提示 ${hints} 次`:''}`));}
   api.setHint(()=>{hints++;status();
@@ -5352,7 +5440,7 @@ start(stage,api){
   const FIX={'0,3':['家','冢','象'],'1,1':['书','韦','节'],'2,1':['俭','检','险'],'3,1':['睦','陆','眸'],'3,4':['堂','常','棠']};
   const TOTAL=Object.keys(ERR).length;let found=0,mist=0,hints=0,fails=0,fixing=null;const foundSet=new Set(),fixedSet=new Set();
   const fixBar=h('div',{class:'fix-bar',hidden:''});
-  const tip=h('div',{class:'tip'},'对照原稿，在校样上点出 5 处印错的字，再从字盘里拣对的活字补上');stage.append(tip,fixBar);
+  const tip=h('div',{class:'tip'},'对照原稿，点出 5 处错字并补上');stage.append(tip,fixBar);
   const cellMap={};
   function sheet(orig){const s=h('div',{class:'sheet7'+(orig?' orig':'')});
     TXT.forEach((col,ci)=>{const c=h('div',{class:'col7'});[...col].forEach((ch,ri)=>{const key=ci+','+ri;const e=!orig&&ERR[key];
@@ -5367,7 +5455,7 @@ start(stage,api){
   function fixed(key){fixedSet.add(key);fixing=null;fixBar.hidden=true;const cell=cellMap[key],sp=cell.firstChild;sp.textContent=want(key);sp.style.transform='';cell.classList.remove('blob');cell.classList.add('fixed');
     Snd.S.drop();burstAt(cell,['#ffd23f','#fff3d6'],8);status();if(fixedSet.size===TOTAL)api.after(900,phase2);}
   function askFix(key){fixing=key;fixBar.hidden=false;fixBar.innerHTML='';
-    fixBar.append(h('span',{class:'outline'},`补「${want(key)}」：从字盘里挑出它`),...shuffle(FIX[key]).map(ch=>{const b=h('button',{class:'opt fix-opt','aria-label':'活字'},h('span',{class:'type'},h('span',{class:'mir'},ch)));
+    fixBar.append(h('span',{class:'outline'},`补「${want(key)}」`),...shuffle(FIX[key]).map(ch=>{const b=h('button',{class:'opt fix-opt','aria-label':'活字'},h('span',{class:'type'},h('span',{class:'mir'},ch)));
       b.onclick=()=>{if(fixing!==key)return;if(ch===want(key))fixed(key);else{mist++;Snd.S.bad();shake(b);b.disabled=true;toast(`拣成「${ch}」了——活字是反的，看仔细`);status();}};return b;}));}
   function tap(cell,key){if(foundSet.has(key)||fixing)return;
     if(ERR[key]){mark(cell,key);Snd.S.good();burstAt(cell,null,8);status();askFix(key);}
@@ -5381,7 +5469,7 @@ start(stage,api){
       E:[['H1','P1'],['H2','P2'],['H3','P3'],['H4','P4'],['H5','P5'],['H6','P6'],['H1','H2'],['H2','H3'],['H4','H5'],['H5','H6'],['P1','P2'],['P3','P4'],['P5','P6']]}];
   let bk=0;
   function phase2(){phase=2;Snd.S.good();toast(bk?'第二本：六眼订法，针眼更多':'校对完成！开始装订');stage.innerHTML='';
-    const tip2=h('div',{class:'tip'},`第 ${bk+1}/2 本 · ${BOOKS[bk].name}：依次点针眼走线，每段虚线都要走一遍，不能重复，像一笔画`);
+    const tip2=h('div',{class:'tip'},`${BOOKS[bk].name}：每段线走一遍，一笔走完`);
     const N=BOOKS[bk].N,E=BOOKS[bk].E;
     const deg={};E.forEach(([a,b])=>{deg[a]=(deg[a]||0)+1;deg[b]=(deg[b]||0)+1;});
     let svg=`<svg viewBox="0 0 340 224" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="14" width="260" height="196" fill="#c4a46a" stroke="#1d1006" stroke-width="4"/><rect x="66" y="20" width="248" height="184" fill="#d9bd83"/>`;
@@ -5427,7 +5515,7 @@ help:'用鼠标、手指拖动，或者键盘方向键（A / D）左右移动字
 fact:'书和活字最怕受潮。民间有“晒书”的习俗，趁天晴把书和书版拿出来晾晒，防霉防蛀。',
 start(stage,api){
   const box=h('div',{class:'rain-box'}),cv=h('canvas');box.append(cv);
-  stage.append(h('div',{class:'tip'},'按顺序接齐「活字印就徽州谱」有大奖，发光框的就是下一个字；接到油纸伞能挡一片瓦'),box);
+  stage.append(h('div',{class:'tip'},'按序接齐「活字印就徽州谱」，伞能挡瓦'),box);
   const ctx=cv.getContext('2d');let W=0,H=0;
   function fit(){const d=Math.min(2,window.devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
   fit();api.on(window,'resize',fit);
@@ -5864,7 +5952,7 @@ function gateIn(){
   /* 按钮弹出，提示条跟上 */
   goB.animate([{transform:'translateY(46px) scale(.3)',opacity:0},{transform:'translateY(-8px) scale(1.12)',opacity:1,offset:.6},{transform:'translateY(0) scale(.96)',offset:.82},{transform:'none',opacity:1}],
     {duration:540,delay:S0+300,easing:'ease-out',fill:'backwards'});
-  tag.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:380,delay:S0+560,easing:OUT,fill:'backwards'});
+  if(tag)tag.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:380,delay:S0+560,easing:OUT,fill:'backwards'});
   later(S0+860,()=>{goB.classList.add('live');title.classList.add('live');});
 }
 
@@ -5971,8 +6059,7 @@ async function runIntro(){
     if(t>T.IMP&&t<T.IMP+.3)sunburst((t-T.IMP)/.3);
     /* 字幕 */
     const capY=cy+(PS>>1)+8;
-    if(t>T.CAP1&&t<T.PULL){const st=Math.min(3,((t-T.CAP1)/.05)|0);ctx.drawImage(cap1,cx-(pW(cap1)>>1),capY+(3-st)*2);}
-    if(t>T.CAP2){once('chime',()=>Snd.S.chime());const n=Math.min(6,1+(((t-T.CAP2)/.09)|0));const w=Math.ceil(pW(cap2)*n/6);ctx.drawImage(cap2,0,0,w,pH(cap2),cx-(pW(cap2)>>1),capY,w,pH(cap2));}
+    if(t>T.CAP2){once('chime',()=>Snd.S.chime());}
     /* 粒子 */
     for(const p of parts){p.vy+=230*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y<H+4){ctx.fillStyle=p.c;ctx.fillRect(q(p.x),q(p.y),p.s,p.s);}}
     if(parts.length>3000)parts=parts.filter(p=>p.y<H+4);
@@ -6010,8 +6097,7 @@ function buildEnd(){
   const sum=[1,2,3,4,5,6,7].reduce((a,i)=>a+(Store.d.stars[i]||0),0),hid=(Store.d.stars[8]||0)>0;
   const leave=(name,type)=>()=>{Snd.S.click();finaleLeave();go(name,type);};
   endp.append(
-    h('div',{class:'fe-txt'},h('h2',{},'宗谱成了'),h('p',{class:'fe-q'},'一字一木，一印一徽。手艺，就这样传下去了。'),
-      h('div',{class:'lv-status',html:chip('活字 ','7/7')+chip('总评 ',`${sum}/21 ★`)+chip('隐藏关 ',hid?'已通':'未通')})),
+    h('div',{class:'fe-txt'},h('h2',{},'宗谱成了')),
     h('div',{class:'fe-btns'},
       h('button',{class:'btn sm alt',onclick:leave('book','book')},'翻看印谱'),
       h('button',{class:'btn sm alt',onclick:leave('map','tiles')},'回到地图'),
@@ -6288,7 +6374,7 @@ function lvHud(){const b=$('#map-lv');if(!b)return;const I=lvInfo(),P=pg().prof;
 function shopFrameArea(area,S,redraw){const P=pg().prof;area.className='shop-dress shop-frame';
   const show=S.ftrial||curFrame();const fi=frameInfo(show);
   const avBox=h('span',{class:'pc-av'+(P.photo?' photo':'')},avatarEl(curLook(),P.photo));
-  const stage=h('div',{class:'ward-stage mirror fr-stage'},...stageDecor('mirror'),frameEl(show,avBox,'lg'));
+  const stage=h('div',{class:'ward-stage mirror fr-stage'},...stageDecor('mirror','头像预览'),frameEl(show,avBox,'lg'));
   const bar=h('div',{class:'ward-bar','aria-live':'polite'}),grid=h('div',{class:'shop-grid fr-grid'});
   const buy=f=>{const cost=f.gem?f.gem:f.price,have=f.gem?(Store.d.gems||0):(Store.d.coins||0);
     if(have<cost){Snd.S.bad();toast(f.gem?`还差 ${cost-have} 颗钻石，去擂台赢几场吧`:`还差 ${cost-have} 金币`);return;}
@@ -6345,8 +6431,6 @@ function orderIcon(o){const m=o.ev.match(/^clear(\d)$/);
 const rwTag=(kind,v)=>h('span',{class:'od-tag '+kind},kind==='xp'?h('i',{},'经验'):h('i',{html:kind==='coin'?COIN:GEM}),h('b',{},'+'+v));
 function openOrders(){const AR_EV=['arena','arenaWin','picked'];
   const draw=()=>{const d=daily();list.innerHTML='';const nGot=d.ids.filter(id=>d.got[id]).length;
-    seals.innerHTML='';d.ids.forEach((id,i)=>seals.append(h('span',{class:'od-seal'+(d.got[id]?' on':'')},d.got[id]?'讫':String(i+1))));
-    seals.append(h('small',{},`已交 ${nGot}/${d.ids.length}`));
     d.ids.forEach((id,i)=>{const o=ORDER_POOL.find(x=>x.id===id);if(!o)return;const p=d.prog[id]||0,done=p>=o.n,got=!!d.got[id];
       const btn=got?h('span',{class:'od-got'},'已领取')
         :done?h('button',{class:'btn sm',onclick:e=>{d.got[id]=true;Store.d.coins=(Store.d.coins||0)+o.c;Store.save();Snd.S.coin();Snd.S.stamp();coinShower(o.c,e.currentTarget,$('#map-coins'));gainXp(o.xp);draw();}},'领取')
@@ -6369,9 +6453,8 @@ function openOrders(){const AR_EV=['arena','arenaWin','picked'];
   const list=h('div',{class:'od-list'}),bonus=h('div',{class:'od-bonus'}),seals=h('div',{class:'od-seals'});
   const D=new Date();
   modal(h('div',{class:'mcard panel order-card'},
-    h('div',{class:'od-head'},h('span',{class:'od-head-ic',html:cardIcon('order'),'aria-hidden':'true'}),h('h2',{},'今日任务'),h('span',{class:'od-date'},`${D.getMonth()+1}月${D.getDate()}日`)),
-    h('p',{class:'mdetail'},'每天换三张工单，做完盖个「讫」字领赏，明天再来接新的。'),
-    seals,h('div',{class:'od-board'},list),bonus,
+    h('div',{class:'od-head'},h('span',{class:'od-head-ic',html:cardIcon('order'),'aria-hidden':'true'}),h('h2',{},'今日任务'),h('span',{class:'od-head-sp','aria-hidden':'true'})),
+    h('div',{class:'od-board'},list),bonus,
     h('div',{class:'mbtns'},h('button',{class:'btn sm',onclick:()=>{Snd.S.click();closeModal();}},'好的'))));draw();}
 
 /* ---------- 学徒名帖 ---------- */
@@ -6420,7 +6503,8 @@ function openProfile(){const P=pg().prof,I=lvInfo(),A=pg().arena;let photo=P.pho
   let frame=curFrame();
   const avFrame=h('div',{class:'pc-frbox'});const paintFrame=()=>{avFrame.innerHTML='';avFrame.append(frameEl(frame,av,'lg'));};paintFrame();
   const frRow=h('div',{class:'pc-frames',role:'radiogroup','aria-label':'头像框'});
-  const drawFrames=()=>{frRow.innerHTML='';FR_ALL().forEach(f=>{const own=f.own(),on=f.id===frame;
+  /* 名帖里只摆已拥有的头像框；没买的、没解锁的都放在百宝铺 */
+  const drawFrames=()=>{frRow.innerHTML='';FR_ALL().filter(f=>f.own()).forEach(f=>{const own=true,on=f.id===frame;
     const tag=h('small',{});if(own)tag.textContent=f.name;else if(f.lv)tag.textContent='Lv'+f.lv;else tag.innerHTML=(f.gem?GEM:COIN)+(f.gem||f.price);
     frRow.append(h('button',{class:'pc-fr'+(on?' on':'')+(own?'':' lk')+(!own&&!f.lv?' buy':''),role:'radio','aria-checked':String(on),
       'aria-label':f.name+(own?'':f.lv?`，Lv${f.lv} 开放`:'，去百宝铺购买'),title:f.name,
@@ -6657,7 +6741,9 @@ function arenaMatch(M){
   const me=lane(apName(),M.kind==='team'?'A 队':'','me',meFace());
   opps.forEach(o=>{o.ui=lane(o.name,(o.team&&o.team!=='A'?o.team+' 队':o.tag),o.team==='A'?'mate':o.team==='B'?'foe':'',arSprite(o.face));});
   const clockN=h('b',{},M.kind==='race'?'0.0':String(M.dur));
-  const clock=h('div',{class:'ar-clock2','aria-live':'off'},h('i',{'aria-hidden':'true',html:cardIcon('delay')}),clockN,h('small',{},'秒'));
+  /* 擂台计时牌：和普通关卡的沙漏条同一套样式（朱红沙漏格 + 米黄牌面） */
+  const clockBar=M.kind==='race'?null:h('i',{class:'lc-bar'},h('i'));
+  const clock=h('div',{class:'ar-clock2','aria-live':'off'},h('span',{class:'lc-ic','aria-hidden':'true',html:HOURGLASS}),clockN,h('small',{},'秒'),clockBar);
   const combo=h('span',{class:'ar-combo outline',hidden:''});
   const stage=h('div',{class:'ar-stage g-'+G});
   const ov=h('div',{class:'ar-ov'+(G==='memory'?' peek':'')},h('div',{class:'ar-cnt outline'},'准备'));
@@ -6785,7 +6871,7 @@ function arenaMatch(M){
     opps.forEach(o=>{let v=M.live?(o.netN||0):M.ghost?t/o.spc:oppAt(o,t);if(M.kind==='race')v=Math.min(v,M.K);o.n=v;setLane(o.ui,v);
       if(M.kind==='race'&&!o.fin&&v>=M.K){o.fin=t;Snd.S.bad();toast(G==='memory'?`${o.name}配完了！`:`${o.name}排完了！`);}});
     if(M.kind==='race'){clockN.textContent=t.toFixed(1);if(opps.every(o=>o.fin)&&t>opps[0].fin+.01){STATE.run=false;finish();}}
-    else{const lf=M.dur-t;clockN.textContent=Math.max(0,Math.ceil(lf));clock.classList.toggle('hurry',lf<=10);
+    else{const lf=M.dur-t;clockN.textContent=Math.max(0,Math.ceil(lf));clock.classList.toggle('hurry',lf<=10);if(clockBar)clockBar.firstChild.style.setProperty('--p',Math.max(0,Math.min(1,lf/M.dur)).toFixed(3));
       if(lf<=10&&lf>0&&Math.ceil(lf)!==STATE.lastSec){STATE.lastSec=Math.ceil(lf);Snd.S.tock();}
       if(lf<=0){STATE.run=false;Snd.S.timeup();finish();}}}
 
@@ -7000,13 +7086,14 @@ const netStTxt=id=>Net.isOn(id)?'在线':Net.pending(id)?'查找中…':Net.stat
 setTimeout(()=>{Net.start();netBadge();},1200);
 
 /* 好友面板：我的学号 + 搜学号加好友 + 好友申请 + 好友列表（在线状态）/ 好友榜 */
+/* 空状态：一枚淡淡的像素图标 + 两三个字，代替整段说明 */
+const socEmpty=(ic,t)=>h('div',{class:'soc-empty'},h('span',{class:'se-ic',html:cardIcon(ic),'aria-hidden':'true'}),h('small',{},t));
 function openArenaSocial(){
   let tab='friend',found=null;pushMe();Net.tick();
   const st=h('small',{class:'soc-st'});
   const meBox=h('div',{class:'soc-code'},h('b',{},'我的学号'),
     h('div',{class:'net-me'},h('span',{class:'pid'},myPid()),h('button',{class:'btn sm',onclick:()=>{const t=myPid();
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('学号已复制，发给朋友吧'),()=>toast('学号：'+t));else toast('学号：'+t);}},'复制'),st),
-    h('small',{},'朋友在下面输入你的学号就能找到你，你同意后才会成为好友。'));
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('学号已复制，发给朋友吧'),()=>toast('学号：'+t));else toast('学号：'+t);}},'复制'),st));
   const q=h('input',{class:'prof-in',placeholder:'输入对方的 8 位学号',maxlength:'8',autocapitalize:'off',autocomplete:'off',spellcheck:'false'});
   const res=h('div',{class:'soc-list'});
   const search=async()=>{const id=q.value.trim().toLowerCase();
@@ -7028,7 +7115,7 @@ function openArenaSocial(){
   const tabs=h('div',{class:'shop-tabs',role:'tablist'}),body=h('div',{class:'soc-body'});
   const card=h('div',{class:'mcard panel shop-card soc-card'},
     h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'好友')),
-    meBox,searchBox,reqBox,tabs,body,more,
+    meBox,searchBox,reqBox,tabs,body,
     h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭')));
   const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
   function drawTabs(){tabs.innerHTML='';[['friend','我的好友'],['rank','好友榜']].forEach(([id,label])=>
@@ -7048,11 +7135,11 @@ function openArenaSocial(){
       reqBox.append(l);}
     drawTabs();body.innerHTML='';
     if(tab==='rank'){const rows=[{...myCard(),me:true},...friendList()].filter(r=>r.bestMs>0).sort((a,b)=>a.bestMs-b.bestMs);
-      if(!rows.length)body.append(h('p',{class:'mdetail'},'你和好友都还没有 1v1 成绩。去「1v1 速拣赛」跑一把吧。'));
+      if(!rows.length)body.append(socEmpty('delay','暂无成绩'));
       else{const l=h('div',{class:'soc-list'});rows.forEach((r,i)=>l.append(h('div',{class:'soc-row'+(r.me?' me':'')},h('b',{class:'soc-rk'},String(i+1)),seal(r),
         h('span',{class:'soc-nm'},(r.name||'学徒')+(r.me?'（我）':'')),h('b',{class:'soc-time'},(r.bestMs/1000).toFixed(1)+' 秒'))));body.append(l);}return;}
     const L=friendList().slice().sort((a,b)=>(Net.isOn(b.id)?1:0)-(Net.isOn(a.id)?1:0));
-    if(!L.length){body.append(h('p',{class:'mdetail'},'还没有好友。把你的学号发给朋友，或者在上面搜朋友的学号。'));return;}
+    if(!L.length){body.append(socEmpty('friends','暂无好友'));return;}
     const l=h('div',{class:'soc-list'});
     L.forEach(f=>{const on=Net.isOn(f.id);l.append(h('div',{class:'soc-row'},netDot(f.id),seal(f),h('span',{class:'soc-nm'},f.name||'学徒'),
       h('small',{class:'soc-st'+(on?' on':'')},netStTxt(f.id)),
@@ -7065,11 +7152,11 @@ function openInvite(){const cost=arCost(AR_MODES[0]);Net.tick();
   const list=h('div',{class:'soc-list inv-list'}),st=h('p',{class:'mdetail soc-note'});
   const seal=f=>h('span',{class:`soc-av seal pt-${f.frame||'wood'}`,'aria-hidden':'true'},[...(f.name||'学')][0]);
   const card=h('div',{class:'mcard panel shop-card soc-card inv-card'},
-    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'邀请好友')),list,st,
+    h('div',{class:'shop-head'},h('span',{class:'sh-side','aria-hidden':'true'}),h('h2',{},'邀请好友')),list,
     h('div',{class:'mbtns'},h('button',{class:'btn sm alt',onclick:()=>{Snd.S.click();closeModal();}},'关闭'),
       h('button',{class:'btn sm',onclick:()=>{Snd.S.click();openArenaSocial();}},'加好友')));
   function draw(){list.innerHTML='';const L=friendList().slice().sort((a,b)=>(Net.isOn(b.id)?1:0)-(Net.isOn(a.id)?1:0));
-    if(!L.length)list.append(h('p',{class:'mdetail inv-empty'},'还没有游戏好友。点「加好友」，输入朋友的学号。'));
+    if(!L.length)list.append(socEmpty('friends','暂无好友'));
     L.forEach(f=>{const on=Net.isOn(f.id);list.append(h('div',{class:'soc-row'},netDot(f.id),seal(f),h('span',{class:'soc-nm'},f.name||'一位学徒'),
       h('small',{class:'soc-st'+(on?' on':'')},netStTxt(f.id)),
       on?h('button',{class:'btn sm soc-rm',onclick:()=>{closeModal();inviteFriend(f);}},'邀请')
