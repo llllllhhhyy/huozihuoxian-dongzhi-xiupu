@@ -2656,6 +2656,63 @@ body:has(.win-card) #scr-level #lv-coins{display:inline-flex;animation:lvCoinIn 
   .shop-dress .ward-bar{flex:none;width:100%}
 }
 @media (max-width:719px) and (max-height:620px){.shop-dress .ward-stage{height:170px}.shop-dress .ward-stage:not(.fr-stage) .kid{--kh:128px}}
+
+/* v13：造型屋 / 百宝铺的分类按键去掉外框和数量，只留图标和文字；选中的那一格用红字 + 底下一道红杠标出 */
+.shop-card:not(.soc-card) .shop-tab,
+.shop-card:not(.soc-card) .shop-tab[aria-selected="true"]{background:none!important;border:0!important;box-shadow:none!important;translate:none!important;
+  color:var(--txt-2);padding:4px 2px 7px!important}
+.shop-card:not(.soc-card) .shop-tab .tab-ic{opacity:.7;transition:opacity .15s,transform .15s}
+.shop-card:not(.soc-card) .shop-tab[aria-selected="true"]{color:var(--accent-t)!important;
+  background:linear-gradient(var(--red),var(--red)) center bottom/56% 3px no-repeat!important}
+.shop-card:not(.soc-card) .shop-tab[aria-selected="true"] .tab-ic{opacity:1;transform:scale(1.12)}
+.shop-card:not(.soc-card) .shop-tab small{display:none!important}
+.shop-card:not(.soc-card) .shop-tabs{padding-bottom:0;border-bottom:2px solid var(--paper-d)}
+@media (hover:hover){.shop-card:not(.soc-card) .shop-tab:hover .tab-ic{opacity:1}}
+@media (prefers-reduced-motion:reduce){.shop-card:not(.soc-card) .shop-tab .tab-ic{transition:none}}
+
+/* v13：手机端试衣镜 / 小厢房按屏幕高度缩小，把地方让给下面的货架 */
+@media (max-width:719px){
+  .shop-card .ward-stage:not(.fr-stage){--sh:clamp(118px,21dvh,170px);height:var(--sh)!important;min-height:0!important;flex:none!important;padding-bottom:12px}
+  .shop-card .ward-stage:not(.fr-stage) .kid{--kh:calc(var(--sh) * .74)!important}
+  .shop-card .ward-stage:not(.fr-stage)::after{bottom:10px}
+  .shop-dress .fr-stage{height:clamp(150px,25dvh,190px)!important}
+  .ward-card .ward-left .ward-stage{flex:none!important}
+  .shop-dress .ward-right{min-height:0!important}
+  .shop-dress .ward-bar{flex:none}
+}
+/* v14：造型屋 / 百宝铺的分类按键放大，两处统一成「图标在上、文字在下」。
+   以前按各自面板宽度切换横排 / 竖排，造型屋面板窄成了竖排、百宝铺宽成了横排；现在不论屏幕宽窄都竖排，
+   大小只按屏幕宽度定，两个弹窗在同一台设备上完全一致。图标 18 格像素画，电脑端放到 36px（正好 2 倍，边缘清楚）。 */
+.shop-card:not(.soc-card) .shop-tabs{gap:0!important}
+.shop-card:not(.soc-card) .shop-tabs .shop-tab,
+.shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"]{flex-direction:column!important;justify-content:flex-start;gap:4px!important;
+  padding:6px 1px 10px!important;font-size:17px!important;line-height:1.15;letter-spacing:0;white-space:nowrap}
+.shop-card:not(.soc-card) .shop-tabs .shop-tab .tab-ic{width:36px;height:36px;opacity:.88}
+.shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"] .tab-ic{opacity:1}
+.shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"] .tab-ic{transform:scale(1.08)}
+.shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"]{background-size:60% 3px!important}
+/* 手机竖屏 */
+@media (max-width:640px){
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab,
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"]{gap:3px!important;padding:5px 0 9px!important;font-size:15px!important}
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab .tab-ic{width:27px;height:27px}
+}
+@media (max-width:380px){
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab,
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"]{font-size:14px!important}
+}
+/* 手机横屏等矮屏：高度紧，图标和字略收，把地方留给货架 */
+@media (max-height:520px) and (min-width:641px){
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab,
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"]{gap:2px!important;padding:4px 1px 8px!important;font-size:15px!important}
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab .tab-ic{width:27px;height:27px}
+}
+/* 极窄屏兜底：3 个字的「道具卡」「头像框」也放得下 */
+@container (max-width:300px){
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab,
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab[aria-selected="true"]{font-size:12px!important}
+  .shop-card:not(.soc-card) .shop-tabs .shop-tab .tab-ic{width:24px;height:24px}
+}
 </style>
 </head>
 <body class="pre">
@@ -4142,7 +4199,7 @@ function stageDecor(kind,plq){
     h('span',{class:'st st-lan',html:ST_LAN}),h('span',{class:'st st-plant',html:ST_PLANT}),h('span',{class:'st st-rug'})];}
 function shopTabs(box,list,cur,onPick){box.innerHTML='';
   list.forEach(([id,label,arr])=>{const owned=arr?arr.filter(x=>x.own?x.own():isOwned(x)).length:null;
-    box.append(h('button',{class:'shop-tab',role:'tab','aria-selected':String(id===cur),onclick:()=>{if(id!==cur){Snd.S.click();onPick(id);}}},h('span',{class:'tab-ic','aria-hidden':'true',html:TAB_IC[id]()}),label,arr?h('small',{},`${owned}/${arr.length}`):''));});}
+    box.append(h('button',{class:'shop-tab',role:'tab','aria-selected':String(id===cur),onclick:()=>{if(id!==cur){Snd.S.click();onPick(id);}}},h('span',{class:'tab-ic','aria-hidden':'true',html:TAB_IC[id]()}),label));});}
 
 /* ---------- 学徒形象：女孩 / 男孩，随时切换 ---------- */
 function setGender(g){if(gender()===g)return;Store.d.gender=g;Store.save();refreshAvatar();}
